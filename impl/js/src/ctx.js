@@ -22,8 +22,10 @@ export function fnName(n) {
   return r ? r.slice(1) : null;
 }
 
+// A title that is data shows the data; "@DATA" words inside a title read theirs too
+// ("AI page · @SITE T"), as in list captions.
 export function labelOf(n, cx) {
-  if (!n.titleRef) return n.title;
+  if (!n.titleRef) return /@[A-Z_]|\$[a-z_]/.test(n.title) ? fillRefs(n.title, cx) : n.title;
   const v = read(cx, n.titleRef);
   return v == null ? '' : String(v);
 }

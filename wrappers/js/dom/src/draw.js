@@ -52,7 +52,8 @@ const motionOf = (m, D) => (m ? { enter: m.enter && D.spec(m.enter, false, m.sid
 function addBadges(vn, list) {
   const host = (vn.kids || []).find(k => k.cls && /\bchips\b/.test(k.cls))?.kids?.[0] || vn;
   list.forEach(b => {
-    if (b.kind === 'status') host.kids = [t('span', 'sdot ' + b.state, ''), ...(host.kids || [])];
+    if (host.html != null) host.html = b.kind === 'status' ? `<span class="sdot ${b.state}"></span>` + host.html : host.html + `<span class="${b.kind === 'count' ? 'bdg big' : 'bdg'}">${b.count ?? ''}</span>`;
+    else if (b.kind === 'status') host.kids = [t('span', 'sdot ' + b.state, ''), ...(host.kids || [])];
     else host.kids = [...(host.kids || []), t('span', b.kind === 'count' ? 'bdg big' : 'bdg', b.count ?? '')];
   });
 }

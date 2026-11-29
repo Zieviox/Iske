@@ -91,3 +91,8 @@ test('a guide lights its line and blocks taps elsewhere', () => {
   const r = act(s.app, s.store, { ...other.on.tap, from: other.k });
   assert.match(r.effects[0].text, /blocked/);
 });
+
+test('@DATA words inside a title read their data', () => {
+  const s = make('# Home\n## AI page · @SITE T', { SITE: 'DeepSeek' });
+  assert.equal(root(s).screen.kids[0].text, 'AI page · DeepSeek');
+});

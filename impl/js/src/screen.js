@@ -29,6 +29,8 @@ export function barFor(name, withBack, cx) {
   if (hasMod(g, 'hd')) line.parts.pop();
   else line.parts.slice(-1)[0].kS = cx.app.styles.bar ? 'bar' : null;
   line.parts.push(...(g.barParts || []));
+  // "# Welcome + hd" with nothing after it: a full screen, no bar.
+  if (!line.parts.length) return null;
   const row = render(line, { ...cx, key: 'bar:' + name });
   return { t: 'bar', k: 'bar:' + name, center: hasMod(g, 'ac'), row };
 }

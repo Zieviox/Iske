@@ -1,0 +1,12 @@
+{
+  "SITES": [
+    { "NAME": "Qwen Chat", "NOTE": "Free, works without a phone number" },
+    { "NAME": "DeepSeek", "NOTE": "Free, good at long writing" }
+  ],
+  "PICKED": "DeepSeek",
+  "PICKED_TEXT": "DeepSeek: not logged in",
+  "LOGIN_STATE": "off",
+  "LOGGED_IN": false,
+  "PAGES": [{ "NAME": "Log in · DeepSeek", "STATE": "busy" }],
+  "SV": { "PAGE": "Log in · DeepSeek", "URL": "https://chat.deepseek.com/sign_in", "TITLE": "Log in · DeepSeek" }
+}

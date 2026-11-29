@@ -96,6 +96,7 @@ button.item{cursor:pointer}
 .splitcell>.item{width:auto}
 .sdot{width:calc(8px*var(--u));height:calc(8px*var(--u));border-radius:50%;flex:none;margin-inline-end:calc(6px*var(--u));background:var(--m-ok)}
 .sdot.busy{background:var(--m-primary);animation:sdpulse 1.4s ease-in-out infinite}.sdot.off{background:var(--m-warn)}.sdot.idle{background:var(--m-outline)}.sdot.none{background:var(--m-error)}
+.txt>.sdot{display:inline-block;vertical-align:middle}
 @keyframes sdpulse{50%{opacity:.35}}
 .bdg{position:absolute;top:calc(8px*var(--u));right:calc(8px*var(--u));min-width:calc(6px*var(--u));height:calc(6px*var(--u));border-radius:999px;background:var(--m-error);pointer-events:none}
 .bdg.big{height:calc(16px*var(--u));min-width:calc(16px*var(--u));padding:0 calc(4px*var(--u));box-sizing:border-box;color:var(--m-on-error);font-size:calc(11px*var(--t));line-height:calc(16px*var(--t));font-weight:500;text-align:center;top:calc(2px*var(--u));right:calc(2px*var(--u))}

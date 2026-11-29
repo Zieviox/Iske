@@ -158,6 +158,7 @@ button.item{cursor:pointer}
 .splitcell>.item{width:auto}
 .sdot{width:calc(8px*var(--u));height:calc(8px*var(--u));border-radius:50%;flex:none;margin-inline-end:calc(6px*var(--u));background:var(--m-ok)}
 .sdot.busy{background:var(--m-primary);animation:sdpulse 1.4s ease-in-out infinite}.sdot.off{background:var(--m-warn)}.sdot.idle{background:var(--m-outline)}.sdot.none{background:var(--m-error)}
+.txt>.sdot{display:inline-block;vertical-align:middle}
 @keyframes sdpulse{50%{opacity:.35}}
 .bdg{position:absolute;top:calc(8px*var(--u));right:calc(8px*var(--u));min-width:calc(6px*var(--u));height:calc(6px*var(--u));border-radius:999px;background:var(--m-error);pointer-events:none}
 .bdg.big{height:calc(16px*var(--u));min-width:calc(16px*var(--u));padding:0 calc(4px*var(--u));box-sizing:border-box;color:var(--m-on-error);font-size:calc(11px*var(--t));line-height:calc(16px*var(--t));font-weight:500;text-align:center;top:calc(2px*var(--u));right:calc(2px*var(--u))}
@@ -1472,7 +1473,7 @@ span.CodeMirror-selectedtext { background: none; }
     return r ? r.slice(1) : null;
   }
   function labelOf(n, cx) {
-    if (!n.titleRef) return n.title;
+    if (!n.titleRef) return /@[A-Z_]|\$[a-z_]/.test(n.title) ? fillRefs(n.title, cx) : n.title;
     const v2 = read(cx, n.titleRef);
     return v2 == null ? "" : String(v2);
   }
@@ -1958,6 +1959,7 @@ span.CodeMirror-selectedtext { background: none; }
     if (hasMod(g, "hd")) line.parts.pop();
     else line.parts.slice(-1)[0].kS = cx.app.styles.bar ? "bar" : null;
     line.parts.push(...g.barParts || []);
+    if (!line.parts.length) return null;
     const row = render3(line, { ...cx, key: "bar:" + name });
     return { t: "bar", k: "bar:" + name, center: hasMod(g, "ac"), row };
   }
@@ -2452,7 +2454,8 @@ span.CodeMirror-selectedtext { background: none; }
   function addBadges(vn, list) {
     const host = (vn.kids || []).find((k) => k.cls && /\bchips\b/.test(k.cls))?.kids?.[0] || vn;
     list.forEach((b) => {
-      if (b.kind === "status") host.kids = [t("span", "sdot " + b.state, ""), ...host.kids || []];
+      if (host.html != null) host.html = b.kind === "status" ? `<span class="sdot ${b.state}"></span>` + host.html : host.html + `<span class="${b.kind === "count" ? "bdg big" : "bdg"}">${b.count ?? ""}</span>`;
+      else if (b.kind === "status") host.kids = [t("span", "sdot " + b.state, ""), ...host.kids || []];
       else host.kids = [...host.kids || [], t("span", b.kind === "count" ? "bdg big" : "bdg", b.count ?? "")];
     });
   }
@@ -4010,6 +4013,51 @@ color #ffffff
   var CHAT_BODY = CHAT_LAY.replace(/^(\/\/.*\n)+\n/, "");
   var APP_LAY = CHT_LAY.replace(/\n# Settings\n## Not written yet T\n## Back <\n?/, "\n").replace("# Move to\n## Not written yet T\n## Back <\n", "").replace(/# Chat \| ☰ > Chats \| 🔍 > Find\n[^\n]*\n[^\n]*\n/, CHAT_BODY) + "\n" + QE_LAY + "\n" + FND_LAY.replace(/^\/\/.*\n/gm, "") + "\n" + PP_LAY;
   var APP_DAT = JSON.stringify({ ...JSON.parse(CHAT_DAT), ...JSON.parse(DEF_DAT), ...JSON.parse(PP_DAT), ...JSON.parse(CHT_DAT), ...JSON.parse(FND_DAT) }, null, 2);
+  var WELCOME_LAY = `// TRY 1: PP first launch, from ui-redesign/SPEC.md "Welcome and log in". Not tested, up for refinement.
+// Full screen. Log in happens inside the real site view; a card there says when PP sees you are in.
+
+# Welcome + hd
+## PromptPipe T + ac
+## Your prompts, your sites, one place. T_hint + ac
+## Use the AI chat sites you already have, with your own prompts and profiles. T
+## Start b_prim > Pick a site
+
+# Pick a site
+## Which chat site do you want to use? T
+## @SITES L x :: @PICKED + c
+### @NAME
+## Next b_prim > Log in + hd@PICKED-
+## Later @skip_login
+
+# Log in
+## @PICKED_TEXT T + bd@LOGIN_STATE
+## PromptPipe has no AI of its own. It uses the chat site for you, like you would. T
+## How it works
+### 1. Tap Open site. T
+### 2. Log in like normal. T
+### 3. Come back here. T
+## Open site b_prim @open_login > Site view
+## Good to know + ec
+### You log in on the site's own page, not in a PromptPipe form. T
+### Use an account you can afford to lose. T
+### Sites may limit automated use. T
+## I am logged in @mark_logged_in
+## Later @skip_login
+
+// The site's own page, with a card at the bottom while you log in.
+# Site view + hd | @SV.TITLE T
+## @PAGES L x :: @SV.PAGE + ct
+### @NAME + bd@STATE
+## Address t :: @SV.URL | \u21BB @reload
+## The site page shows here. T_hint
+## Logging in + ab hd@LOGGED_IN
+### Log in like normal. PromptPipe tells you when it sees you are in. T
+### I am logged in @mark_logged_in
+## Logged in + ab hd@LOGGED_IN-
+### Logged in. I can see the chat box. T
+### Done @done_login
+`;
+  var WELCOME_DAT = '{\n  "SITES": [\n    { "NAME": "Qwen Chat", "NOTE": "Free, works without a phone number" },\n    { "NAME": "DeepSeek", "NOTE": "Free, good at long writing" }\n  ],\n  "PICKED": "DeepSeek",\n  "PICKED_TEXT": "DeepSeek: not logged in",\n  "LOGIN_STATE": "off",\n  "LOGGED_IN": false,\n  "PAGES": [{ "NAME": "Log in \xB7 DeepSeek", "STATE": "busy" }],\n  "SV": { "PAGE": "Log in \xB7 DeepSeek", "URL": "https://chat.deepseek.com/sign_in", "TITLE": "Log in \xB7 DeepSeek" }\n}\n';
   var EXAMPLES = [
     ["PP app", APP_LAY, APP_DAT],
     ["Quick edit", DEF_LAY, DEF_DAT],
@@ -4019,6 +4067,7 @@ color #ffffff
     ["Find", FND_LAY, FND_DAT],
     ["Toast & banner", NOTE_LAY, "{}"],
     ["Chat screen", CHAT_LAY, CHAT_DAT],
+    ["Welcome and log in", WELCOME_LAY, WELCOME_DAT],
     ["Guide", GUIDE_LAY, '{ "UI": { "ENTER": false } }']
   ];
 

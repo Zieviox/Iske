@@ -776,6 +776,9 @@ const APP_LAY = CHT_LAY.replace(/\n# Settings\n## Not written yet T\n## Back <\n
   + '\n' + QE_LAY + '\n' + FND_LAY.replace(/^\/\/.*\n/gm, '') + '\n' + PP_LAY;
 const APP_DAT = JSON.stringify({ ...JSON.parse(CHAT_DAT), ...JSON.parse(DEF_DAT), ...JSON.parse(PP_DAT), ...JSON.parse(CHT_DAT), ...JSON.parse(FND_DAT) }, null, 2);
 
+const WELCOME_LAY = "// TRY 1: PP first launch, from ui-redesign/SPEC.md \"Welcome and log in\". Not tested, up for refinement.\n// Full screen. Log in happens inside the real site view; a card there says when PP sees you are in.\n\n# Welcome + hd\n## PromptPipe T + ac\n## Your prompts, your sites, one place. T_hint + ac\n## Use the AI chat sites you already have, with your own prompts and profiles. T\n## Start b_prim > Pick a site\n\n# Pick a site\n## Which chat site do you want to use? T\n## @SITES L x :: @PICKED + c\n### @NAME\n## Next b_prim > Log in + hd@PICKED-\n## Later @skip_login\n\n# Log in\n## @PICKED_TEXT T + bd@LOGIN_STATE\n## PromptPipe has no AI of its own. It uses the chat site for you, like you would. T\n## How it works\n### 1. Tap Open site. T\n### 2. Log in like normal. T\n### 3. Come back here. T\n## Open site b_prim @open_login > Site view\n## Good to know + ec\n### You log in on the site's own page, not in a PromptPipe form. T\n### Use an account you can afford to lose. T\n### Sites may limit automated use. T\n## I am logged in @mark_logged_in\n## Later @skip_login\n\n// The site's own page, with a card at the bottom while you log in.\n# Site view + hd | @SV.TITLE T\n## @PAGES L x :: @SV.PAGE + ct\n### @NAME + bd@STATE\n## Address t :: @SV.URL | ↻ @reload\n## The site page shows here. T_hint\n## Logging in + ab hd@LOGGED_IN\n### Log in like normal. PromptPipe tells you when it sees you are in. T\n### I am logged in @mark_logged_in\n## Logged in + ab hd@LOGGED_IN-\n### Logged in. I can see the chat box. T\n### Done @done_login\n";
+const WELCOME_DAT = "{\n  \"SITES\": [\n    { \"NAME\": \"Qwen Chat\", \"NOTE\": \"Free, works without a phone number\" },\n    { \"NAME\": \"DeepSeek\", \"NOTE\": \"Free, good at long writing\" }\n  ],\n  \"PICKED\": \"DeepSeek\",\n  \"PICKED_TEXT\": \"DeepSeek: not logged in\",\n  \"LOGIN_STATE\": \"off\",\n  \"LOGGED_IN\": false,\n  \"PAGES\": [{ \"NAME\": \"Log in · DeepSeek\", \"STATE\": \"busy\" }],\n  \"SV\": { \"PAGE\": \"Log in · DeepSeek\", \"URL\": \"https://chat.deepseek.com/sign_in\", \"TITLE\": \"Log in · DeepSeek\" }\n}\n";
+
 const EXAMPLES = [
   ['PP app', APP_LAY, APP_DAT],
   ['Quick edit', DEF_LAY, DEF_DAT],
@@ -785,6 +788,7 @@ const EXAMPLES = [
   ['Find', FND_LAY, FND_DAT],
   ['Toast & banner', NOTE_LAY, '{}'],
   ['Chat screen', CHAT_LAY, CHAT_DAT],
+  ['Welcome and log in', WELCOME_LAY, WELCOME_DAT],
   ['Guide', GUIDE_LAY, '{ "UI": { "ENTER": false } }'],
 ];
 
