@@ -96,7 +96,7 @@ export function scrollTo(root, e) {
 // used only when the tabs don't fit side by side. The picked tab is kept in view.
 export function fitTabs(bar) {
   bar.classList.add('scroll');
-  const tabs = [...bar.children];
+  const tabs = [...bar.children];  // the tabs and anything at the row's end
   const need = tabs.reduce((w, x) => w + x.offsetWidth, 0) + 52 * unit(bar);
   const fits = need <= bar.clientWidth;
   bar.classList.toggle('scroll', !fits);

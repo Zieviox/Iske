@@ -133,6 +133,11 @@ span.txt:not(.mdt){white-space:pre-line}
 .tab.on{color:var(--m-primary)}
 .tabbar.scroll{overflow-x:auto;scrollbar-width:none;padding-left:calc(52px*var(--u))}
 .tabbar.scroll::-webkit-scrollbar{display:none}
+.tabbar>.item.iconbtn{flex:0 0 auto;width:auto;align-self:center}
+.tabbar .item.iconbtn{background:none!important;box-shadow:none}
+.tab .iconbtn{min-height:0;min-width:0;width:calc(24px*var(--u));height:calc(24px*var(--u));padding:0;margin-left:calc(4px*var(--u));color:var(--m-on-surface-variant)}
+.tab .iconbtn .msym{font-size:calc(18px*var(--u))}
+.tabbar.scroll>.item.iconbtn{position:sticky;right:0;padding:0 calc(8px*var(--u));background:var(--m-surface)!important}
 .tabbar.scroll .tab{flex:0 0 auto;min-width:calc(90px*var(--u));white-space:nowrap}
 .gone{display:none}
 .item.hl{background:var(--m-secondary-container);color:var(--m-on-secondary-container);border-radius:calc(28px*var(--u))}

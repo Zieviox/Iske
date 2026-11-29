@@ -93,11 +93,10 @@
 
 // Site view (PP SPEC "Site view" + app siteview.js): one tab per site page with its
 // state dot, the address bar, reload, and what the page is linked to.
-// ?? 5: close (✕) on a linked tab, and "+" at the end of the tab row (here: on the address row).
 # Site view + hd | @SV.TITLE T | @SV.PILL C_pill >> Site menu
-## @PAGES L x :: @SV.PAGE + ct
-### @NAME + bd@STATE
-## Address t :: @SV.URL | ↻ @reload | ⊕ @new_tab
+## @PAGES L x :: @SV.PAGE + ct | ⊕ @new_tab
+### @NAME + bd@STATE | ✕ @close_tab + hd@LINKED-
+## Address t :: @SV.URL | ↻ @reload
 ## @SV.LINK_TEXT T + hd@SV.LINKED- | Open chat b @open_chat + hd@SV.LINKED-
 ## Import this chat b_prim @import_page + hd@SV.LINKED
 ## The site page shows here. T_hint

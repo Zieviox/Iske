@@ -195,6 +195,11 @@ span.txt:not(.mdt){white-space:pre-line}
 .tab.on{color:var(--m-primary)}
 .tabbar.scroll{overflow-x:auto;scrollbar-width:none;padding-left:calc(52px*var(--u))}
 .tabbar.scroll::-webkit-scrollbar{display:none}
+.tabbar>.item.iconbtn{flex:0 0 auto;width:auto;align-self:center}
+.tabbar .item.iconbtn{background:none!important;box-shadow:none}
+.tab .iconbtn{min-height:0;min-width:0;width:calc(24px*var(--u));height:calc(24px*var(--u));padding:0;margin-left:calc(4px*var(--u));color:var(--m-on-surface-variant)}
+.tab .iconbtn .msym{font-size:calc(18px*var(--u))}
+.tabbar.scroll>.item.iconbtn{position:sticky;right:0;padding:0 calc(8px*var(--u));background:var(--m-surface)!important}
 .tabbar.scroll .tab{flex:0 0 auto;min-width:calc(90px*var(--u));white-space:nowrap}
 .gone{display:none}
 .item.hl{background:var(--m-secondary-container);color:var(--m-on-secondary-container);border-radius:calc(28px*var(--u))}
@@ -1760,12 +1765,13 @@ span.CodeMirror-selectedtext { background: none; }
   }
   function pickChoices(n, cx) {
     return listItems(n, cx).items.map((it) => {
-      if (it.node) return { label: labelOf(it.node, cx), node: it.node, cx };
+      if (it.node) return { label: labelOf(it.node.parts ? it.node.parts[0] : it.node, cx), ...ownLine(it.node), cx };
       const v2 = it.item;
       const cxi = { ...cx, scope: { params: cx.scope.params, itemPath: it.itemPath } };
-      return { label: String(v2 && typeof v2 === "object" ? v2.NAME ?? "" : v2), node: n.children[0] || null, cx: cxi };
+      return { label: String(v2 && typeof v2 === "object" ? v2.NAME ?? "" : v2), ...ownLine(n.children[0] || null), cx: cxi };
     });
   }
+  var ownLine = (line) => line && line.parts ? { node: line.parts[0], parts: line.parts.slice(1) } : { node: line, parts: [] };
   function picked(n, cx, k, labels) {
     const r = dataRefOf(n, cx);
     const v2 = r && n.dir !== ":" ? get(cx, r) : cx.state.vals[k];
@@ -1786,9 +1792,11 @@ span.CodeMirror-selectedtext { background: none; }
       on: c.label === p.cur,
       act: p.set(c.label),
       mark: c.node ? markOf(c.node, c.cx) : null,
-      badges: c.node ? badges(c.node, c.cx.scope, ctxOf(c.cx)) : []
+      badges: c.node ? badges(c.node, c.cx.scope, ctxOf(c.cx)) : [],
+      parts: c.parts.map((x, j) => render2(x, { ...c.cx, key: k + "#" + i, part: j + 1, headParts: null })).filter(Boolean)
     }));
-    return { t: "tabs", k, variant, items, body: pickedBody(choices.find((c) => c.label === p.cur), cx, k) };
+    const end = (cx.headParts || []).map((x, j) => render2(x, { ...cx, headParts: null, part: j + 1 })).filter(Boolean);
+    return { t: "tabs", k, variant, items, end, body: pickedBody(choices.find((c) => c.label === p.cur), cx, k) };
   }
   function renderDropdown(n, cx, k) {
     const choices = pickChoices(n, cx);
@@ -1848,7 +1856,8 @@ span.CodeMirror-selectedtext { background: none; }
   }
   function renderSplit(n, cx) {
     const first = n.parts[0];
-    if (hasMod(first, "e") || hasMod(first, "ec")) return render2(first, { ...cx, headParts: n.parts.slice(1) });
+    const tabs = hasMod(first, "ct") || first.kind === "C" && hasMod(first, "c");
+    if (tabs || hasMod(first, "e") || hasMod(first, "ec")) return render2(first, { ...cx, headParts: n.parts.slice(1) });
     const cells = n.parts.map((p, i) => {
       const fill = fills(p) && !(p.kind === "T" && n.parts.slice(0, i).some(fills));
       const node = render2(p, { ...cx, part: i });
@@ -2991,13 +3000,23 @@ span.CodeMirror-selectedtext { background: none; }
     }
     return dress(v("div", "grp", [node.cap ? t("div", "cap", node.cap) : null, ...rows], { attrs: { ...fk, ...mg } }), node.look);
   }
+  var stopThen = (f) => (e) => {
+    e.stopPropagation();
+    if (f) f(e);
+  };
   function tabItem(it, node, D) {
     const mark = it.mark ? it.mark.dot ? t("span", "dot", "") : t("span", "badge", it.mark.text) : null;
+    const own = (it.parts || []).map((x) => {
+      const vn2 = draw(x, D);
+      vn2.on = { ...vn2.on, click: stopThen(vn2.on && vn2.on.click) };
+      return vn2;
+    });
+    const tag = own.length ? "div" : "button";
     const vn = v(
-      "button",
+      tag,
       node.variant === "chips" ? "chip" : "tab",
-      [t("span", "tl", it.label), mark],
-      { key: it.k, on: { click: send(D, it.act, node.k) } }
+      [t("span", "tl", it.label), mark, ...own],
+      { key: it.k, attrs: own.length ? { role: "tab", tabindex: 0 } : {}, on: { click: send(D, it.act, node.k) } }
     );
     if (it.on) vn.cls += " on";
     it.badges.forEach((b) => {
@@ -3007,10 +3026,11 @@ span.CodeMirror-selectedtext { background: none; }
     return vn;
   }
   function drawTabs(node, D) {
+    const end = (node.end || []).map((x) => draw(x, D));
     const bar = v(
       "div",
       node.variant === "chips" ? "chips" : "tabbar",
-      node.items.map((it) => tabItem(it, node, D)),
+      [...node.items.map((it) => tabItem(it, node, D)), ...end],
       { key: node.k + "|bar", after: node.variant === "chips" ? null : fitTabs }
     );
     return v("div", "grp", [bar, ...node.body.map((k) => draw(k, D))]);
@@ -3978,16 +3998,15 @@ color #ffffff
 
 // Site view (PP SPEC "Site view" + app siteview.js): one tab per site page with its
 // state dot, the address bar, reload, and what the page is linked to.
-// ?? 5: close (\u2715) on a linked tab, and "+" at the end of the tab row (here: on the address row).
 # Site view + hd | @SV.TITLE T | @SV.PILL C_pill >> Site menu
-## @PAGES L x :: @SV.PAGE + ct
-### @NAME + bd@STATE
-## Address t :: @SV.URL | \u21BB @reload | \u2295 @new_tab
+## @PAGES L x :: @SV.PAGE + ct | \u2295 @new_tab
+### @NAME + bd@STATE | \u2715 @close_tab + hd@LINKED-
+## Address t :: @SV.URL | \u21BB @reload
 ## @SV.LINK_TEXT T + hd@SV.LINKED- | Open chat b @open_chat + hd@SV.LINKED-
 ## Import this chat b_prim @import_page + hd@SV.LINKED
 ## The site page shows here. T_hint
 `;
-  var CHAT_DAT = '{\n  "TITLE": "Harbour story",\n  "SITE_PILL": [\n    "DeepSeek \xB7 V3 \u2304"\n  ],\n  "SITE_STATE": "ready",\n  "SITE_UPDATE": true,\n  "UNREAD": true,\n  "DRAFT": "",\n  "REPLYING": false,\n  "CHAT": {\n    "PINNED": true,\n    "SITE": "DeepSeek",\n    "NAME_EDIT": "Harbour story",\n    "FOLDER": "Top level (no folder)",\n    "FOLDER_TEXT": "Top level",\n    "SAVED_TEXT": "Saved 02:21 \xB7 4 messages",\n    "SUBCHATS": [\n      {\n        "NAME": "Door lore",\n        "SUB": "3 messages"\n      }\n    ],\n    "COMMITS": [\n      {\n        "NAME": "reply: Frost held the ropes",\n        "TIME": "02:21"\n      },\n      {\n        "NAME": "you: Make it colder",\n        "TIME": "02:20"\n      },\n      {\n        "NAME": "seed Harbour story",\n        "TIME": "02:14"\n      }\n    ]\n  },\n  "TAGS": [\n    "#story",\n    "#draft"\n  ],\n  "SITE_LIST": [\n    {\n      "NAME": "DeepSeek"\n    },\n    {\n      "NAME": "Qwen"\n    }\n  ],\n  "MESSAGES": [\n    {\n      "ROLE": "user",\n      "TEXT": "Write the opening of a harbour story at dawn.",\n      "BRANCH_TEXT": ""\n    },\n    {\n      "ROLE": "reply",\n      "SITE": "DeepSeek",\n      "TEXT": "## Dawn\\nThe harbour woke **slowly**, gulls first, then the ropes.\\n\\n- fog on the water\\n- a bell, *twice*\\n\\n> Nobody sails before the bell.\\n\\nUse `ROPE_LEN` here:\\n```\\nrope = 40 m\\n```",\n      "FOOT_TEXT": "Thought for 4 s \xB7 sent with 3",\n      "THINKING": "Set the mood with sound before sight.",\n      "SENT_WITH": [\n        "Master prompt",\n        "Story & Prose",\n        "Your message"\n      ],\n      "VERSION_TEXT": "2/3",\n      "TIME": "02:16",\n      "OWN_TAGS": [\n        "#draft"\n      ],\n      "CHAT_TAGS": [\n        "#story",\n        "#rp"\n      ]\n    },\n    {\n      "ROLE": "user",\n      "TEXT": "Make it colder. Here are my notes for this part:\\n1. Frost on the ropes\\n2. Breath that hangs in the air\\n3. The bell sounds dull\\n4. Ice at the edge of the slipway\\n5. Gulls stay quiet\\n6. The harbourmaster wears two coats\\n7. Nets frozen stiff\\n8. A child counts the boats\\n9. Smoke from one chimney only\\n10. Keep it under 300 words",\n      "BRANCH_TEXT": "Branch 2/2"\n    },\n    {\n      "ROLE": "reply",\n      "SITE": "DeepSeek",\n      "TEXT": "Frost held the ropes stiff as iron.",\n      "FOOT_TEXT": "Thought for 2 s \xB7 sent with 3",\n      "THINKING": "Cold through touch.",\n      "SENT_WITH": [\n        "Master prompt",\n        "Your message"\n      ],\n      "VERSION_TEXT": "",\n      "TIME": "02:21",\n      "OWN_TAGS": [],\n      "CHAT_TAGS": [\n        "#story",\n        "#rp"\n      ]\n    }\n  ],\n  "PAGES": [\n    {\n      "NAME": "Harbour story",\n      "STATE": "busy"\n    },\n    {\n      "NAME": "Plot knots",\n      "STATE": "ready"\n    },\n    {\n      "NAME": "chat.deepseek.com",\n      "STATE": "idle"\n    }\n  ],\n  "SV": {\n    "PAGE": "Harbour story",\n    "URL": "https://chat.deepseek.com/a/chat/s/1f3c",\n    "LINKED": "Harbour story",\n    "TITLE": "AI page \xB7 DeepSeek",\n    "PILL": [\n      "Profile and site"\n    ],\n    "LINK_TEXT": "Linked to chat: Harbour story"\n  },\n  "MOVE_TO": [\n    "Top level (no folder)",\n    "Worlds",\n    "Drafts"\n  ],\n  "FULL_TEXT": "[Master prompt]\\nYou are a careful story editor.\\n\\n[Story & Prose]\\nWrite vivid, concrete prose. Keep the user\'s voice.\\n\\n[Your message]\\nWrite the opening of a harbour story at dawn."\n}\n';
+  var CHAT_DAT = '{\n  "TITLE": "Harbour story",\n  "SITE_PILL": [\n    "DeepSeek \xB7 V3 \u2304"\n  ],\n  "SITE_STATE": "ready",\n  "SITE_UPDATE": true,\n  "UNREAD": true,\n  "DRAFT": "",\n  "REPLYING": false,\n  "CHAT": {\n    "PINNED": true,\n    "SITE": "DeepSeek",\n    "NAME_EDIT": "Harbour story",\n    "FOLDER": "Top level (no folder)",\n    "FOLDER_TEXT": "Top level",\n    "SAVED_TEXT": "Saved 02:21 \xB7 4 messages",\n    "SUBCHATS": [\n      {\n        "NAME": "Door lore",\n        "SUB": "3 messages"\n      }\n    ],\n    "COMMITS": [\n      {\n        "NAME": "reply: Frost held the ropes",\n        "TIME": "02:21"\n      },\n      {\n        "NAME": "you: Make it colder",\n        "TIME": "02:20"\n      },\n      {\n        "NAME": "seed Harbour story",\n        "TIME": "02:14"\n      }\n    ]\n  },\n  "TAGS": [\n    "#story",\n    "#draft"\n  ],\n  "SITE_LIST": [\n    {\n      "NAME": "DeepSeek"\n    },\n    {\n      "NAME": "Qwen"\n    }\n  ],\n  "MESSAGES": [\n    {\n      "ROLE": "user",\n      "TEXT": "Write the opening of a harbour story at dawn.",\n      "BRANCH_TEXT": ""\n    },\n    {\n      "ROLE": "reply",\n      "SITE": "DeepSeek",\n      "TEXT": "## Dawn\\nThe harbour woke **slowly**, gulls first, then the ropes.\\n\\n- fog on the water\\n- a bell, *twice*\\n\\n> Nobody sails before the bell.\\n\\nUse `ROPE_LEN` here:\\n```\\nrope = 40 m\\n```",\n      "FOOT_TEXT": "Thought for 4 s \xB7 sent with 3",\n      "THINKING": "Set the mood with sound before sight.",\n      "SENT_WITH": [\n        "Master prompt",\n        "Story & Prose",\n        "Your message"\n      ],\n      "VERSION_TEXT": "2/3",\n      "TIME": "02:16",\n      "OWN_TAGS": [\n        "#draft"\n      ],\n      "CHAT_TAGS": [\n        "#story",\n        "#rp"\n      ]\n    },\n    {\n      "ROLE": "user",\n      "TEXT": "Make it colder. Here are my notes for this part:\\n1. Frost on the ropes\\n2. Breath that hangs in the air\\n3. The bell sounds dull\\n4. Ice at the edge of the slipway\\n5. Gulls stay quiet\\n6. The harbourmaster wears two coats\\n7. Nets frozen stiff\\n8. A child counts the boats\\n9. Smoke from one chimney only\\n10. Keep it under 300 words",\n      "BRANCH_TEXT": "Branch 2/2"\n    },\n    {\n      "ROLE": "reply",\n      "SITE": "DeepSeek",\n      "TEXT": "Frost held the ropes stiff as iron.",\n      "FOOT_TEXT": "Thought for 2 s \xB7 sent with 3",\n      "THINKING": "Cold through touch.",\n      "SENT_WITH": [\n        "Master prompt",\n        "Your message"\n      ],\n      "VERSION_TEXT": "",\n      "TIME": "02:21",\n      "OWN_TAGS": [],\n      "CHAT_TAGS": [\n        "#story",\n        "#rp"\n      ]\n    }\n  ],\n  "PAGES": [\n    {\n      "NAME": "Harbour story",\n      "STATE": "busy",\n      "LINKED": true\n    },\n    {\n      "NAME": "Plot knots",\n      "STATE": "ready",\n      "LINKED": true\n    },\n    {\n      "NAME": "chat.deepseek.com",\n      "STATE": "idle",\n      "LINKED": false\n    }\n  ],\n  "SV": {\n    "PAGE": "Harbour story",\n    "URL": "https://chat.deepseek.com/a/chat/s/1f3c",\n    "LINKED": "Harbour story",\n    "TITLE": "AI page \xB7 DeepSeek",\n    "PILL": [\n      "Profile and site"\n    ],\n    "LINK_TEXT": "Linked to chat: Harbour story"\n  },\n  "MOVE_TO": [\n    "Top level (no folder)",\n    "Worlds",\n    "Drafts"\n  ],\n  "FULL_TEXT": "[Master prompt]\\nYou are a careful story editor.\\n\\n[Story & Prose]\\nWrite vivid, concrete prose. Keep the user\'s voice.\\n\\n[Your message]\\nWrite the opening of a harbour story at dawn."\n}\n';
   var CHAT_BODY = CHAT_LAY.replace(/^(\/\/.*\n)+\n/, "");
   var APP_LAY = CHT_LAY.replace(/\n# Settings\n## Not written yet T\n## Back <\n?/, "\n").replace("# Move to\n## Not written yet T\n## Back <\n", "").replace(/# Chat \| ☰ > Chats \| 🔍 > Find\n[^\n]*\n[^\n]*\n/, CHAT_BODY) + "\n" + QE_LAY + "\n" + FND_LAY.replace(/^\/\/.*\n/gm, "") + "\n" + PP_LAY;
   var APP_DAT = JSON.stringify({ ...JSON.parse(CHAT_DAT), ...JSON.parse(DEF_DAT), ...JSON.parse(PP_DAT), ...JSON.parse(CHT_DAT), ...JSON.parse(FND_DAT) }, null, 2);

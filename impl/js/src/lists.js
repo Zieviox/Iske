@@ -74,14 +74,17 @@ export function renderList(n, cx) {
 
 // The choices: the list's lines, or its data items (an item's NAME, else the item).
 // A line under data choices ("### @NAME + bd@STATE") dresses and fills each one.
+// A choice line with "|" parts ("### @NAME | ✕ @close_tab"): the parts sit inside each tab.
 function pickChoices(n, cx) {
   return listItems(n, cx).items.map(it => {
-    if (it.node) return { label: labelOf(it.node, cx), node: it.node, cx };
+    if (it.node) return { label: labelOf(it.node.parts ? it.node.parts[0] : it.node, cx), ...ownLine(it.node), cx };
     const v = it.item;
     const cxi = { ...cx, scope: { params: cx.scope.params, itemPath: it.itemPath } };
-    return { label: String(v && typeof v === 'object' ? v.NAME ?? '' : v), node: n.children[0] || null, cx: cxi };
+    return { label: String(v && typeof v === 'object' ? v.NAME ?? '' : v), ...ownLine(n.children[0] || null), cx: cxi };
   });
 }
+
+const ownLine = line => (line && line.parts ? { node: line.parts[0], parts: line.parts.slice(1) } : { node: line, parts: [] });
 
 function picked(n, cx, k, labels) {
   const r = dataRefOf(n, cx);
@@ -101,8 +104,11 @@ export function renderTabs(n, cx, k, variant) {
   const choices = pickChoices(n, cx);
   const p = picked(n, cx, k, choices.map(c => c.label));
   const items = choices.map((c, i) => ({ k: k + '#' + i, label: c.label, on: c.label === p.cur, act: p.set(c.label),
-    mark: c.node ? markOf(c.node, c.cx) : null, badges: c.node ? badges(c.node, c.cx.scope, ctxOf(c.cx)) : [] }));
-  return { t: 'tabs', k, variant, items, body: pickedBody(choices.find(c => c.label === p.cur), cx, k) };
+    mark: c.node ? markOf(c.node, c.cx) : null, badges: c.node ? badges(c.node, c.cx.scope, ctxOf(c.cx)) : [],
+    parts: c.parts.map((x, j) => render(x, { ...c.cx, key: k + '#' + i, part: j + 1, headParts: null })).filter(Boolean) }));
+  // "|" parts on the tab list line itself go at the end of the tab row (a + for a new tab).
+  const end = (cx.headParts || []).map((x, j) => render(x, { ...cx, headParts: null, part: j + 1 })).filter(Boolean);
+  return { t: 'tabs', k, variant, items, end, body: pickedBody(choices.find(c => c.label === p.cur), cx, k) };
 }
 
 function renderDropdown(n, cx, k) {
@@ -169,7 +175,8 @@ function fills(p) {
 // "A | B": the parts side by side. On an expandable header the other parts go into its header row.
 export function renderSplit(n, cx) {
   const first = n.parts[0];
-  if (hasMod(first, 'e') || hasMod(first, 'ec')) return render(first, { ...cx, headParts: n.parts.slice(1) });
+  const tabs = hasMod(first, 'ct') || (first.kind === 'C' && hasMod(first, 'c'));
+  if (tabs || hasMod(first, 'e') || hasMod(first, 'ec')) return render(first, { ...cx, headParts: n.parts.slice(1) });
   const cells = n.parts.map((p, i) => {
     // A text after a part that already fills (a shortcut, a count) sizes to its content.
     const fill = fills(p) && !(p.kind === 'T' && n.parts.slice(0, i).some(fills));

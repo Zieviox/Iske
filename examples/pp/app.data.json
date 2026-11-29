@@ -103,15 +103,18 @@
   "PAGES": [
     {
       "NAME": "Harbour story",
-      "STATE": "busy"
+      "STATE": "busy",
+      "LINKED": true
     },
     {
       "NAME": "Plot knots",
-      "STATE": "ready"
+      "STATE": "ready",
+      "LINKED": true
     },
     {
       "NAME": "chat.deepseek.com",
-      "STATE": "idle"
+      "STATE": "idle",
+      "LINKED": false
     }
   ],
   "SV": {

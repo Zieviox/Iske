@@ -98,10 +98,15 @@ function drawList(node, D) {
   return dress(v('div', 'grp', [node.cap ? t('div', 'cap', node.cap) : null, ...rows], { attrs: { ...fk, ...mg } }), node.look);
 }
 
+const stopThen = f => e => { e.stopPropagation(); if (f) f(e); };
+
 function tabItem(it, node, D) {
   const mark = it.mark ? (it.mark.dot ? t('span', 'dot', '') : t('span', 'badge', it.mark.text)) : null;
-  const vn = v('button', node.variant === 'chips' ? 'chip' : 'tab', [t('span', 'tl', it.label), mark],
-    { key: it.k, on: { click: send(D, it.act, node.k) } });
+  // A tab with its own buttons (✕) is a div with role tab: a button can't hold buttons.
+  const own = (it.parts || []).map(x => { const vn = draw(x, D); vn.on = { ...vn.on, click: stopThen(vn.on && vn.on.click) }; return vn; });
+  const tag = own.length ? 'div' : 'button';
+  const vn = v(tag, node.variant === 'chips' ? 'chip' : 'tab', [t('span', 'tl', it.label), mark, ...own],
+    { key: it.k, attrs: own.length ? { role: 'tab', tabindex: 0 } : {}, on: { click: send(D, it.act, node.k) } });
   if (it.on) vn.cls += ' on';
   it.badges.forEach(b => {
     if (b.kind === 'status') vn.kids.unshift(t('span', 'sdot ' + b.state, ''));
@@ -111,7 +116,8 @@ function tabItem(it, node, D) {
 }
 
 function drawTabs(node, D) {
-  const bar = v('div', node.variant === 'chips' ? 'chips' : 'tabbar', node.items.map(it => tabItem(it, node, D)),
+  const end = (node.end || []).map(x => draw(x, D));
+  const bar = v('div', node.variant === 'chips' ? 'chips' : 'tabbar', [...node.items.map(it => tabItem(it, node, D)), ...end],
     { key: node.k + '|bar', after: node.variant === 'chips' ? null : fitTabs });
   return v('div', 'grp', [bar, ...node.body.map(k => draw(k, D))]);
 }

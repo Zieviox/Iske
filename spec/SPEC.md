@@ -805,7 +805,7 @@ Iske handles ALL PP UI and UI animation: every screen including the chat screen 
 - Row titles and second lines keep the old `**word**` highlight (Find hits), not full Markdown.
 - LATER (Gtex): Obsidian-style live Markdown editing inside the text box, as an option or plugin.
 
-### A5w. Chat looks (TRY, Gtex "we can try" 2026-11-28, built in playground v72)
+### A5w. Chat looks (TRY, Gtex "we can try" 2026-11-28, built in playground v72) **[TO REFINE LATER: not properly reviewed, rushed for the release (Gtex 2026-11-29)]**
 Research: M3 has no chat component. Google's M3 sample Jetchat (compose-samples) and web chat design systems agree: your message = bubble on the right, AI reply = full-width plain text, composer = growing box with its buttons on a row under the text. Letters proposed by Prism, TRY:
 - `pl` on a list: plain look. No cards or row backgrounds, 16 between messages, captions small (12, on-surface-variant), buttons become small text buttons (40 high, primary) and 40 icon buttons; expandable headers become a quiet 32-high line.
 - `bu` on a line: a bubble (Jetchat "me": corner 20, top-right 4, padding 16/12), on the right, max 80% wide, surface-container-high. A message group holding a bubble hides its caption.
@@ -818,6 +818,7 @@ Research: M3 has no chat component. Google's M3 sample Jetchat (compose-samples)
 - Find ring + round pill (v75, CONFIRMED by Gtex 2026-11-28: likes Find's round accent ring; pill stays in the top bar, not the composer). New style prop `ring %colour` = a 34 round outline around the icon. Styles `# find` (ring %primary) and `# pill` (radius 999), used as `🔍 b_find > Find` and `@SITE_PILL C_pill >> Site menu`. Chips now take styles. Research 2026-11-28: no vendor sets a picker shape; ChatGPT top dropdown, Gemini/Perplexity in the composer.
 
 ## Eval and potential revision (Gtex 2026-11-28)
+**Gtex 2026-11-29: everything from A5w on (all the chat-screen work and after) is TO REFINE LATER and not properly reviewed; it was rushed to reach the release.**
 Every NEW name (not a reuse of an existing one) is filed here for evaluation and possible renaming after this release, together with turning the chat mods into native Iske features. Reuses (like `ec` on a T, `ab` on a list) are not listed.
 - `pl` plain list, `bu` bubble, `cp` composer, `ml N` growing text box (A5w)
 - style prop `ring`, styles `# find` / `# pill` (b_find, C_pill) (v75)
@@ -825,7 +826,7 @@ Every NEW name (not a reuse of an existing one) is filed here for evaluation and
 - style `# muted` (C_muted: chat tags under a reply, %outline) (v81)
 - data `SITE_LIST` (renamed from SITES, which clashed with Settings' SITES in the app example)
 
-## A5x. Badge `bd@DATA` [CONFIRMED by Gtex 2026-11-28, v76]
+## A5x. Badge `bd@DATA` [CONFIRMED by Gtex 2026-11-28, v76] **[TO REFINE LATER: not properly reviewed, rushed for the release (Gtex 2026-11-29)]**
 One modifier for status dots and notification dots (Gtex: only if it covers notifications too). Reads data like hd/ht:
 - `true` = M3 small badge, 6 dp, %error, on the corner (BadgeTokens Size 6, Color Error).
 - a number = M3 large badge, 16 dp high, LabelSmall %on-error on %error (BadgeTokens LargeSize 16).
@@ -834,20 +835,27 @@ One modifier for status dots and notification dots (Gtex: only if it covers noti
 Several on one line are fine: `@SITE_PILL C_pill >> Site menu + bd@SITE_STATE bd@SITE_UPDATE`, `☰ > Chats + bd@UNREAD`.
 Renderer: top bar title keeps at least 48 so the pill shrinks first (SE 320).
 
-## A5y. Long-message tuck = `ec` on a T [built v77, from Gtex "search and implement" 2026-11-28]
+## A5y. Long-message tuck = `ec` on a T [built v77, from Gtex "search and implement" 2026-11-28] **[TO REFINE LATER: not properly reviewed, rushed for the release (Gtex 2026-11-29)]**
 Refines the existing `ec` (collapsed) instead of a new letter. `#### @TEXT T + bu ec`: a text over 600 characters or over 8 lines shows 6 lines fading out (mask, as in the current app) and a "Show more ⌄" / "Show less ⌃" line under it (on-surface-variant, 13). `ecN` shows N lines (long = over N + 2). Shorter texts look normal. Full text stays in the page; button has aria-expanded; open state kept across redraws. Basis: PP SPEC "Long messages" + app isLongText; pattern sources: Primer truncation, Dynatrace ExpandableText, SAP Fiori expandable text.
 
-## A5z. Follow the bottom = `ab` on a list [built v78, Gtex "go on" 2026-11-28]
+## A5z. Follow the bottom = `ab` on a list [built v78, Gtex "go on" 2026-11-28] **[TO REFINE LATER: not properly reviewed, rushed for the release (Gtex 2026-11-29)]**
 Reuses `ab` (keep at the bottom): on an `L` it means the list keeps to its newest end, like the PP chat. `## @MESSAGES L + pl ab`. Numbers from the current app (ui.js nearBottom/jumpButton): follows new rows only when you were under 80 px from the bottom; scrolled up over 60 px shows a "Jump to latest ↓" pill above the stuck bar; rows added while up show "N new ↓" (primary colour) and tapping goes to the first new row. Opening the screen starts at the bottom. Jetchat (M3 sample) does the same with a 56 dp threshold.
 
-## A6. Chat screen in the PP app + Site view [v79/v80, Gtex "go ahead" 2026-11-28]
+## A6. Chat screen in the PP app + Site view [v79/v80, Gtex "go ahead" 2026-11-28] **[TO REFINE LATER: not properly reviewed, rushed for the release (Gtex 2026-11-29)]**
 - PP app example now uses the TRY 2 chat screen (try-chat.layout) instead of the placeholder. Fixes found on the way: mods must come after the nav (`@SITE_PILL C_pill >> Site menu + bd@...`); a chip line with > or @fn makes data chips taps; Site menu = `## @SITE_LIST L x :: @CHAT.SITE + c`.
 - Site view (PP SPEC "Site view" + app siteview.js), opened from Site menu "Open the site page": header `# Site view + hd | @SV.TITLE T | @SV.PILL C_pill >> Site menu`; page tabs `## @PAGES L x :: @SV.PAGE + ct` with `### @NAME + bd@STATE` (data tabs now take per-tab badges); address `t` + reload + new tab; "Linked to chat" + Open chat, or "Import this chat"; placeholder for the page hole. States: replying = busy, ready, idle (new word, %outline).
 - Gaps: close (✕) on a linked tab; "+" at the end of the tab row; tabs wrap long names (M3 scrollable tabs not built); captions can't mix text and @DATA ("AI page · @SITE" needs a full data string).
 
-## A7. Chat sheet sub-screens + look fixes [v81, Gtex "do both" 2026-11-28]
+## A7. Chat sheet sub-screens + look fixes [v81, Gtex "do both" 2026-11-28] **[TO REFINE LATER: not properly reviewed, rushed for the release (Gtex 2026-11-29)]**
 - Chat sheet follows the wireframe: name row (opens Rename, sub "Rename"), Tags, Actions (Copy, Share or export…, Pin to top, Move to folder… with where it is, Sub-chats), Versions and branches, History ("Saved 02:21 · N messages").
 - New screens: Rename (M3 dialog: field, Cancel / Save), Move to (pick one + New folder…), Sub-chats, History (this chat's commits), Full text (what was sent, plain text, line breaks kept). PP app example now has no "no group named" warnings.
 - Looks (Mirror 2026-11-24 list): reply foot is ONE row (`#### ⋯ + ec | arrows | @TIME T_hint`), opened it shows actions, the reply's tags, the chat's tags muted (C_muted), Add tag; Quick edit has one Edit pill in its title row (`Edit b_pill >> Edit profile`); drawer footer has a divider line; Find hint was already there. Globe icon: not in Iske (PP app's action row only).
 - Renderer: plain (`nm`) text keeps line breaks.
-- Gaps: "⋯" is a text dot row, not the Material more icon; "+ tag" can't be written (a + starts modifiers), so it reads "Add tag".
+- Gaps: ~~"⋯" is a text dot row~~ (v83: drawn as Material more_horiz); "+ tag" can't be written (a + starts modifiers), so it reads "Add tag".
+
+## A8. Tab row parts, scrollable tabs [v83/v84, Gtex "yes" 2026-11-29] **[TO REFINE LATER: not properly reviewed, rushed for the release (Gtex 2026-11-29)]**
+Reuses "|" (parts after an expandable header already sit in its header row). No new names.
+- A part after "|" on a tab list line sits at the END of the tab row: `## @PAGES L x :: @SV.PAGE + ct | ⊕ @new_tab`.
+- A part after "|" on the tab line sits INSIDE each tab: `### @NAME + bd@STATE | ✕ @close_tab + hd@LINKED-` (the ✕ shows on linked tabs only). Tapping it runs its action, not the tab.
+- Tabs that don't fit side by side scroll (M3 scrollable tab row, Compose TabRowDefaults: 52 dp start edge, 90 dp minimum tab); the picked tab is kept in view; the end part stays visible.
+- Same for pick-one chips (`C + c`).
