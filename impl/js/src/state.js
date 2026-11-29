@@ -25,7 +25,12 @@ export function fitState(app, state) {
 const ok = (state, data, effects = []) => ({ state, data, effects });
 const log = text => ({ type: 'log', text });
 
-function go(app, { state, data }, a) {
+// env.controlled: the app keeps where it is (its own screen stack); a tap that goes somewhere
+// only tells it, and it answers with a "nav" action.
+const told = (state, data, a) => ok(state, data, [{ type: 'nav', nav: a.nav || { type: '<' }, label: a.label || '', from: a.from || null }]);
+
+function go(app, { state, data }, a, env = {}) {
+  if (env.controlled) return told(state, data, a);
   if (a.nav.type === '<') return back(app, { state, data });
   const to = (a.nav.to || a.label).toLowerCase();
   const g = app.groups[to];
@@ -39,7 +44,8 @@ function go(app, { state, data }, a) {
   return ok({ ...state, pops: [], stack: [...state.stack, state.page], page: to }, data);
 }
 
-function back(app, { state, data }) {
+function back(app, { state, data }, a = {}, env = {}) {
+  if (env.controlled) return told(state, data, { ...a, nav: { type: '<' } });
   if (state.pops.length) return ok({ ...state, pops: state.pops.slice(0, -1) }, data);
   if (!state.stack.length) return ok(state, data);
   return ok({ ...state, page: state.stack[state.stack.length - 1], stack: state.stack.slice(0, -1) }, data);
@@ -130,7 +136,7 @@ function guideStep(app, { state, data }, a) {
 function key(app, store, a, env) {
   const { state, data } = store;
   if (a.combo === 'escape' && state.guide) return ok({ ...state, guide: null }, data);
-  if (a.combo === 'escape' && state.pops.length) return back(app, store);
+  if (a.combo === 'escape' && (state.pops.length || env.controlled)) return back(app, store, a, env);
   const hit = view(app, store, env).keys.find(k => k.combo === a.combo);
   return hit ? reduce(app, store, hit.act, env) : ok(state, data);
 }
@@ -147,7 +153,18 @@ function jump(app, { state, data }, a) {
   return ok({ ...state, follow: { ...state.follow, [a.k]: { ...f, unseen: 0 } } }, data, [to]);
 }
 
+// The app says where it is (controlled mode): screen, stack, pop-ups, banners, toast.
+function nav(app, { state, data }, a) {
+  const has = p => !!app.groups[String(p).toLowerCase()];
+  const low = list => (list || []).map(p => String(p).toLowerCase()).filter(has);
+  const page = a.page && has(a.page) ? a.page.toLowerCase() : state.page;
+  const toast = a.toast && has(a.toast) ? a.toast.toLowerCase() : null;
+  return ok({ ...state, page, stack: a.stack ? low(a.stack) : state.stack, pops: low(a.pops),
+    banners: a.banners ? low(a.banners) : state.banners, toast: 'toast' in a ? toast : state.toast }, data);
+}
+
 const HANDLERS = {
+  nav,
   go, back, closeNote, chip, move, moveAcross, select, sel: select, selMode, tip, hideTip, guideStep, key, scroll, jump,
   run: (app, { state, data }, a) => ok(state, data, [{ type: 'run', fn: a.fn, label: a.label, ...(a.at ? { at: a.at } : {}) }, log(`ran ${a.fn}()`)]),
   press: (app, { state, data }, a) => ok(state, data, [log(`pressed "${a.label}"`)]),

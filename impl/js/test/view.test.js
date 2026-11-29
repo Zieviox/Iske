@@ -96,3 +96,19 @@ test('@DATA words inside a title read their data', () => {
   const s = make('# Home\n## AI page · @SITE T', { SITE: 'DeepSeek' });
   assert.equal(root(s).screen.kids[0].text, 'AI page · DeepSeek');
 });
+
+test('controlled: taps that go somewhere only tell the app; nav sets where it is; titles read data', () => {
+  const s = make('# Home\n## Settings >\n\n# Sheet + d\n## Hi T\n\n# Profile + hd | @P.NAME T\n## Body T', { P: { NAME: 'Story' } });
+  const env = { controlled: true };
+  const btn = view(s.app, s.store, env).root.screen.kids[0];
+  const r = act(s.app, s.store, { ...btn.on.tap, from: btn.k }, env);
+  assert.equal(r.store.state.page, 'home');
+  assert.equal(r.effects[0].type, 'nav');
+  assert.equal(r.effects[0].nav.type, '>');
+  const esc = act(s.app, s.store, { t: 'key', combo: 'escape' }, env);
+  assert.equal(esc.effects[0].nav.type, '<');
+  const n = act(s.app, s.store, { t: 'nav', page: 'Profile', pops: ['Sheet', 'Nowhere'] }, env).store;
+  assert.equal(n.state.page, 'profile');
+  assert.deepEqual(n.state.pops, ['sheet']);
+  assert.ok(JSON.stringify(view(s.app, n, env).root.top).includes('Story'));
+});
