@@ -52,10 +52,15 @@ export function dataRefOf(n, cx) {
   return r ? ref(cx, r) : null;
 }
 
+// The list item a line sits in (or the item a reusable piece stands for).
+export const atOf = cx => cx.scope.itemPath || cx.scope.at || null;
+
 // What a tap does: go somewhere (> >> <), run the app's function, or just say it was pressed.
-export function tapAct(n, label, fn = fnName(n)) {
+// at: the data path of the list item the line sits in, so the app knows which row ran it.
+export function tapAct(n, label, fn = fnName(n), at = null) {
   if (n.nav) return { t: 'go', nav: n.nav, label };
-  return fn ? { t: 'run', fn, label } : { t: 'press', label };
+  if (!fn) return { t: 'press', label };
+  return at ? { t: 'run', fn, label, at } : { t: 'run', fn, label };
 }
 
 export const isPlainText = c => c.kind === 'T' || (!c.kind && !c.input && !c.nav && !c.children.length && !c.refs.length);

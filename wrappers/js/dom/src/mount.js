@@ -37,7 +37,9 @@ function runEffect(m, e) {
 }
 
 function onKey(m, e) {
-  if (e.target.closest && e.target.closest('textarea, input, [contenteditable], .CodeMirror')) return;
+  // In a shadow root the event's target is the host; the first element of its path is the real one.
+  const at = (e.composedPath && e.composedPath()[0]) || e.target;
+  if (at.closest && at.closest('textarea, input, [contenteditable], .CodeMirror')) return;
   const combo = keyCombo(e);
   const known = combo === 'escape' || m.last.keys.some(k => k.combo === combo);
   if (!known) return;

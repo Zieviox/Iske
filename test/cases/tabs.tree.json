@@ -74,7 +74,11 @@
           "tap": {
            "t": "run",
            "fn": "close",
-           "label": "✕"
+           "label": "✕",
+           "at": [
+            "PAGES",
+            0
+           ]
           }
          },
          "variant": "icon",
@@ -116,7 +120,11 @@
           "tap": {
            "t": "run",
            "fn": "close",
-           "label": "✕"
+           "label": "✕",
+           "at": [
+            "PAGES",
+            1
+           ]
           }
          },
          "variant": "icon",

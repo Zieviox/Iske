@@ -149,7 +149,7 @@ function jump(app, { state, data }, a) {
 
 const HANDLERS = {
   go, back, closeNote, chip, move, moveAcross, select, sel: select, selMode, tip, hideTip, guideStep, key, scroll, jump,
-  run: (app, { state, data }, a) => ok(state, data, [{ type: 'run', fn: a.fn, label: a.label }, log(`ran ${a.fn}()`)]),
+  run: (app, { state, data }, a) => ok(state, data, [{ type: 'run', fn: a.fn, label: a.label, ...(a.at ? { at: a.at } : {}) }, log(`ran ${a.fn}()`)]),
   press: (app, { state, data }, a) => ok(state, data, [log(`pressed "${a.label}"`)]),
   set: (app, { state, data }, a) => setVal(state, data, a, a.value),
   pick: (app, { state, data }, a) => setVal(state, data, a, a.value),

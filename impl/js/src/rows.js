@@ -2,7 +2,7 @@
 
 import { ICONS } from './grammar.js';
 import { modOf, tuckLines } from './data.js';
-import { kOf, under, labelOf, helpOf, fnName, tapAct, read, get, dataRefOf, isPlainText, lookOf, hasMod, R } from './ctx.js';
+import { kOf, under, labelOf, helpOf, fnName, tapAct, atOf, read, get, dataRefOf, isPlainText, lookOf, hasMod, R } from './ctx.js';
 
 const render = (n, cx) => R.render(n, cx);
 
@@ -62,7 +62,7 @@ export function renderButton(n, cx, fn, iS) {
   row.variant = icon ? 'icon' : n.input === 'b' ? 'button' : null;
   row.chev = !!(n.nav && n.nav.type !== '<' && !icon);
   row.look = lookOf(cx, iS, n.line, 'b');
-  row.on.tap = tapAct(n, row.label, fn);
+  row.on.tap = tapAct(n, row.label, fn, atOf(cx));
   return row;
 }
 
@@ -90,7 +90,7 @@ function renderToggle(n, cx, model) {
   const fn = fnName(n);
   const tap = !cx.pick && (n.nav || fn);
   const row = itemShell(n, cx, tap ? 'item' : 'label');
-  if (tap) row.on.tap = tapAct(n, row.label, fn);
+  if (tap) row.on.tap = tapAct(n, row.label, fn, atOf(cx));
   if (cx.pick) {
     row.radio = { on: !!model.value };
     row.on.tap = model.change;
@@ -149,7 +149,7 @@ export function renderText(n, cx) {
   const node = { t: 'text', k: kOf(n, cx), text, format: n.kind === 'I' ? 'image' : textFormat(n, text),
     look: lookOf(cx, n.kS, n.line, n.kind), help: helpOf(n, cx), on: {} };
   // A text with > or @fn is a tap (a chat title that opens its sheet).
-  if (n.nav || fnName(n)) node.on.tap = tapAct(n, text);
+  if (n.nav || fnName(n)) node.on.tap = tapAct(n, text, fnName(n), atOf(cx));
   const lines = n.kind === 'T' && hasMod(n, 'ec') ? tuckLines(n, text) : 0;
   if (lines) node.tuck = { lines, open: !!cx.state.open[node.k], toggle: { t: 'open', k: node.k, was: !!cx.state.open[node.k] } };
   return node;

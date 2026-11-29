@@ -1,7 +1,7 @@
 // Lists, pick-one (tabs, dropdown), chips, reusable pieces, U inputs and "A | B" splits.
 
 import { hasMod, modOf, badges, refGet } from './data.js';
-import { kOf, under, labelOf, fillRefs, fnName, tapAct, ref, get, warn, ctxOf, dataRefOf, lookOf, R } from './ctx.js';
+import { kOf, under, labelOf, fillRefs, fnName, tapAct, atOf, ref, get, warn, ctxOf, dataRefOf, lookOf, R } from './ctx.js';
 import { expandable, markOf, isIconButton } from './rows.js';
 import { newNode } from './parse.js';
 
@@ -132,7 +132,7 @@ export function renderChips(n, cx) {
   const look = lookOf(cx, n.kS, n.line, 'C');
   const items = pickChoices(n, cx).map((c, i) => {
     const tn = [c.node, n].find(x => x && (x.nav || fnName(x)));
-    const act = tn ? tapAct(tn, c.label) : { t: 'chip', k, path: r && r.path ? r.path : null, label: c.label };
+    const act = tn ? tapAct(tn, c.label, fnName(tn), atOf(c.cx || cx)) : { t: 'chip', k, path: r && r.path ? r.path : null, label: c.label };
     return { k: k + '#' + i, label: c.label, on: !tn && cur.includes(c.label), act, look };
   });
   const cap = n.titleRef ? (n.title ? fillRefs(n.title, cx) : '') : labelOf(n, cx);
@@ -150,7 +150,8 @@ export function useDef(def, n, cx) {
   }
   const params = {};
   def.params.forEach((p, i) => { if (n.refs[i]) params[p] = ref(cx, n.refs[i]); });
-  const cx2 = { ...cx, scope: { params, itemPath: null }, key: k, part: null, inh: null, headParts: null, depth };
+  // at: the list item the piece stands for, so a tap inside it tells the app which one.
+  const cx2 = { ...cx, scope: { params, itemPath: null, at: atOf(cx) }, key: k, part: null, inh: null, headParts: null, depth };
   return { t: 'group', k, kids: def.children.map(c => render(c, cx2)).filter(Boolean) };
 }
 
@@ -158,7 +159,7 @@ export function useDef(def, n, cx) {
 // row the line sits under; hover shows the line as an icon button on that row.
 export function renderInput(n, cx) {
   const label = labelOf(n, cx);
-  const act = tapAct(n, label);
+  const act = tapAct(n, label, fnName(n), atOf(cx));
   const tr = n.triggers || [];
   if (!tr.length) warn(cx, `line ${n.line}: U needs a trigger after it (keys, hover, hold, rclick)`);
   tr.filter(t => !['hover', 'hold', 'rclick'].includes(t)).forEach(combo => cx.out.keys.push({ combo, act }));

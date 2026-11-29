@@ -1644,9 +1644,11 @@ footer{max-width:1360px;margin:20px auto 0;font-size:12px;color:var(--mut)}
     const r = n.refs.filter((x) => !/^@[a-z_]\w*$/.test(x)).pop();
     return r ? ref(cx, r) : null;
   }
-  function tapAct(n, label, fn = fnName(n)) {
+  var atOf = (cx) => cx.scope.itemPath || cx.scope.at || null;
+  function tapAct(n, label, fn = fnName(n), at2 = null) {
     if (n.nav) return { t: "go", nav: n.nav, label };
-    return fn ? { t: "run", fn, label } : { t: "press", label };
+    if (!fn) return { t: "press", label };
+    return at2 ? { t: "run", fn, label, at: at2 } : { t: "run", fn, label };
   }
   var isPlainText = (c) => c.kind === "T" || !c.kind && !c.input && !c.nav && !c.children.length && !c.refs.length;
   function colour(cx, v2) {
@@ -1725,7 +1727,7 @@ footer{max-width:1360px;margin:20px auto 0;font-size:12px;color:var(--mut)}
     row.variant = icon ? "icon" : n.input === "b" ? "button" : null;
     row.chev = !!(n.nav && n.nav.type !== "<" && !icon);
     row.look = lookOf(cx, iS, n.line, "b");
-    row.on.tap = tapAct(n, row.label, fn);
+    row.on.tap = tapAct(n, row.label, fn, atOf(cx));
     return row;
   }
   function valueModel(n, cx, label) {
@@ -1747,7 +1749,7 @@ footer{max-width:1360px;margin:20px auto 0;font-size:12px;color:var(--mut)}
     const fn = fnName(n);
     const tap = !cx.pick && (n.nav || fn);
     const row = itemShell(n, cx, tap ? "item" : "label");
-    if (tap) row.on.tap = tapAct(n, row.label, fn);
+    if (tap) row.on.tap = tapAct(n, row.label, fn, atOf(cx));
     if (cx.pick) {
       row.radio = { on: !!model.value };
       row.on.tap = model.change;
@@ -1819,7 +1821,7 @@ footer{max-width:1360px;margin:20px auto 0;font-size:12px;color:var(--mut)}
       help: helpOf(n, cx),
       on: {}
     };
-    if (n.nav || fnName(n)) node.on.tap = tapAct(n, text2);
+    if (n.nav || fnName(n)) node.on.tap = tapAct(n, text2, fnName(n), atOf(cx));
     const lines = n.kind === "T" && hasMod(n, "ec") ? tuckLines(n, text2) : 0;
     if (lines) node.tuck = { lines, open: !!cx.state.open[node.k], toggle: { t: "open", k: node.k, was: !!cx.state.open[node.k] } };
     return node;
@@ -1974,7 +1976,7 @@ footer{max-width:1360px;margin:20px auto 0;font-size:12px;color:var(--mut)}
     const look = lookOf(cx, n.kS, n.line, "C");
     const items = pickChoices(n, cx).map((c, i) => {
       const tn = [c.node, n].find((x) => x && (x.nav || fnName(x)));
-      const act2 = tn ? tapAct(tn, c.label) : { t: "chip", k, path: r && r.path ? r.path : null, label: c.label };
+      const act2 = tn ? tapAct(tn, c.label, fnName(tn), atOf(c.cx || cx)) : { t: "chip", k, path: r && r.path ? r.path : null, label: c.label };
       return { k: k + "#" + i, label: c.label, on: !tn && cur.includes(c.label), act: act2, look };
     });
     const cap = n.titleRef ? n.title ? fillRefs(n.title, cx) : "" : labelOf(n, cx);
@@ -1991,12 +1993,12 @@ footer{max-width:1360px;margin:20px auto 0;font-size:12px;color:var(--mut)}
     def.params.forEach((p, i) => {
       if (n.refs[i]) params[p] = ref(cx, n.refs[i]);
     });
-    const cx2 = { ...cx, scope: { params, itemPath: null }, key: k, part: null, inh: null, headParts: null, depth };
+    const cx2 = { ...cx, scope: { params, itemPath: null, at: atOf(cx) }, key: k, part: null, inh: null, headParts: null, depth };
     return { t: "group", k, kids: def.children.map((c) => render2(c, cx2)).filter(Boolean) };
   }
   function renderInput(n, cx) {
     const label = labelOf(n, cx);
-    const act2 = tapAct(n, label);
+    const act2 = tapAct(n, label, fnName(n), atOf(cx));
     const tr = n.triggers || [];
     if (!tr.length) warn(cx, `line ${n.line}: U needs a trigger after it (keys, hover, hold, rclick)`);
     tr.filter((t2) => !["hover", "hold", "rclick"].includes(t2)).forEach((combo) => cx.out.keys.push({ combo, act: act2 }));
@@ -2396,7 +2398,7 @@ footer{max-width:1360px;margin:20px auto 0;font-size:12px;color:var(--mut)}
     key,
     scroll,
     jump,
-    run: (app2, { state, data }, a) => ok(state, data, [{ type: "run", fn: a.fn, label: a.label }, log(`ran ${a.fn}()`)]),
+    run: (app2, { state, data }, a) => ok(state, data, [{ type: "run", fn: a.fn, label: a.label, ...a.at ? { at: a.at } : {} }, log(`ran ${a.fn}()`)]),
     press: (app2, { state, data }, a) => ok(state, data, [log(`pressed "${a.label}"`)]),
     set: (app2, { state, data }, a) => setVal(state, data, a, a.value),
     pick: (app2, { state, data }, a) => setVal(state, data, a, a.value),
@@ -3262,7 +3264,8 @@ footer{max-width:1360px;margin:20px auto 0;font-size:12px;color:var(--mut)}
     else if (m.opts.onEffect) m.opts.onEffect(e);
   }
   function onKey(m, e) {
-    if (e.target.closest && e.target.closest("textarea, input, [contenteditable], .CodeMirror")) return;
+    const at2 = e.composedPath && e.composedPath()[0] || e.target;
+    if (at2.closest && at2.closest("textarea, input, [contenteditable], .CodeMirror")) return;
     const combo = keyCombo(e);
     const known = combo === "escape" || m.last.keys.some((k) => k.combo === combo);
     if (!known) return;
