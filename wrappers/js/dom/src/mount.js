@@ -46,13 +46,17 @@ function onKey(m, e) {
 }
 
 // opts: { app, store, env: { dark }, msym, md: { marked, purify }, onEffect, onStore }
-export function mount(host, opts) {
+export const mount = (host, opts) => createMount(host, opts, patch, () => { host.innerHTML = ''; });
+
+// The same loop for any wrapper: drawInto(host, vnodes, play) puts the vnodes on screen
+// (this keyed patcher, or Preact in wrappers/js/preact); clear() empties the host.
+export function createMount(host, opts, drawInto, clear) {
   const m = { host, opts, app: opts.app, store: opts.store, env: opts.env || {}, later: [], last: null };
   const D = makeD(m);
   m.draw = () => {
     m.last = view(m.app, m.store, m.env);
     setVars(host, m.app, m.env, m.last.root);
-    patch(host, drawRoot(m.last.root, D), play);
+    drawInto(host, drawRoot(m.last.root, D), play);
     m.later.splice(0).forEach(f => f());
     if (opts.onDraw) opts.onDraw(m.last);
   };
@@ -73,6 +77,6 @@ export function mount(host, opts) {
     setOpts(o) { Object.assign(m.opts, o); m.draw(); },
     // A new app, store or env (dark mode): drawn at once, lists settle to their end.
     update(next) { Object.assign(m, next); m.dispatch({ t: 'init' }); },
-    unmount() { document.removeEventListener('keydown', keys); host.innerHTML = ''; },
+    unmount() { document.removeEventListener('keydown', keys); clear(); },
   };
 }

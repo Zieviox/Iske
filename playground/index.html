@@ -3119,13 +3119,16 @@ span.CodeMirror-selectedtext { background: none; }
     e.preventDefault();
     m.dispatch({ t: "key", combo });
   }
-  function mount(host, opts) {
+  var mount = (host, opts) => createMount(host, opts, patch, () => {
+    host.innerHTML = "";
+  });
+  function createMount(host, opts, drawInto, clear) {
     const m = { host, opts, app: opts.app, store: opts.store, env: opts.env || {}, later: [], last: null };
     const D = makeD(m);
     m.draw = () => {
       m.last = view(m.app, m.store, m.env);
       setVars(host, m.app, m.env, m.last.root);
-      patch(host, drawRoot(m.last.root, D), play);
+      drawInto(host, drawRoot(m.last.root, D), play);
       m.later.splice(0).forEach((f) => f());
       if (opts.onDraw) opts.onDraw(m.last);
     };
@@ -3156,7 +3159,7 @@ span.CodeMirror-selectedtext { background: none; }
       },
       unmount() {
         document.removeEventListener("keydown", keys);
-        host.innerHTML = "";
+        clear();
       }
     };
   }
