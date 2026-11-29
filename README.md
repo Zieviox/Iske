@@ -26,6 +26,29 @@ look; a style sheet changes it.
 | `examples/` | Real layouts: `pp/` is the PromptPipe app. |
 | `test/` | Shared layouts with expected results that every implementation must pass. |
 
+## Using Iske in an app
+
+An app gives Iske a layout, a style sheet and its data, and runs the functions the layout names.
+
+- **ES modules (bundler or browser):** import `impl/js/index.js` and a wrapper's `mount`:
+  `wrappers/js/dom` (no UI library) or `wrappers/js/preact`. See each wrapper's README.
+- **Plain scripts (no bundler):** `wrappers/js/preact/dist/iske-preact.js` sets
+  `globalThis.Iske = { createApp, initState, mount, css, ... }`. Rebuild it with
+  `cd wrappers/js/preact && node build.mjs` after changing `impl/` or the wrappers, and commit it.
+
+```js
+const app = Iske.createApp({ layout, style });
+const ui = Iske.mount(el, { preact, app, store: { state: Iske.initState(app), data },
+  onEffect: (e) => e.type === 'run' && myFunctions[e.fn]?.(Iske.walk(ui.store.data, e.at)),
+  onStore: (store, action) => { /* a control wrote action.path = action.value */ } });
+ui.dispatch({ t: 'data', data: newData });   // when the app's data changes
+```
+
+A tap on `@fn` gives the app a `run` effect (`fn`, and `at` = the list item's data path when the
+line sits in a data list). Controls with `:` or `::` write into the data; `onStore` sees each
+write. Pin a version in the app rather than following `main`: PromptPipe does it with
+`scripts/iske_update.py` in promptpipe-plugins (copies `dist/iske-preact.js` at a pinned commit).
+
 ## Status
 
 First release, rushed: `impl/js` holds every rule, `wrappers/js/dom` draws it, and the
