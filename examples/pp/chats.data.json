@@ -1,0 +1,68 @@
+{
+ "UI": {
+  "QUERY": "",
+  "SELECTING": false
+ },
+ "SEL_TEXT": "2 picked",
+ "TAGS": [
+  "#draft",
+  "#rp",
+  "#story"
+ ],
+ "FOUND": [],
+ "PINNED": [
+  {
+   "NAME": "Harbour story",
+   "STATUS": "Replying…",
+   "TAGS_TEXT": "#story #draft #rp",
+   "CURRENT": true
+  }
+ ],
+ "FOLDERS": [
+  {
+   "NAME": "Worlds",
+   "CHATS": [
+    {
+     "NAME": "Character sheet: Ilse",
+     "STATUS": "",
+     "TAGS_TEXT": "#rp #characters"
+    },
+    {
+     "NAME": "Plot knots",
+     "STATUS": "",
+     "TAGS_TEXT": "#story"
+    }
+   ],
+   "FOLDERS": [
+    {
+     "NAME": "Places",
+     "CHATS": [
+      {
+       "NAME": "Harbour town",
+       "STATUS": "",
+       "TAGS_TEXT": "#rp"
+      }
+     ],
+     "FOLDERS": []
+    }
+   ]
+  },
+  {
+   "NAME": "Drafts",
+   "CHATS": [],
+   "FOLDERS": []
+  }
+ ],
+ "LOOSE": [
+  {
+   "NAME": "Feedback on chapter 3",
+   "STATUS": "new",
+   "TAGS_TEXT": "#feedback #draft"
+  },
+  {
+   "NAME": "Plain test",
+   "STATUS": "",
+   "TAGS_TEXT": ""
+  }
+ ]
+}

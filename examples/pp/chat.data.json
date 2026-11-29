@@ -1,0 +1,132 @@
+{
+  "TITLE": "Harbour story",
+  "SITE_PILL": [
+    "DeepSeek · V3 ⌄"
+  ],
+  "SITE_STATE": "ready",
+  "SITE_UPDATE": true,
+  "UNREAD": true,
+  "DRAFT": "",
+  "REPLYING": false,
+  "CHAT": {
+    "PINNED": true,
+    "SITE": "DeepSeek",
+    "NAME_EDIT": "Harbour story",
+    "FOLDER": "Top level (no folder)",
+    "FOLDER_TEXT": "Top level",
+    "SAVED_TEXT": "Saved 02:21 · 4 messages",
+    "SUBCHATS": [
+      {
+        "NAME": "Door lore",
+        "SUB": "3 messages"
+      }
+    ],
+    "COMMITS": [
+      {
+        "NAME": "reply: Frost held the ropes",
+        "TIME": "02:21"
+      },
+      {
+        "NAME": "you: Make it colder",
+        "TIME": "02:20"
+      },
+      {
+        "NAME": "seed Harbour story",
+        "TIME": "02:14"
+      }
+    ]
+  },
+  "TAGS": [
+    "#story",
+    "#draft"
+  ],
+  "SITE_LIST": [
+    {
+      "NAME": "DeepSeek"
+    },
+    {
+      "NAME": "Qwen"
+    }
+  ],
+  "MESSAGES": [
+    {
+      "ROLE": "user",
+      "TEXT": "Write the opening of a harbour story at dawn.",
+      "BRANCH_TEXT": ""
+    },
+    {
+      "ROLE": "reply",
+      "SITE": "DeepSeek",
+      "TEXT": "## Dawn\nThe harbour woke **slowly**, gulls first, then the ropes.\n\n- fog on the water\n- a bell, *twice*\n\n> Nobody sails before the bell.\n\nUse `ROPE_LEN` here:\n```\nrope = 40 m\n```",
+      "FOOT_TEXT": "Thought for 4 s · sent with 3",
+      "THINKING": "Set the mood with sound before sight.",
+      "SENT_WITH": [
+        "Master prompt",
+        "Story & Prose",
+        "Your message"
+      ],
+      "VERSION_TEXT": "2/3",
+      "TIME": "02:16",
+      "OWN_TAGS": [
+        "#draft"
+      ],
+      "CHAT_TAGS": [
+        "#story",
+        "#rp"
+      ]
+    },
+    {
+      "ROLE": "user",
+      "TEXT": "Make it colder. Here are my notes for this part:\n1. Frost on the ropes\n2. Breath that hangs in the air\n3. The bell sounds dull\n4. Ice at the edge of the slipway\n5. Gulls stay quiet\n6. The harbourmaster wears two coats\n7. Nets frozen stiff\n8. A child counts the boats\n9. Smoke from one chimney only\n10. Keep it under 300 words",
+      "BRANCH_TEXT": "Branch 2/2"
+    },
+    {
+      "ROLE": "reply",
+      "SITE": "DeepSeek",
+      "TEXT": "Frost held the ropes stiff as iron.",
+      "FOOT_TEXT": "Thought for 2 s · sent with 3",
+      "THINKING": "Cold through touch.",
+      "SENT_WITH": [
+        "Master prompt",
+        "Your message"
+      ],
+      "VERSION_TEXT": "",
+      "TIME": "02:21",
+      "OWN_TAGS": [],
+      "CHAT_TAGS": [
+        "#story",
+        "#rp"
+      ]
+    }
+  ],
+  "PAGES": [
+    {
+      "NAME": "Harbour story",
+      "STATE": "busy"
+    },
+    {
+      "NAME": "Plot knots",
+      "STATE": "ready"
+    },
+    {
+      "NAME": "chat.deepseek.com",
+      "STATE": "idle"
+    }
+  ],
+  "SV": {
+    "PAGE": "Harbour story",
+    "URL": "https://chat.deepseek.com/a/chat/s/1f3c",
+    "LINKED": "Harbour story",
+    "TITLE": "AI page · DeepSeek",
+    "PILL": [
+      "Profile and site"
+    ],
+    "LINK_TEXT": "Linked to chat: Harbour story"
+  },
+  "MOVE_TO": [
+    "Top level (no folder)",
+    "Worlds",
+    "Drafts"
+  ],
+  "FULL_TEXT": "[Master prompt]\nYou are a careful story editor.\n\n[Story & Prose]\nWrite vivid, concrete prose. Keep the user's voice.\n\n[Your message]\nWrite the opening of a harbour story at dawn."
+}

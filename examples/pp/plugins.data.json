@@ -1,0 +1,101 @@
+{
+ "PLUGINS": {
+  "TAB": "Profile",
+  "FILTER": "All"
+ },
+ "UPDATE_COUNT": 3,
+ "UPDATE_TEXT": "3 updates available",
+ "PROFILE": {
+  "NAME": "Story writing",
+  "BLOCKS": [
+   {
+    "NAME": "System prompt: Story voice",
+    "ON": true,
+    "SUB": "Adds text · system prompt"
+   },
+   {
+    "NAME": "Memory",
+    "ON": true,
+    "SUB": "Adds text"
+   },
+   {
+    "NAME": "System prompt: No clichés",
+    "ON": true,
+    "SUB": "Adds text · system prompt"
+   },
+   {
+    "NAME": "Your message",
+    "ON": true,
+    "SUB": "Your text goes here. Move it anywhere."
+   }
+  ]
+ },
+ "INSTALLED": [
+  {
+   "NAME": "Roleplay",
+   "SUB": "Tool · 1.0.0 → 1.1.0",
+   "UPDATE": "Update"
+  },
+  {
+   "NAME": "Qwen Chat",
+   "SUB": "AI site · 1.6.0 → 1.7.0",
+   "UPDATE": "Update"
+  },
+  {
+   "NAME": "DeepSeek",
+   "SUB": "AI site · 1.1.0",
+   "UPDATE": ""
+  },
+  {
+   "NAME": "Memory",
+   "SUB": "Message plugin · 2.4.0 → 2.5.0",
+   "UPDATE": "Update"
+  },
+  {
+   "NAME": "Sub-chats",
+   "SUB": "Message plugin · 1.1.0",
+   "UPDATE": ""
+  },
+  {
+   "NAME": "Base64",
+   "SUB": "Message plugin · 1.1.0",
+   "UPDATE": ""
+  }
+ ],
+ "OFFERS": [
+  {
+   "NAME": "Qwen Chat",
+   "SUB": "Plugin · provider · 1.6.3"
+  },
+  {
+   "NAME": "Paper",
+   "SUB": "Plugin · theme · 1.0.0"
+  }
+ ],
+ "FAILED": [],
+ "SOURCES": [
+  {
+   "URL": "friend/pp-plugins",
+   "ON": true,
+   "KEY": "Key 3fa9c1d2…"
+  }
+ ],
+ "RUNTIME": [
+  {
+   "NAME": "Screen",
+   "SUB": "0.9.2 · built-in",
+   "UPDATE": ""
+  },
+  {
+   "NAME": "Chats",
+   "SUB": "0.9.2 · built-in",
+   "UPDATE": ""
+  }
+ ],
+ "PROFILES": [
+  "Story writing",
+  "Writing feedback",
+  "Plain"
+ ],
+ "PROFILE_DOT": true
+}

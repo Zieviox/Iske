@@ -1,0 +1,430 @@
+// TRY 1: PP Chats drawer in Iske, from the rewrite code (runtime-screen/lists.js drawer_render,
+// chat_row, folder_rows) and the wireframe (Settings at the bottom). Draft only.
+// Every "??" comment is something Iske can't say yet.
+
+# Chat + hd | ☰ > Chats + bd@UNREAD | @TITLE T >> Chat sheet | @SITE_PILL C_pill >> Site menu + bd@SITE_STATE bd@SITE_UPDATE | 🔍 b_find > Find | ? @help
+## Find U ctrl+k f3 >> Find
+
+// "ab" on a list: it follows new messages only when you are at the bottom;
+// scrolled up, a "Jump to latest" pill shows ("N new" when messages came in).
+## @MESSAGES L + pl ab
+
+// Your message: a bubble on the right.
+// Long ones (over 8 lines / 600 chars) show 6 lines fading out + "Show more" (ec).
+### You + hd@ROLE-reply
+#### @TEXT T + bu ec
+#### ◂ @branch_prev + hd@BRANCH_TEXT- | @BRANCH_TEXT T | ▸ @branch_next + hd@BRANCH_TEXT-
+#### Copy @copy | Edit @edit
+
+// A reply: plain full-width Markdown.
+### @SITE + hd@ROLE-user
+#### @TEXT T
+#### @FOOT_TEXT + ec
+##### @THINKING T
+##### Sent with @SENT_WITH C
+##### Show the full text >> Full text
+// The foot is ONE row (wireframe): actions toggle, version arrows, time.
+// Opened: the actions, this reply's tags, then the chat's tags muted (C_muted).
+#### ⋯ + ec | ◂ @version_prev + hd@VERSION_TEXT- | @VERSION_TEXT T | ▸ @version_next + hd@VERSION_TEXT- | @TIME T_hint
+##### Copy @copy | Quote @quote | Send again @send_again | Select text @select_text
+##### @OWN_TAGS C
+##### @CHAT_TAGS C_muted "From the chat tags"
+##### Add tag @tag_add
+
+// Message bar, stuck to the bottom: the box grows to 6 lines, its buttons sit under it.
+## Bar + ab cp
+### Message t :: @DRAFT + ml6
+### ⊕ > Quick edit | ⤢ @bigger | ▷ @send + hd@REPLYING | ■ @stop + hd@REPLYING-
+### Bigger U ctrl+e @bigger
+### Send U ctrl+enter @send
+
+// A reply finishing in another chat: a toast, tap to go there.
+# Reply ready + ts
+## Open @open_ready
+
+# Chat sheet
+// Wireframe "Chat" sheet: the name row opens Rename, then tags, Actions,
+// Versions and branches, History.
+## @TITLE >> Rename
+### Rename T
+## Tags @TAGS C
+## Actions
+### Copy the whole chat @copy_chat
+### Share or export… @share
+### Pin to top x :: @CHAT.PINNED
+### Move to folder… > Move to
+#### @CHAT.FOLDER_TEXT T
+### Sub-chats > Sub-chats
+## Versions and branches
+### Switch with the arrows @versions_help
+#### Send again keeps the old reply. Edit and resend branches the chat from that message. T
+## History
+### @CHAT.SAVED_TEXT > History
+
+# Rename
+## Name t :: @CHAT.NAME_EDIT
+## Cancel < | Save @rename_save + ae
+
+# Move to
+## @MOVE_TO L x :: @CHAT.FOLDER + c
+## New folder… @folder_new
+
+# Sub-chats
+## New sub-chat here @subchat_new
+## @CHAT.SUBCHATS L
+### @NAME @subchat_open
+#### @SUB T
+
+// This chat's saved versions (git commits).
+# History
+## @CHAT.COMMITS L
+### @NAME @commit_open
+#### @TIME T
+
+// What was really sent for one reply (profile rows + your message).
+# Full text
+## @FULL_TEXT T + nm
+## Copy @copy_full | Close <
+
+# Site menu
+## @SITE_LIST L x :: @CHAT.SITE + c
+### @NAME
+## Open the site page > Site view
+
+// Site view (PP SPEC "Site view" + app siteview.js): one tab per site page with its
+// state dot, the address bar, reload, and what the page is linked to.
+// ?? 5: close (✕) on a linked tab, and "+" at the end of the tab row (here: on the address row).
+# Site view + hd | @SV.TITLE T | @SV.PILL C_pill >> Site menu
+## @PAGES L x :: @SV.PAGE + ct
+### @NAME + bd@STATE
+## Address t :: @SV.URL | ↻ @reload | ⊕ @new_tab
+## @SV.LINK_TEXT T + hd@SV.LINKED- | Open chat b @open_chat + hd@SV.LINKED-
+## Import this chat b_prim @import_page + hd@SV.LINKED
+## The site page shows here. T_hint
+
+# Chats + dfs | ✓ @select | ? @help | ✕ <
+
+## New chat b_prim @chat_new | Folder b @folder_new
+
+## Search chats, #tag t :: @UI.QUERY + sr
+
+## @TAGS C :: @UI.QUERY + c
+
+## Picked + hd@UI.SELECTING-
+### @SEL_TEXT T | Pin @pin_picked | Move >> Move to | Delete b_danger @delete_picked
+
+## Found @FOUND L + hd@UI.QUERY-
+### @NAME > Chat + n@STATUS
+#### @TAGS_TEXT T
+
+## Pinned @PINNED L + e m1 hd@UI.QUERY
+### @NAME > Chat + n@STATUS ht@CURRENT
+#### @TAGS_TEXT T
+#### Unpin U hold @unpin
+#### 📌 U hover @unpin
+
+## @FOLDERS L + m2 hd@UI.QUERY
+### Folder @NAME @CHATS @FOLDERS
+
+## @LOOSE L + m1 hd@UI.QUERY
+### @NAME > Chat + n@STATUS
+#### @TAGS_TEXT T
+
+## On the site… >> On the site
+
+## Settings > + i@./settings ab
+
+# Folder $name $chats $folders
+// A folder uses itself for its subfolders; it stops where FOLDERS is empty.
+## $name + e | ✎ >> Folder menu
+### $chats L + m1
+#### @NAME > Chat + n@STATUS
+##### @TAGS_TEXT T
+### $folders L + m2
+#### Folder @NAME @CHATS @FOLDERS
+
+
+# Folder menu
+## Rename @folder_rename
+## New chat here @chat_new_here
+## Delete folder b_danger @folder_delete
+
+# On the site
+## Not written yet T
+## Back <
+
+
+// A reusable piece. Its values come in as $name $on $help.
+# Quick row $name $on $help
+## $name x :: $on + $help i@./block
+
+# Quick edit + d
+## @PROFILE.NAME T | Edit b_pill >> Edit profile
+## @BLOCKS L + m k
+### Quick row @NAME @ON @HELP
+## Add to your message L
+### Text file @text_file "Puts a file's text in the box" + i@./file
+#### Put its text in the box T
+### Several text files @text_files + i@./files
+### Attach files @attach_files + i@./attach
+### Settings b12 >
+
+# Edit profile
+## Name t :: @PROFILE.NAME
+## Done @save_profile
+## Cancel <
+
+
+
+# Find + dfu | ✕ <
+
+## Find chats and functions t :: @FIND.QUERY + sr
+
+## Recent @FIND.RECENT C + hd@FIND.QUERY
+### @NAME @find_run
+
+## Try C + hd@FIND.QUERY
+### model @find_try
+### profile @find_try
+### plugin @find_try
+### prompt @find_try
+### export @find_try
+### folder @find_try
+
+## In messages too: quotes for a phrase, #tag, in:folder, is:you T_hint + hd@FIND.QUERY
+
+## Chats @FIND.CHATS L + hd@FIND.CHATS-
+### @NAME > Chat
+
+## Functions @FIND.FUNCTIONS L + hd@FIND.FUNCTIONS-
+### @NAME @find_run | @KEY T_hint + ae
+#### @PLACE T
+
+## Settings @FIND.SETTINGS L + hd@FIND.SETTINGS-
+### @NAME @find_run
+#### @PLACE T
+
+## Messages @FIND.MESSAGES L + hd@FIND.MESSAGES-
+### @NAME > Chat
+#### @SNIPPET T
+
+// TRY 1: PP Settings in Iske, from the rewrite code (runtime-screen/sheets.js GROUPS,
+// SECTION_EXTRAS, runtime-records/schemas.json, plugins @d2cd94c 2026-11-24).
+// Draft only. Every "??" comment is something Iske can't say yet.
+
+# Settings
+## Plugins > + i@./plugins n@UPDATES
+### Profile blocks and the plugin library T
+## Prompt Library > + i@./prompt
+### System prompts you keep and link T
+## -
+## Look > + i@./look
+### Theme, accent, quick actions T
+## Sites > + i@./sites
+### Pages at once, waiting for replies T
+## Chats and Storage > + i@./storage
+### Chat folder, move chats, storage check T
+## Git > + i@./retry
+### History and backup T
+## -
+## Credentials > + i@./char
+### API keys, tokens, passwords T
+## Import and Export > + i@./impexp
+### Profiles, prompts, name clashes T
+## Local API > + i@./api
+### Address, token, folder T
+## -
+## Advanced > + i@./adv
+### Reset, safe mode, logs T
+## Help > + i@./help
+### Shortcuts, quick start T
+
+# Look
+## Light or dark L x :: @LOOK.MODE + c
+### As the system
+### Light
+### Dark
+## Accent L x :: @LOOK.ACCENT + c
+### Warm orange
+### Blue
+### Green
+### Rose
+### Violet
+## Theme @THEMES L x :: @LOOK.THEME + c
+## UI scale s 60,200 :: @LOOK.SCALE
+## Text size s 12,24 :: @LOOK.TEXT
+## Quick actions under replies L x :: @LOOK.QUICK_ACTIONS + c
+### Newest reply only
+### Every reply
+### Collapsed
+## Stay at the bottom while a reply comes in x :: @LOOK.STAY_AT_BOTTOM "Only if you were already there. Scrolled up, your place never moves."
+## Enter sends x :: @LOOK.ENTER_SENDS "Shift+Enter makes a new line"
+## Selections reach the keyboard in order x :: @LOOK.SELECTION_ORDERED "Text selected bottom to top is told to the keyboard start first. Turn off if your keyboard acts oddly with selections."
+## Back <
+
+# Sites
+## Pages at once s 1,10 :: @SITES.PAGES + st "How many chats can be answered at the same time. More than 5 uses a lot of memory and can look like a bot to the site."
+## Give up after this long with no activity on the page s 0,60 :: @SITES.IDLE_MIN "In minutes. 0 = no limit."
+## Give up after this long in total s 0,120 :: @SITES.TOTAL_MIN "In minutes. 0 = no limit."
+## Back <
+
+# Chats and Storage
+## Chat folder t :: @STORAGE.CHATS_FOLDER
+## Remove the old app's nested history folders @nested_remove
+### Copies the old app made of its chats folder inside itself, hundreds of levels deep T
+## Move all chats to another folder @chats_move
+## Allow all files access @files_access
+### Then restart the app T
+## Storage Check >
+## Back <
+
+# Git
+## Commit on every save x :: @GIT.COMMIT
+## Author name t :: @GIT.NAME
+## Author email t :: @GIT.EMAIL
+## Remote t :: @GIT.REMOTE
+## Push after every commit x :: @GIT.AUTO_PUSH
+## -
+## Push now b12 @git_push
+## Pull @git_pull
+## All commits >
+## Back <
+
+# Import and Export
+## Importing a name you already have L x :: @IMPORT.CLASH + c
+### Ask each time
+### Always keep both
+### Always replace
+## @PLUGIN_ROWS L
+### @LABEL @run
+## Back <
+
+# Local API
+## Address T
+### @API.ADDRESS T
+## API token @token_show
+### @API.TOKEN T
+## Make a new token @token_new
+### Apps using the old one need the new one T
+## Folder for chats made through the API t :: @API.FOLDER
+## Back <
+
+# Advanced
+## Reset to first launch >> Reset
+### Shows the welcome again. Chats, profiles and plugins stay. T
+## @SAFE_MODE_LABEL @safe_mode
+## Logs >
+### Every notice and error, failed sends, site problems; the core's log and crash record T
+## Stop background service b_danger @service_stop
+## -
+## Version T
+### @APP.VERSION T
+## Back <
+
+# Help
+## Show the ? button x :: @HELP.BUTTON
+## Shortcuts @help
+## Quick Start @quick_start
+## Back <
+
+# Reset
+## Reset to first launch? T
+## Reset b_danger @reset_first_launch
+## Cancel <
+
+// Their own screens, not written yet
+// TRY 1: PP Plugins screen in Iske, laid out like the wireframe, rows from the rewrite code (runtime-screen/sheets.js
+// "plugins", plugins @d2cd94c 2026-11-24). Draft only.
+// Every "??" comment is something Iske can't say yet.
+
+# Block $name $on $sub
+## $name x :: $on
+### $sub T
+
+# Plugins | ▷ @plugins_tour | ? @help | ✕ @close
+## Tab L :: @PLUGINS.TAB + ct
+
+### Profile + n@PROFILE_DOT
+#### Editing the active profile · tap to change @PROFILES L :: @PROFILE.NAME + cd
+#### Sent top to bottom @PROFILE.BLOCKS L + m
+##### Block @NAME @ON @SUB
+
+#### Add a row > Add a block
+##### System prompts and message plugins T
+
+### Library + n@UPDATE_COUNT
+#### Filter C :: @PLUGINS.FILTER + c
+
+##### All
+##### AI sites
+##### Message plugins
+##### Themes
+##### Tools
+
+#### Update all b_prim @update_all + hd@UPDATE_COUNT-0
+##### @UPDATE_TEXT T
+
+#### @INSTALLED L
+##### @NAME > Plugin + n@UPDATE
+###### @SUB T
+
+#### Get more @OFFERS L
+##### @NAME @install + i@./get
+###### @SUB T
+
+#### @FAILED L
+##### @NAME b_danger
+###### @ERROR T
+
+#### Plugin Sources L
+##### Official
+###### Zieviox/promptpipe-plugins · signed with the key built into the app T
+
+#### @SOURCES L
+##### @URL x :: @ON @source_remove
+###### @KEY · tap to remove T
+
+#### Add repository @source_add
+##### A friend's plugin repository, with a signed catalogue T
+
+#### Install L
+##### Install from a file @plugin_file_install + i@./impexp
+###### A plugin's .zip T
+
+##### Install from a link or an AI's answer > Install + i@./plus
+
+#### Runtime plugins @RUNTIME L + ec
+##### @NAME > Plugin + n@UPDATE
+###### @SUB T
+
+# Plugin
+## Not written yet T
+## Back <
+
+# Plugin Guide
+## Not written yet T
+## Back <
+
+# Add a block
+## Not written yet T
+## Back <
+
+# Install
+## Not written yet T
+## Back <
+
+# Prompt Library
+## Not written yet T
+## Back <
+# Credentials
+## Not written yet T
+## Back <
+# Storage Check
+## Not written yet T
+## Back <
+# All commits
+## Not written yet T
+## Back <
+# Logs
+## Not written yet T
+## Back <

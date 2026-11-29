@@ -1,0 +1,60 @@
+{
+ "THEMES": [
+  "Default",
+  "Ember",
+  "Paper"
+ ],
+ "LOOK": {
+  "MODE": "As the system",
+  "ACCENT": "Warm orange",
+  "THEME": "Default",
+  "SCALE": 100,
+  "TEXT": 14,
+  "QUICK_ACTIONS": "Newest reply only",
+  "STAY_AT_BOTTOM": true,
+  "ENTER_SENDS": false,
+  "SELECTION_ORDERED": true
+ },
+ "SITES": {
+  "PAGES": 5,
+  "IDLE_MIN": 0,
+  "TOTAL_MIN": 0
+ },
+ "STORAGE": {
+  "CHATS_FOLDER": "/sdcard/PromptPipe/history"
+ },
+ "GIT": {
+  "COMMIT": true,
+  "NAME": "",
+  "EMAIL": "",
+  "REMOTE": "",
+  "AUTO_PUSH": false
+ },
+ "IMPORT": {
+  "CLASH": "Ask each time"
+ },
+ "API": {
+  "ADDRESS": "http://127.0.0.1:7790/v1",
+  "TOKEN": "••••  · Show or Copy",
+  "FOLDER": ""
+ },
+ "APP": {
+  "VERSION": "0.8.0"
+ },
+ "HELP": {
+  "BUTTON": true
+ },
+ "UPDATES": 2,
+ "SAFE_MODE_LABEL": "Restart in safe mode",
+ "PLUGIN_ROWS": [
+  {
+   "LABEL": "Export profiles"
+  },
+  {
+   "LABEL": "Import profiles"
+  },
+  {
+   "LABEL": "Export system prompts"
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+// TRY 2: PP chat screen and message bar in Iske, from ui-redesign/SPEC.md (Header, Replies,
+// Message bar, Long messages, Versions and branches). Chat looks (pl, bu, cp, ml) are TRY.
+// Every "??" comment is something Iske can't say yet.
+
+# Chat + hd | ☰ > Chats + bd@UNREAD | @TITLE T >> Chat sheet | @SITE_PILL C_pill >> Site menu + bd@SITE_STATE bd@SITE_UPDATE | 🔍 b_find > Find | ? @help
+## Find U ctrl+k f3 >> Find
+
+// "ab" on a list: it follows new messages only when you are at the bottom;
+// scrolled up, a "Jump to latest" pill shows ("N new" when messages came in).
+## @MESSAGES L + pl ab
+
+// Your message: a bubble on the right.
+// Long ones (over 8 lines / 600 chars) show 6 lines fading out + "Show more" (ec).
+### You + hd@ROLE-reply
+#### @TEXT T + bu ec
+#### ◂ @branch_prev + hd@BRANCH_TEXT- | @BRANCH_TEXT T | ▸ @branch_next + hd@BRANCH_TEXT-
+#### Copy @copy | Edit @edit
+
+// A reply: plain full-width Markdown.
+### @SITE + hd@ROLE-user
+#### @TEXT T
+#### @FOOT_TEXT + ec
+##### @THINKING T
+##### Sent with @SENT_WITH C
+##### Show the full text >> Full text
+// The foot is ONE row (wireframe): actions toggle, version arrows, time.
+// Opened: the actions, this reply's tags, then the chat's tags muted (C_muted).
+#### ⋯ + ec | ◂ @version_prev + hd@VERSION_TEXT- | @VERSION_TEXT T | ▸ @version_next + hd@VERSION_TEXT- | @TIME T_hint
+##### Copy @copy | Quote @quote | Send again @send_again | Select text @select_text
+##### @OWN_TAGS C
+##### @CHAT_TAGS C_muted "From the chat tags"
+##### Add tag @tag_add
+
+// Message bar, stuck to the bottom: the box grows to 6 lines, its buttons sit under it.
+## Bar + ab cp
+### Message t :: @DRAFT + ml6
+### ⊕ > Quick edit | ⤢ @bigger | ▷ @send + hd@REPLYING | ■ @stop + hd@REPLYING-
+### Bigger U ctrl+e @bigger
+### Send U ctrl+enter @send
+
+// A reply finishing in another chat: a toast, tap to go there.
+# Reply ready + ts
+## Open @open_ready
+
+# Chat sheet
+// Wireframe "Chat" sheet: the name row opens Rename, then tags, Actions,
+// Versions and branches, History.
+## @TITLE >> Rename
+### Rename T
+## Tags @TAGS C
+## Actions
+### Copy the whole chat @copy_chat
+### Share or export… @share
+### Pin to top x :: @CHAT.PINNED
+### Move to folder… > Move to
+#### @CHAT.FOLDER_TEXT T
+### Sub-chats > Sub-chats
+## Versions and branches
+### Switch with the arrows @versions_help
+#### Send again keeps the old reply. Edit and resend branches the chat from that message. T
+## History
+### @CHAT.SAVED_TEXT > History
+
+# Rename
+## Name t :: @CHAT.NAME_EDIT
+## Cancel < | Save @rename_save + ae
+
+# Move to
+## @MOVE_TO L x :: @CHAT.FOLDER + c
+## New folder… @folder_new
+
+# Sub-chats
+## New sub-chat here @subchat_new
+## @CHAT.SUBCHATS L
+### @NAME @subchat_open
+#### @SUB T
+
+// This chat's saved versions (git commits).
+# History
+## @CHAT.COMMITS L
+### @NAME @commit_open
+#### @TIME T
+
+// What was really sent for one reply (profile rows + your message).
+# Full text
+## @FULL_TEXT T + nm
+## Copy @copy_full | Close <
+
+# Site menu
+## @SITE_LIST L x :: @CHAT.SITE + c
+### @NAME
+## Open the site page > Site view
+
+// Site view (PP SPEC "Site view" + app siteview.js): one tab per site page with its
+// state dot, the address bar, reload, and what the page is linked to.
+// ?? 5: close (✕) on a linked tab, and "+" at the end of the tab row (here: on the address row).
+# Site view + hd | @SV.TITLE T | @SV.PILL C_pill >> Site menu
+## @PAGES L x :: @SV.PAGE + ct
+### @NAME + bd@STATE
+## Address t :: @SV.URL | ↻ @reload | ⊕ @new_tab
+## @SV.LINK_TEXT T + hd@SV.LINKED- | Open chat b @open_chat + hd@SV.LINKED-
+## Import this chat b_prim @import_page + hd@SV.LINKED
+## The site page shows here. T_hint

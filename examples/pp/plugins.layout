@@ -1,0 +1,79 @@
+// TRY 1: PP Plugins screen in Iske, laid out like the wireframe, rows from the rewrite code (runtime-screen/sheets.js
+// "plugins", plugins @d2cd94c 2026-11-24). Draft only.
+// Every "??" comment is something Iske can't say yet.
+
+# Block $name $on $sub
+## $name x :: $on
+### $sub T
+
+# Plugins | ▷ @plugins_tour | ? @help | ✕ @close
+## Tab L :: @PLUGINS.TAB + ct
+
+### Profile + n@PROFILE_DOT
+#### Editing the active profile · tap to change @PROFILES L :: @PROFILE.NAME + cd
+#### Sent top to bottom @PROFILE.BLOCKS L + m
+##### Block @NAME @ON @SUB
+
+#### Add a row > Add a block
+##### System prompts and message plugins T
+
+### Library + n@UPDATE_COUNT
+#### Filter C :: @PLUGINS.FILTER + c
+
+##### All
+##### AI sites
+##### Message plugins
+##### Themes
+##### Tools
+
+#### Update all b_prim @update_all + hd@UPDATE_COUNT-0
+##### @UPDATE_TEXT T
+
+#### @INSTALLED L
+##### @NAME > Plugin + n@UPDATE
+###### @SUB T
+
+#### Get more @OFFERS L
+##### @NAME @install + i@./get
+###### @SUB T
+
+#### @FAILED L
+##### @NAME b_danger
+###### @ERROR T
+
+#### Plugin Sources L
+##### Official
+###### Zieviox/promptpipe-plugins · signed with the key built into the app T
+
+#### @SOURCES L
+##### @URL x :: @ON @source_remove
+###### @KEY · tap to remove T
+
+#### Add repository @source_add
+##### A friend's plugin repository, with a signed catalogue T
+
+#### Install L
+##### Install from a file @plugin_file_install + i@./impexp
+###### A plugin's .zip T
+
+##### Install from a link or an AI's answer > Install + i@./plus
+
+#### Runtime plugins @RUNTIME L + ec
+##### @NAME > Plugin + n@UPDATE
+###### @SUB T
+
+# Plugin
+## Not written yet T
+## Back <
+
+# Plugin Guide
+## Not written yet T
+## Back <
+
+# Add a block
+## Not written yet T
+## Back <
+
+# Install
+## Not written yet T
+## Back <
