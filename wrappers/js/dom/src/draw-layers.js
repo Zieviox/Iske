@@ -27,7 +27,7 @@ function drawDrawer(node, D) {
 
 function drawPanel(node, D) {
   const m = { enter: D.spec(node.motion.enter, false), exit: D.spec(node.motion.exit, true) };
-  const box = v('div', 'floatp', [t('div', 'fhead', node.title), drawScreen({ k: node.k + '|scr', kids: node.kids }, D, 'screen fbody')],
+  const box = v('div', 'floatp', [node.title ? t('div', 'fhead', node.title) : null, drawScreen({ k: node.k + '|scr', kids: node.kids }, D, 'screen fbody')],
     { attrs: { role: 'dialog' }, on: { click: e => e.stopPropagation() } });
   return v('div', 'scrim center', [box], { key: node.k, on: { click: send(D, node.close, node.k) }, motion: scrimMotion(m, D) });
 }

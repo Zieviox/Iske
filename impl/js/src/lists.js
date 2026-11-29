@@ -116,7 +116,7 @@ function renderDropdown(n, cx, k) {
   const p = picked(n, cx, k, choices.map(c => c.label));
   const open = !!cx.state.open[k];
   const shown = open ? choices : [];
-  return { t: 'dropdown', k, value: p.cur || '', cap: (n.titleRef ? n.title : labelOf(n, cx)) || null, open,
+  return { t: 'dropdown', k, value: p.cur || '', cap: (n.titleRef ? fillRefs(n.title, cx) : labelOf(n, cx)) || null, open,
     toggle: { t: 'open', k, was: open },
     choices: shown.map((c, i) => ({ k: k + '#' + i, label: c.label, on: c.label === p.cur, act: { ...p.set(c.label), close: k } })),
     body: pickedBody(choices.find(c => c.label === p.cur), cx, k) };

@@ -43,7 +43,8 @@ function popNode(p, cx) {
   const d = drawerOf(g);
   const anim = g.anim || {};
   if (!d) {
-    return { t: 'panel', k: 'pop:' + p, title: g.title, kids: kids(g.children, cxp), close: { t: 'back' },
+    // "+ hd" on a panel leaves its name out (the lines under it say what it is).
+    return { t: 'panel', k: 'pop:' + p, title: hasMod(g, 'hd') ? '' : g.title, kids: kids(g.children, cxp), close: { t: 'back' },
       motion: { enter: anim.open || 'panel', exit: anim.close || 'panel' } };
   }
   const side = d.id.replace(/^df?/, '') || 'b';

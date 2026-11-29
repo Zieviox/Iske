@@ -1063,7 +1063,7 @@
       t: "dropdown",
       k,
       value: p.cur || "",
-      cap: (n.titleRef ? n.title : labelOf(n, cx)) || null,
+      cap: (n.titleRef ? fillRefs(n.title, cx) : labelOf(n, cx)) || null,
       open,
       toggle: { t: "open", k, was: open },
       choices: shown.map((c, i) => ({ k: k + "#" + i, label: c.label, on: c.label === p.cur, act: { ...p.set(c.label), close: k } })),
@@ -1227,7 +1227,7 @@
       return {
         t: "panel",
         k: "pop:" + p,
-        title: g.title,
+        title: hasMod(g, "hd") ? "" : g.title,
         kids: kids(g.children, cxp),
         close: { t: "back" },
         motion: { enter: anim.open || "panel", exit: anim.close || "panel" }
@@ -1871,7 +1871,7 @@
     const box = v(
       "div",
       "floatp",
-      [t("div", "fhead", node.title), drawScreen({ k: node.k + "|scr", kids: node.kids }, D, "screen fbody")],
+      [node.title ? t("div", "fhead", node.title) : null, drawScreen({ k: node.k + "|scr", kids: node.kids }, D, "screen fbody")],
       { attrs: { role: "dialog" }, on: { click: (e) => e.stopPropagation() } }
     );
     return v("div", "scrim center", [box], { key: node.k, on: { click: send(D, node.close, node.k) }, motion: scrimMotion(m, D) });
