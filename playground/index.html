@@ -726,6 +726,7 @@ span.CodeMirror-selectedtext { background: none; }
 #cmhost .cm-iske-help{color:var(--mut);font-style:italic}
 #cmhost .cm-iske-cm{color:var(--mut);font-style:italic}
 
+
 </style>
 </head><body>
 <main>
@@ -1781,7 +1782,7 @@ span.CodeMirror-selectedtext { background: none; }
   }
   function pickedBody(choice, cx, k) {
     if (!choice || !choice.node) return [];
-    const cx2 = { ...cx, key: k + "|" + choice.node.line, part: null, inh: null, headParts: null };
+    const cx2 = { ...choice.cx || cx, key: k + "|" + choice.node.line, part: null, inh: null, headParts: null };
     return choice.node.children.map((c) => render2(c, cx2)).filter(Boolean);
   }
   function renderTabs(n, cx, k, variant) {
@@ -4324,6 +4325,14 @@ color #ffffff
     build(true);
     if (start) view2.dispatch({ t: "go", nav: { type: ">", to: start }, label: start });
     applyMdView();
+  }
+  function loadLayout(lay, dat = "{}") {
+    $("lay").value = lay;
+    if (cm) cm.setValue(lay);
+    $("dat").value = dat;
+    $("sty").value = DEF_STY;
+    showTab(0);
+    build(true);
   }
   var DEVICES = [
     ["Fit my screen", 0, 0],

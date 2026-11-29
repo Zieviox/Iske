@@ -309,6 +309,16 @@ function reset() {
   applyMdView();
 }
 
+// Loads a layout and data from outside (the site's tutorial steps).
+export function loadLayout(lay, dat = '{}') {
+  $('lay').value = lay;
+  if (cm) cm.setValue(lay);
+  $('dat').value = dat;
+  $('sty').value = DEF_STY;
+  showTab(0);
+  build(true);
+}
+
 // Phone sizes in dp (= CSS px), from Playwright's device list (the browser's page area).
 const DEVICES = [
   ['Fit my screen', 0, 0], ['Galaxy S24 · 360×780', 360, 780], ['Pixel 7 · 412×839', 412, 839],

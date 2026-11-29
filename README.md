@@ -12,6 +12,8 @@ look; a style sheet changes it.
 ### Message t :: @DRAFT + ml6
 ```
 
+**Try it:** https://zieviox.github.io/iske/ (playground, a six-step tutorial and the full vocabulary).
+
 ## Parts
 
 | Folder | What it is |
@@ -19,15 +21,17 @@ look; a style sheet changes it.
 | `spec/` | The language: `SPEC.md` (decisions, history, baseline), `REFERENCE.md` (quick reference), `m3-numbers.md` (Material 3 values the defaults come from). |
 | `impl/<language>/` | One implementation per programming language. It reads layouts and style sheets, builds the screen tree and handles data, state, conditions and motion values. It knows no UI library. JavaScript first. |
 | `wrappers/<language>/<ui-lib>/` | Thin wrappers that draw an implementation's tree with one UI library: `js/dom` (playground), `js/preact` (PromptPipe). |
-| `playground/` | Try layouts in the browser. |
+| `playground/` | Try layouts in the browser. `node build.mjs site` also builds the Pages site into `docs/`. |
+| `docs/` | The GitHub Pages site (built, do not edit by hand). |
 | `examples/` | Real layouts: `pp/` is the PromptPipe app. |
 | `test/` | Shared layouts with expected results that every implementation must pass. |
 
 ## Status
 
-`playground/index.html` is the working prototype (v81): parser, renderer and
-playground in one file. It is being split into `impl/js` and `wrappers/js/dom`;
-see `PLAN.md`. Only what is marked CONFIRMED in `spec/SPEC.md` is official.
+First release, rushed: `impl/js` holds every rule, `wrappers/js/dom` draws it, and the
+playground is built from both. Everything from the chat-screen work on (SPEC A5w and later,
+the Preact wrapper and the Pages site) is NOT TESTED and up for refinement. Only what is
+marked CONFIRMED in `spec/SPEC.md` is official.
 
 ## Licence
 

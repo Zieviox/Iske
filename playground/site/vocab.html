@@ -1,0 +1,100 @@
+<aside id="vocab" aria-label="Vocabulary">
+<button id="vocabTog" class="vtog" aria-controls="vbody">Vocabulary</button>
+<div id="vbody" class="vbody">
+<p class="vnote">Everything Iske knows. Items marked <span class="rf">refine</span> were rushed for the first release and may change.</p>
+
+<h3>Line shape</h3>
+<table>
+<tr><td><code># Name</code></td><td>a screen or group; more <code>#</code> = deeper (or indent instead)</td></tr>
+<tr><td><code>Title letter + mods</code></td><td>title first, then a letter, then modifiers after <code>+</code></td></tr>
+<tr><td><code>"text"</code></td><td>tooltip, at the end of the line</td></tr>
+<tr><td><code>A | B</code></td><td>parts side by side; on a <code>#</code> line they go in the top bar</td></tr>
+<tr><td><code>## -</code></td><td>a divider line</td></tr>
+<tr><td><code>// note</code></td><td>comment</td></tr>
+</table>
+
+<h3>Letters</h3>
+<table>
+<tr><td><code>T</code></td><td>text (Markdown)</td></tr>
+<tr><td><code>L</code></td><td>list; letters after it pass to its rows</td></tr>
+<tr><td><code>C</code></td><td>chips</td></tr>
+<tr><td><code>I</code></td><td>image</td></tr>
+<tr><td><code>U</code></td><td>input triggers: <code>ctrl+k</code>, <code>f3</code>, <code>hold</code>, <code>rclick</code>, <code>hover</code></td></tr>
+<tr><td><code>b</code></td><td>button</td></tr>
+<tr><td><code>t</code></td><td>text field</td></tr>
+<tr><td><code>x</code></td><td>switch</td></tr>
+<tr><td><code>s 0,10</code></td><td>slider with its range</td></tr>
+<tr><td><code>dt</code></td><td>date</td></tr>
+<tr><td><code>b12</code> <code>b_prim</code></td><td>a letter with a style from the style sheet</td></tr>
+</table>
+
+<h3>Taps</h3>
+<table>
+<tr><td><code>&gt;</code> / <code>&gt; Screen</code></td><td>go to the screen of that name</td></tr>
+<tr><td><code>&gt;&gt;</code> / <code>&gt;&gt; Name</code></td><td>pop it up (panel, drawer, toast, guide)</td></tr>
+<tr><td><code>&lt;</code></td><td>back</td></tr>
+<tr><td><code>@function</code></td><td>run the app's function (lowercase)</td></tr>
+</table>
+
+<h3>Data</h3>
+<table>
+<tr><td><code>@DATA</code></td><td>read data (CAPS); <code>@A.B</code> by path</td></tr>
+<tr><td><code>@LIST L</code></td><td>one row per item; <code>@NAME</code> reads the item</td></tr>
+<tr><td><code>: @DATA</code></td><td>the control writes into DATA</td></tr>
+<tr><td><code>:: @DATA</code></td><td>shows and writes (both ways)</td></tr>
+<tr><td><code>Hi @NAME T</code></td><td>data words inside a title</td></tr>
+<tr><td><code>@./file</code></td><td>a file path</td></tr>
+<tr><td><code># Piece $a $b</code></td><td>a reusable piece; use it as <code>Piece @X @Y</code></td></tr>
+</table>
+
+<h3>Modifiers (after +)</h3>
+<table>
+<tr><td><code>c</code> <code>ct</code> <code>cd</code></td><td>pick one; as tabs; as a dropdown</td></tr>
+<tr><td><code>e</code> <code>ec</code></td><td>fold (open; closed). <code>ec</code> on <code>T</code> tucks long text <span class="rf">refine</span></td></tr>
+<tr><td><code>m</code> <code>m1</code></td><td>rows can move; a number lets lists trade rows</td></tr>
+<tr><td><code>k</code></td><td>select mode</td></tr>
+<tr><td><code>hd</code> <code>hd@X</code> <code>hd@X-v</code></td><td>hide (always; while X is set; while X is v). <code>@X-</code> = empty</td></tr>
+<tr><td><code>ht@X…</code></td><td>highlight, same conditions</td></tr>
+<tr><td><code>i@src</code></td><td>icon or image</td></tr>
+<tr><td><code>n@X</code></td><td>count badge</td></tr>
+<tr><td><code>bd@X</code></td><td>badge: true dot, number, or status ready/busy/off/none <span class="rf">refine</span></td></tr>
+<tr><td><code>ac</code> <code>as</code> <code>ae</code></td><td>align centre, start, end</td></tr>
+<tr><td><code>ab</code> <code>at</code></td><td>stick to bottom, top; <code>ab</code> on <code>L</code> follows the newest row <span class="rf">refine</span></td></tr>
+<tr><td><code>st</code> <code>st5</code></td><td>slider steps</td></tr>
+<tr><td><code>sr</code></td><td>search bar (on <code>t</code>)</td></tr>
+<tr><td><code>nm</code></td><td>no Markdown (on <code>T</code>)</td></tr>
+<tr><td><code>$value</code></td><td>tooltip from a passed value</td></tr>
+<tr><td><code>!anim&gt;</code> <code>!anim&lt;</code></td><td>named motion on open, close</td></tr>
+<tr><td><code>pl</code> <code>bu</code> <code>cp</code> <code>ml4</code></td><td>chat looks: plain list, bubble, composer, growing box <span class="rf">refine</span></td></tr>
+</table>
+
+<h3>On a # heading</h3>
+<table>
+<tr><td><code>d</code> <code>ds</code> <code>de</code> <code>du</code> <code>dfu</code></td><td>drawer: bottom, start, end, top; <code>f</code> = full screen</td></tr>
+<tr><td><code>ts</code> <code>ts4</code></td><td>toast (seconds)</td></tr>
+<tr><td><code>bn</code></td><td>banner</td></tr>
+<tr><td><code>gd</code></td><td>guide: each <code>## Name &gt; Screen</code> is a step</td></tr>
+<tr><td><code>hd</code></td><td>no name in the top bar; alone = full screen</td></tr>
+<tr><td><code>ac</code></td><td>centred title</td></tr>
+</table>
+
+<h3>Icons</h3>
+<p class="vsmall"><code>‹ ☰ ⋮ ⋯ ? ✕ + ⊕ ✓ ⌕ 🔍 ✎ 📌 ↻ ▷ ■ ◂ ▸ ⌄ ⌃ ⤢ ⋮⋮</code>: one symbol as a title draws a round icon button.</p>
+
+<h3>Style sheet</h3>
+<table>
+<tr><td><code>%primary #2457d6</code></td><td>one colour builds the whole scheme</td></tr>
+<tr><td><code>main light</code></td><td>the mode you style by hand</td></tr>
+<tr><td><code># prim</code> then props</td><td>a style, used as <code>b_prim</code>; <code># b</code> styles every button</td></tr>
+<tr><td>props</td><td><code>background color radius text-size gap margin width grow align weight ring</code></td></tr>
+<tr><td><code>density -2</code></td><td>tighter rows (0 to -4)</td></tr>
+<tr><td><code>motion-speed 50</code></td><td>% speed, 0 = none; <code>!name</code> with <code>from to time ease</code></td></tr>
+</table>
+
+<h3>App calls</h3>
+<table>
+<tr><td><code>iske.tooltips(on)</code></td><td>tooltip mode: a tap shows the line's tooltip</td></tr>
+<tr><td><code>iske.guide(name)</code></td><td>start a guide</td></tr>
+</table>
+</div>
+</aside>

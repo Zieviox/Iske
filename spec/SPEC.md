@@ -859,3 +859,9 @@ Reuses "|" (parts after an expandable header already sit in its header row). No 
 - A part after "|" on the tab line sits INSIDE each tab: `### @NAME + bd@STATE | ✕ @close_tab + hd@LINKED-` (the ✕ shows on linked tabs only). Tapping it runs its action, not the tab.
 - Tabs that don't fit side by side scroll (M3 scrollable tab row, Compose TabRowDefaults: 52 dp start edge, 90 dp minimum tab); the picked tab is kept in view; the end part stays visible.
 - Same for pick-one chips (`C + c`).
+
+## A9. Welcome screens, captions, conformance tests, Pages site [2026-11-29] **[TO REFINE LATER: NOT TESTED, rushed for the release (Gtex 2026-11-29)]**
+- Welcome and log in (PP UI SPEC "Welcome and log in"): `examples/pp/welcome.layout`. A `#` heading with `+ hd` and no bar parts is a full screen with no top bar. No new names.
+- Titles fill `@DATA` words in place (`AI page · @SITE T`), as list captions already did.
+- `test/`: shared conformance cases (layout, data, actions, expected tree); `node test/run.mjs` (`--update` rewrites the expected trees).
+- GitHub Pages site (`docs/`, built by `playground/build.mjs site`): the playground plus a six-step tutorial (lines, arrows, data, lists, modifiers, functions) and a vocabulary sheet that stays visible (a side column on wide screens, a bar fixed at the bottom on phones).
