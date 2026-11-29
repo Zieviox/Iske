@@ -75,6 +75,8 @@ export function createMount(host, opts, drawInto, clear) {
   return {
     dispatch: m.dispatch,
     get store() { return m.store; },
+    // The last view (its lists, keys, rows by key): what the app reads to map a move back.
+    get last() { return m.last; },
     redraw: () => m.draw(),
     setOpts(o) { Object.assign(m.opts, o); m.draw(); },
     // A new app, store or env (dark mode): drawn at once, lists settle to their end.

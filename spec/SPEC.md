@@ -817,6 +817,16 @@ Research: M3 has no chat component. Google's M3 sample Jetchat (compose-samples)
 - Top bar (v74, matching the wireframe + current app: burger, chat title, site pill, Find, ?): `# Chat + hd | ☰ > Chats | @TITLE T >> Chat sheet | @SITE_PILL C >> Site menu | 🔍 > Find | ? @help`. Renderer: `hd` on a screen heading keeps its name out of the bar; a `T` with `>` or `@fn` is tappable; bar parts shrink (title cut with …, pill cut with …). Icon size: M3 48 touch area (CONFIRMED by Gtex 2026-11-28), ring drawn at 34.
 - Find ring + round pill (v75, CONFIRMED by Gtex 2026-11-28: likes Find's round accent ring; pill stays in the top bar, not the composer). New style prop `ring %colour` = a 34 round outline around the icon. Styles `# find` (ring %primary) and `# pill` (radius 999), used as `🔍 b_find > Find` and `@SITE_PILL C_pill >> Site menu`. Chips now take styles. Research 2026-11-28: no vendor sets a picker shape; ChatGPT top dropdown, Gemini/Perplexity in the composer.
 
+## Rule: no feature without replacing one (Gtex 2026-11-29, anti-CMake)
+Every new Iske feature must **replace or generalize an existing one**, or come with a **written reason here** why it can't. Breaking changes are allowed until 1.0. The chat hacks (`pl`, `bu`, `cp`, `ml6`...) get generalized soon after this release.
+
+Features added during the full PP screen move (2026-11-29), with their reasons:
+- **Controlled mode** (`env.controlled`; go/back/Esc emit a `nav` effect; the app answers `{t:'nav', page, stack, pops, banners, toast}`). Generalizes go/back rather than adding a new navigation: same `>` and `<` lines, only who keeps "where you are" changes. Reason: an app with its own State (PP) must be the single source of truth, or Back, deep links and Iske disagree.
+- **Data caption on a dropdown** (`:: @X + cd` shows the picked value from data). Generalizes the existing caption (no new syntax): the caption now fills data refs like any title.
+- **`hd` on a pop-up group hides its title bar.** Reuses `hd` (no new name); a group with its own header row needed it.
+- **Mount `last` getter** (wrapper API, not syntax): the app reads the last view's lists to map a row move back to its data. No layout change.
+None of these add a new name to the language.
+
 ## Eval and potential revision (Gtex 2026-11-28)
 **Gtex 2026-11-29: everything from A5w on (all the chat-screen work and after) is TO REFINE LATER and not properly reviewed; it was rushed to reach the release.**
 Every NEW name (not a reuse of an existing one) is filed here for evaluation and possible renaming after this release, together with turning the chat mods into native Iske features. Reuses (like `ec` on a T, `ab` on a list) are not listed.
