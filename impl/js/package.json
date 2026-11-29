@@ -1,0 +1,9 @@
+{
+  "name": "iske",
+  "version": "0.1.0",
+  "description": "Iske UI description language: JavaScript implementation (no UI library).",
+  "type": "module",
+  "main": "index.js",
+  "license": "MIT",
+  "scripts": { "test": "node --test test/*.test.js" }
+}
