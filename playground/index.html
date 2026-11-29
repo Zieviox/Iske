@@ -193,6 +193,9 @@ span.txt:not(.mdt){white-space:pre-line}
 .tabbar{display:flex;border-bottom:calc(1px*var(--u)) solid var(--m-outline-variant);margin:0 0 calc(8px*var(--u))}
 .tab{flex:1;background:none;border:0;color:var(--m-on-surface-variant);font:inherit;font-size:calc(14px*var(--t));line-height:calc(20px*var(--t));letter-spacing:.calc(1px*var(--t));font-weight:500;min-height:calc((48px - var(--dn,0px))*var(--u));padding:0 calc(16px*var(--u));display:flex;gap:calc(4px*var(--u));align-items:center;justify-content:center;position:relative}
 .tab.on{color:var(--m-primary)}
+.tabbar.scroll{overflow-x:auto;scrollbar-width:none;padding-left:calc(52px*var(--u))}
+.tabbar.scroll::-webkit-scrollbar{display:none}
+.tabbar.scroll .tab{flex:0 0 auto;min-width:calc(90px*var(--u));white-space:nowrap}
 .gone{display:none}
 .item.hl{background:var(--m-secondary-container);color:var(--m-on-secondary-container);border-radius:calc(28px*var(--u))}
 .item.hl .sub2{color:inherit;opacity:.8}
@@ -846,7 +849,8 @@ span.CodeMirror-selectedtext { background: none; }
     "\u2922": "open_in_full",
     "\u25A0": "stop",
     "\u25B8": "chevron_right",
-    "\u21BB": "refresh"
+    "\u21BB": "refresh",
+    "\u22EF": "more_horiz"
   };
 
   // ../impl/js/src/parse.js
@@ -1680,7 +1684,7 @@ span.CodeMirror-selectedtext { background: none; }
     const open = k in cx.state.open ? cx.state.open[k] : !hasMod(n, "ec");
     const tools = (cx.headParts || []).map((p, i) => render(p, { ...cx, headParts: null, part: i + 1 })).filter(Boolean);
     const shown = open ? makeKids().filter(Boolean).map((c) => ({ ...c, motion: { enter: "expand", exit: "expand", ...c.motion } })) : [];
-    return { t: "expand", k, label, open, tools, kids: shown, toggle: { t: "open", k, was: open } };
+    return { t: "expand", k, label, iconOnly: !!ICONS[label], open, tools, kids: shown, toggle: { t: "open", k, was: open } };
   }
 
   // ../impl/js/src/lists.js
@@ -1752,7 +1756,7 @@ span.CodeMirror-selectedtext { background: none; }
     const ex = expandable(n, cx, cap, () => []);
     const body = ex.open ? listBody(n, cx2, k) : { t: "list", k, look: null, drop: null, select: null, rows: [] };
     const rows = body.rows.map((r) => ({ ...r, motion: { enter: "expand", exit: "expand" } }));
-    return { ...body, rows, head: { label: ex.label, open: ex.open, tools: ex.tools, toggle: ex.toggle } };
+    return { ...body, rows, head: { label: ex.label, iconOnly: ex.iconOnly, open: ex.open, tools: ex.tools, toggle: ex.toggle } };
   }
   function pickChoices(n, cx) {
     return listItems(n, cx).items.map((it) => {
@@ -2644,6 +2648,16 @@ span.CodeMirror-selectedtext { background: none; }
     else if (e.smooth) scr.scrollTo({ top: scr.scrollHeight, behavior: "smooth" });
     else scr.scrollTop = scr.scrollHeight;
   }
+  function fitTabs(bar) {
+    bar.classList.add("scroll");
+    const tabs = [...bar.children];
+    const need = tabs.reduce((w, x) => w + x.offsetWidth, 0) + 52 * unit(bar);
+    const fits = need <= bar.clientWidth;
+    bar.classList.toggle("scroll", !fits);
+    const on = bar.querySelector(".on");
+    if (!fits && on && !bar._seen) on.scrollIntoView({ block: "nearest", inline: "nearest" });
+    bar._seen = !fits;
+  }
 
   // ../wrappers/js/dom/src/draw-layers.js
   function drawBar(node, D) {
@@ -2910,11 +2924,12 @@ span.CodeMirror-selectedtext { background: none; }
     return dress(v("div", "grp", [node.cap ? t("div", "cap", node.cap) : null, ...node.kids.map((k) => draw(k, D))]), node.look);
   }
   function expHead(node, D) {
+    const lbl = node.iconOnly ? glyph(D, node.label, "lbl") : t("span", "lbl", node.label);
     return v(
       "div",
       "item exh",
       [
-        v("span", "main", [t("span", "lbl", node.label)]),
+        v("span", "main", [lbl]),
         v("span", "exhtools", node.tools.map((k) => draw(k, D)), { on: { click: (e) => e.stopPropagation() } }),
         glyph(D, node.open ? "\u2303" : "\u2304", "chev")
       ],
@@ -2992,7 +3007,12 @@ span.CodeMirror-selectedtext { background: none; }
     return vn;
   }
   function drawTabs(node, D) {
-    const bar = v("div", node.variant === "chips" ? "chips" : "tabbar", node.items.map((it) => tabItem(it, node, D)), { key: node.k + "|bar" });
+    const bar = v(
+      "div",
+      node.variant === "chips" ? "chips" : "tabbar",
+      node.items.map((it) => tabItem(it, node, D)),
+      { key: node.k + "|bar", after: node.variant === "chips" ? null : fitTabs }
+    );
     return v("div", "grp", [bar, ...node.body.map((k) => draw(k, D))]);
   }
   function drawDropdown(node, D) {

@@ -91,3 +91,16 @@ export function scrollTo(root, e) {
   else if (e.smooth) scr.scrollTo({ top: scr.scrollHeight, behavior: 'smooth' });
   else scr.scrollTop = scr.scrollHeight;
 }
+
+// M3 scrollable tab row (Compose TabRowDefaults: 52 dp start edge, tabs at least 90 dp):
+// used only when the tabs don't fit side by side. The picked tab is kept in view.
+export function fitTabs(bar) {
+  bar.classList.add('scroll');
+  const tabs = [...bar.children];
+  const need = tabs.reduce((w, x) => w + x.offsetWidth, 0) + 52 * unit(bar);
+  const fits = need <= bar.clientWidth;
+  bar.classList.toggle('scroll', !fits);
+  const on = bar.querySelector('.on');
+  if (!fits && on && !bar._seen) on.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  bar._seen = !fits;
+}

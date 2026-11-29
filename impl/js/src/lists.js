@@ -67,7 +67,7 @@ export function renderList(n, cx) {
   const ex = expandable(n, cx, cap, () => []);
   const body = ex.open ? listBody(n, cx2, k) : { t: 'list', k, look: null, drop: null, select: null, rows: [] };
   const rows = body.rows.map(r => ({ ...r, motion: { enter: 'expand', exit: 'expand' } }));
-  return { ...body, rows, head: { label: ex.label, open: ex.open, tools: ex.tools, toggle: ex.toggle } };
+  return { ...body, rows, head: { label: ex.label, iconOnly: ex.iconOnly, open: ex.open, tools: ex.tools, toggle: ex.toggle } };
 }
 
 /* ---- pick one: tabs (+ ct), chips (C + c) or a dropdown (+ cd) ---- */

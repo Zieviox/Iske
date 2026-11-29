@@ -131,6 +131,9 @@ span.txt:not(.mdt){white-space:pre-line}
 .tabbar{display:flex;border-bottom:calc(1px*var(--u)) solid var(--m-outline-variant);margin:0 0 calc(8px*var(--u))}
 .tab{flex:1;background:none;border:0;color:var(--m-on-surface-variant);font:inherit;font-size:calc(14px*var(--t));line-height:calc(20px*var(--t));letter-spacing:.calc(1px*var(--t));font-weight:500;min-height:calc((48px - var(--dn,0px))*var(--u));padding:0 calc(16px*var(--u));display:flex;gap:calc(4px*var(--u));align-items:center;justify-content:center;position:relative}
 .tab.on{color:var(--m-primary)}
+.tabbar.scroll{overflow-x:auto;scrollbar-width:none;padding-left:calc(52px*var(--u))}
+.tabbar.scroll::-webkit-scrollbar{display:none}
+.tabbar.scroll .tab{flex:0 0 auto;min-width:calc(90px*var(--u));white-space:nowrap}
 .gone{display:none}
 .item.hl{background:var(--m-secondary-container);color:var(--m-on-secondary-container);border-radius:calc(28px*var(--u))}
 .item.hl .sub2{color:inherit;opacity:.8}

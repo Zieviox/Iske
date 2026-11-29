@@ -2,6 +2,7 @@
 
 import { v, t } from './vdom.js';
 import { draw, register, dress, send, glyph, helpSpan, described } from './draw.js';
+import { fitTabs } from './measure.js';
 
 const inputOn = (node, D) => ({ input: e => D.send({ ...node.change, value: e.target.value }, node.k) });
 
@@ -47,7 +48,8 @@ function drawGroup(node, D) {
 
 // M3 expandable list item: header row (label, tools, chevron), then its rows when open.
 function expHead(node, D) {
-  return v('div', 'item exh', [v('span', 'main', [t('span', 'lbl', node.label)]),
+  const lbl = node.iconOnly ? glyph(D, node.label, 'lbl') : t('span', 'lbl', node.label);
+  return v('div', 'item exh', [v('span', 'main', [lbl]),
     v('span', 'exhtools', node.tools.map(k => draw(k, D)), { on: { click: e => e.stopPropagation() } }),
     glyph(D, node.open ? '⌃' : '⌄', 'chev')],
   { key: node.k + '|head', attrs: { role: 'button', tabindex: 0, 'aria-expanded': String(node.open) }, on: { click: send(D, node.toggle, node.k) } });
@@ -109,7 +111,8 @@ function tabItem(it, node, D) {
 }
 
 function drawTabs(node, D) {
-  const bar = v('div', node.variant === 'chips' ? 'chips' : 'tabbar', node.items.map(it => tabItem(it, node, D)), { key: node.k + '|bar' });
+  const bar = v('div', node.variant === 'chips' ? 'chips' : 'tabbar', node.items.map(it => tabItem(it, node, D)),
+    { key: node.k + '|bar', after: node.variant === 'chips' ? null : fitTabs });
   return v('div', 'grp', [bar, ...node.body.map(k => draw(k, D))]);
 }
 
