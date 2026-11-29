@@ -1,0 +1,113 @@
+{
+ "root": {
+  "t": "app",
+  "k": "app",
+  "tipMode": false,
+  "top": {
+   "t": "bar",
+   "k": "bar:home",
+   "center": false,
+   "row": {
+    "t": "split",
+    "k": "bar:home|0|split",
+    "cells": [
+     {
+      "fill": true,
+      "node": {
+       "t": "text",
+       "k": "bar:home|0.0",
+       "text": "Home",
+       "format": "md-inline",
+       "look": {
+        "font": {
+         "size": 16,
+         "line": 24
+        },
+        "weight": 600
+       },
+       "help": null,
+       "on": {}
+      }
+     }
+    ]
+   }
+  },
+  "screen": {
+   "t": "screen",
+   "k": "screen:home",
+   "kids": [
+    {
+     "t": "gone",
+     "k": "home|2|gone"
+    },
+    {
+     "t": "text",
+     "k": "home|3",
+     "text": "Lit",
+     "format": "md-inline",
+     "look": null,
+     "help": null,
+     "on": {},
+     "lit": true
+    },
+    {
+     "t": "list",
+     "k": "home|4",
+     "look": null,
+     "drop": null,
+     "select": null,
+     "rows": [
+      {
+       "k": "home|4|0",
+       "card": false,
+       "id": "{\"NAME\":\"a\",\"ON\":true}",
+       "check": null,
+       "move": null,
+       "kids": [
+        {
+         "t": "text",
+         "k": "home|4|0|5",
+         "text": "a",
+         "format": "md-inline",
+         "look": null,
+         "help": null,
+         "on": {},
+         "lit": true
+        }
+       ]
+      },
+      {
+       "k": "home|4|1",
+       "card": false,
+       "id": "{\"NAME\":\"b\"}",
+       "check": null,
+       "move": null,
+       "kids": [
+        {
+         "t": "text",
+         "k": "home|4|1|5",
+         "text": "b",
+         "format": "md-inline",
+         "look": null,
+         "help": null,
+         "on": {}
+        }
+       ]
+      }
+     ],
+     "cap": null
+    }
+   ],
+   "empty": null
+  },
+  "banners": [],
+  "pops": [],
+  "toast": null,
+  "guide": null,
+  "tip": null
+ },
+ "warnings": [
+  "data @ON is not in the data"
+ ],
+ "effects": []
+}

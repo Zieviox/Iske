@@ -1,0 +1,88 @@
+{
+ "root": {
+  "t": "app",
+  "k": "app",
+  "tipMode": false,
+  "top": {
+   "t": "bar",
+   "k": "bar:home",
+   "center": false,
+   "row": {
+    "t": "split",
+    "k": "bar:home|0|split",
+    "cells": [
+     {
+      "fill": true,
+      "node": {
+       "t": "text",
+       "k": "bar:home|0.0",
+       "text": "Home",
+       "format": "md-inline",
+       "look": {
+        "font": {
+         "size": 16,
+         "line": 24
+        },
+        "weight": 600
+       },
+       "help": null,
+       "on": {}
+      }
+     }
+    ]
+   }
+  },
+  "screen": {
+   "t": "screen",
+   "k": "screen:home",
+   "kids": [
+    {
+     "t": "group",
+     "k": "home|2",
+     "kids": [
+      {
+       "t": "text",
+       "k": "home|2|5",
+       "text": "Ann",
+       "format": "md-inline",
+       "look": null,
+       "help": null,
+       "on": {}
+      },
+      {
+       "t": "row",
+       "k": "home|2|6",
+       "role": "label",
+       "label": "On",
+       "icon": null,
+       "subs": [],
+       "help": null,
+       "mark": null,
+       "on": {},
+       "toggle": {
+        "on": true,
+        "readOnly": false,
+        "change": {
+         "t": "set",
+         "k": "home|2|6",
+         "path": [
+          "ON"
+         ]
+        }
+       },
+       "look": null
+      }
+     ]
+    }
+   ],
+   "empty": null
+  },
+  "banners": [],
+  "pops": [],
+  "toast": null,
+  "guide": null,
+  "tip": null
+ },
+ "warnings": [],
+ "effects": []
+}

@@ -1,0 +1,127 @@
+{
+ "root": {
+  "t": "app",
+  "k": "app",
+  "tipMode": false,
+  "top": {
+   "t": "bar",
+   "k": "bar:home",
+   "center": false,
+   "row": {
+    "t": "split",
+    "k": "bar:home|0|split",
+    "cells": [
+     {
+      "fill": true,
+      "node": {
+       "t": "text",
+       "k": "bar:home|0.0",
+       "text": "Home",
+       "format": "md-inline",
+       "look": {
+        "font": {
+         "size": 16,
+         "line": 24
+        },
+        "weight": 600
+       },
+       "help": null,
+       "on": {}
+      }
+     }
+    ]
+   }
+  },
+  "screen": {
+   "t": "screen",
+   "k": "screen:home",
+   "kids": [
+    {
+     "t": "expand",
+     "k": "home|2",
+     "label": "Folder",
+     "iconOnly": false,
+     "open": true,
+     "tools": [
+      {
+       "t": "row",
+       "k": "home|2.1",
+       "role": "button",
+       "label": "✎",
+       "icon": null,
+       "subs": [],
+       "help": null,
+       "mark": null,
+       "on": {
+        "tap": {
+         "t": "run",
+         "fn": "edit",
+         "label": "✎"
+        }
+       },
+       "variant": "icon",
+       "chev": false,
+       "look": null
+      }
+     ],
+     "kids": [
+      {
+       "t": "text",
+       "k": "home|2|3",
+       "text": "Inside",
+       "format": "md-inline",
+       "look": null,
+       "help": null,
+       "on": {},
+       "motion": {
+        "enter": "expand",
+        "exit": "expand"
+       }
+      }
+     ],
+     "toggle": {
+      "t": "open",
+      "k": "home|2",
+      "was": true
+     }
+    },
+    {
+     "t": "expand",
+     "k": "home|4",
+     "label": "Closed",
+     "iconOnly": false,
+     "open": true,
+     "tools": [],
+     "kids": [
+      {
+       "t": "text",
+       "k": "home|4|5",
+       "text": "Hidden",
+       "format": "md-inline",
+       "look": null,
+       "help": null,
+       "on": {},
+       "motion": {
+        "enter": "expand",
+        "exit": "expand"
+       }
+      }
+     ],
+     "toggle": {
+      "t": "open",
+      "k": "home|4",
+      "was": true
+     }
+    }
+   ],
+   "empty": null
+  },
+  "banners": [],
+  "pops": [],
+  "toast": null,
+  "guide": null,
+  "tip": null
+ },
+ "warnings": [],
+ "effects": []
+}

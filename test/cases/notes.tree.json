@@ -1,0 +1,105 @@
+{
+ "root": {
+  "t": "app",
+  "k": "app",
+  "tipMode": false,
+  "top": {
+   "t": "bar",
+   "k": "bar:home",
+   "center": false,
+   "row": {
+    "t": "split",
+    "k": "bar:home|0|split",
+    "cells": [
+     {
+      "fill": true,
+      "node": {
+       "t": "text",
+       "k": "bar:home|0.0",
+       "text": "Home",
+       "format": "md-inline",
+       "look": {
+        "font": {
+         "size": 16,
+         "line": 24
+        },
+        "weight": 600
+       },
+       "help": null,
+       "on": {}
+      }
+     }
+    ]
+   }
+  },
+  "screen": {
+   "t": "screen",
+   "k": "screen:home",
+   "kids": [
+    {
+     "t": "row",
+     "k": "home|2",
+     "role": "button",
+     "label": "Save",
+     "icon": null,
+     "subs": [],
+     "help": null,
+     "mark": null,
+     "on": {
+      "tap": {
+       "t": "go",
+       "nav": {
+        "type": ">",
+        "to": ""
+       },
+       "label": "Save"
+      }
+     },
+     "variant": null,
+     "chev": true,
+     "look": null
+    }
+   ],
+   "empty": null
+  },
+  "banners": [],
+  "pops": [],
+  "toast": {
+   "t": "note",
+   "k": "note:save",
+   "kind": "toast",
+   "msg": "Save",
+   "extra": [],
+   "acts": [
+    {
+     "t": "row",
+     "k": "note:save|5",
+     "role": "button",
+     "label": "Undo",
+     "icon": null,
+     "subs": [],
+     "help": null,
+     "mark": null,
+     "on": {
+      "tap": {
+       "t": "run",
+       "fn": "undo",
+       "label": "Undo"
+      }
+     },
+     "variant": null,
+     "chev": false,
+     "look": null
+    }
+   ],
+   "motion": {
+    "enter": "toast",
+    "exit": "toast"
+   }
+  },
+  "guide": null,
+  "tip": null
+ },
+ "warnings": [],
+ "effects": []
+}

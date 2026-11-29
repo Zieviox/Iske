@@ -1,0 +1,116 @@
+{
+ "root": {
+  "t": "app",
+  "k": "app",
+  "tipMode": false,
+  "top": {
+   "t": "bar",
+   "k": "bar:home",
+   "center": false,
+   "row": {
+    "t": "split",
+    "k": "bar:home|0|split",
+    "cells": [
+     {
+      "fill": true,
+      "node": {
+       "t": "text",
+       "k": "bar:home|0.0",
+       "text": "Home",
+       "format": "md-inline",
+       "look": {
+        "font": {
+         "size": 16,
+         "line": 24
+        },
+        "weight": 600
+       },
+       "help": null,
+       "on": {}
+      }
+     }
+    ]
+   }
+  },
+  "screen": {
+   "t": "screen",
+   "k": "screen:home",
+   "kids": [
+    {
+     "t": "list",
+     "k": "home|2",
+     "look": null,
+     "drop": null,
+     "select": null,
+     "rows": [
+      {
+       "k": "home|2|0",
+       "card": false,
+       "id": "{\"T\":\"a\"}",
+       "check": null,
+       "move": null,
+       "kids": [
+        {
+         "t": "text",
+         "k": "home|2|0|3",
+         "text": "a",
+         "format": "md-inline",
+         "look": null,
+         "help": null,
+         "on": {}
+        }
+       ]
+      },
+      {
+       "k": "home|2|1",
+       "card": false,
+       "id": "{\"T\":\"b\"}",
+       "check": null,
+       "move": null,
+       "kids": [
+        {
+         "t": "text",
+         "k": "home|2|1|3",
+         "text": "b",
+         "format": "md-inline",
+         "look": null,
+         "help": null,
+         "on": {}
+        }
+       ]
+      }
+     ],
+     "cap": null,
+     "follow": {
+      "seenUnder": 80,
+      "showOver": 60,
+      "unseen": 1,
+      "label": "1 new ↓",
+      "jump": {
+       "t": "jump",
+       "k": "home|2"
+      },
+      "report": {
+       "t": "scroll",
+       "k": "home|2"
+      }
+     }
+    }
+   ],
+   "empty": null
+  },
+  "banners": [],
+  "pops": [],
+  "toast": null,
+  "guide": null,
+  "tip": null
+ },
+ "warnings": [],
+ "effects": [
+  {
+   "type": "scroll",
+   "k": "home|2",
+   "to": "end"
+  }
+ ]
+}

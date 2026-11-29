@@ -1,0 +1,100 @@
+{
+ "root": {
+  "t": "app",
+  "k": "app",
+  "tipMode": false,
+  "top": {
+   "t": "bar",
+   "k": "bar:settings",
+   "center": false,
+   "row": {
+    "t": "split",
+    "k": "bar:settings|0|split",
+    "cells": [
+     {
+      "fill": false,
+      "grow": null,
+      "node": {
+       "t": "row",
+       "k": "bar:settings|0.0",
+       "role": "button",
+       "label": "‹",
+       "icon": null,
+       "subs": [],
+       "help": null,
+       "mark": null,
+       "on": {
+        "tap": {
+         "t": "go",
+         "nav": {
+          "type": "<",
+          "to": ""
+         },
+         "label": "‹"
+        }
+       },
+       "variant": "icon",
+       "chev": false,
+       "look": null
+      }
+     },
+     {
+      "fill": true,
+      "node": {
+       "t": "text",
+       "k": "bar:settings|0.1",
+       "text": "Settings",
+       "format": "md-inline",
+       "look": {
+        "font": {
+         "size": 16,
+         "line": 24
+        },
+        "weight": 600
+       },
+       "help": null,
+       "on": {}
+      }
+     }
+    ]
+   }
+  },
+  "screen": {
+   "t": "screen",
+   "k": "screen:settings",
+   "kids": [
+    {
+     "t": "row",
+     "k": "settings|6",
+     "role": "label",
+     "label": "Dark",
+     "icon": null,
+     "subs": [],
+     "help": null,
+     "mark": null,
+     "on": {},
+     "toggle": {
+      "on": false,
+      "readOnly": false,
+      "change": {
+       "t": "set",
+       "k": "settings|6",
+       "path": [
+        "DARK"
+       ]
+      }
+     },
+     "look": null
+    }
+   ],
+   "empty": null
+  },
+  "banners": [],
+  "pops": [],
+  "toast": null,
+  "guide": null,
+  "tip": null
+ },
+ "warnings": [],
+ "effects": []
+}

@@ -96,7 +96,7 @@ function picked(n, cx, k, labels) {
 // Under the tabs or dropdown: the lines of the picked choice.
 function pickedBody(choice, cx, k) {
   if (!choice || !choice.node) return [];
-  const cx2 = { ...cx, key: k + '|' + choice.node.line, part: null, inh: null, headParts: null };
+  const cx2 = { ...(choice.cx || cx), key: k + '|' + choice.node.line, part: null, inh: null, headParts: null };
   return choice.node.children.map(c => render(c, cx2)).filter(Boolean);
 }
 

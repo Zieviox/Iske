@@ -1,0 +1,122 @@
+{
+ "root": {
+  "t": "app",
+  "k": "app",
+  "tipMode": false,
+  "top": {
+   "t": "bar",
+   "k": "bar:home",
+   "center": false,
+   "row": {
+    "t": "split",
+    "k": "bar:home|0|split",
+    "cells": [
+     {
+      "fill": true,
+      "node": {
+       "t": "text",
+       "k": "bar:home|0.0",
+       "text": "Home",
+       "format": "md-inline",
+       "look": {
+        "font": {
+         "size": 16,
+         "line": 24
+        },
+        "weight": 600
+       },
+       "help": null,
+       "on": {}
+      }
+     }
+    ]
+   }
+  },
+  "screen": {
+   "t": "screen",
+   "k": "screen:home",
+   "kids": [
+    {
+     "t": "chips",
+     "k": "home|2",
+     "cap": "Tags",
+     "items": [
+      {
+       "k": "home|2#0",
+       "label": "#a",
+       "on": true,
+       "act": {
+        "t": "chip",
+        "k": "home|2",
+        "path": [
+         "ON"
+        ],
+        "label": "#a"
+       },
+       "look": null
+      },
+      {
+       "k": "home|2#1",
+       "label": "#b",
+       "on": false,
+       "act": {
+        "t": "chip",
+        "k": "home|2",
+        "path": [
+         "ON"
+        ],
+        "label": "#b"
+       },
+       "look": null
+      }
+     ]
+    },
+    {
+     "t": "tabs",
+     "k": "home|3",
+     "variant": "chips",
+     "items": [
+      {
+       "k": "home|3#0",
+       "label": "New",
+       "on": false,
+       "act": {
+        "t": "pick",
+        "k": "home|3",
+        "path": null,
+        "value": "New"
+       },
+       "mark": null,
+       "badges": [],
+       "parts": []
+      },
+      {
+       "k": "home|3#1",
+       "label": "Old",
+       "on": false,
+       "act": {
+        "t": "pick",
+        "k": "home|3",
+        "path": null,
+        "value": "Old"
+       },
+       "mark": null,
+       "badges": [],
+       "parts": []
+      }
+     ],
+     "end": [],
+     "body": []
+    }
+   ],
+   "empty": null
+  },
+  "banners": [],
+  "pops": [],
+  "toast": null,
+  "guide": null,
+  "tip": null
+ },
+ "warnings": [],
+ "effects": []
+}

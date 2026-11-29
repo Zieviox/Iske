@@ -1,0 +1,137 @@
+{
+ "root": {
+  "t": "app",
+  "k": "app",
+  "tipMode": false,
+  "top": {
+   "t": "bar",
+   "k": "bar:home",
+   "center": false,
+   "row": {
+    "t": "split",
+    "k": "bar:home|0|split",
+    "cells": [
+     {
+      "fill": true,
+      "node": {
+       "t": "text",
+       "k": "bar:home|0.0",
+       "text": "Home",
+       "format": "md-inline",
+       "look": {
+        "font": {
+         "size": 16,
+         "line": 24
+        },
+        "weight": 600
+       },
+       "help": null,
+       "on": {}
+      }
+     }
+    ]
+   }
+  },
+  "screen": {
+   "t": "screen",
+   "k": "screen:home",
+   "kids": [
+    {
+     "t": "row",
+     "k": "home|2",
+     "role": "button",
+     "label": "Save",
+     "icon": null,
+     "subs": [],
+     "help": "Saves it",
+     "mark": null,
+     "on": {
+      "tap": {
+       "t": "run",
+       "fn": "save",
+       "label": "Save"
+      },
+      "hover": {
+       "t": "tip",
+       "k": "home|2"
+      },
+      "leave": {
+       "t": "hideTip"
+      },
+      "hold": {
+       "t": "tip",
+       "k": "home|2",
+       "ms": 1500
+      }
+     },
+     "variant": null,
+     "chev": false,
+     "look": null
+    },
+    {
+     "t": "row",
+     "k": "home|3",
+     "role": "button",
+     "label": "Tour",
+     "icon": null,
+     "subs": [],
+     "help": null,
+     "mark": null,
+     "on": {
+      "tap": {
+       "t": "go",
+       "nav": {
+        "type": ">",
+        "to": ""
+       },
+       "label": "Tour"
+      }
+     },
+     "variant": null,
+     "chev": true,
+     "look": null
+    }
+   ],
+   "empty": null
+  },
+  "banners": [],
+  "pops": [],
+  "toast": null,
+  "guide": {
+   "t": "guide",
+   "k": "guide:tour:0",
+   "title": "Save",
+   "lit": "home|2",
+   "text": "Saves it",
+   "extra": [],
+   "buttons": [
+    {
+     "k": "guide:Skip guide",
+     "label": "Skip guide",
+     "act": {
+      "t": "guideEnd"
+     }
+    },
+    {
+     "k": "guide:Done",
+     "label": "Done",
+     "act": {
+      "t": "guideStep",
+      "d": 1
+     }
+    }
+   ],
+   "motion": {
+    "enter": "tooltip",
+    "exit": "tooltip"
+   },
+   "spot": {
+    "enter": "spot",
+    "exit": "spot"
+   }
+  },
+  "tip": null
+ },
+ "warnings": [],
+ "effects": []
+}
