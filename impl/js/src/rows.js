@@ -1,0 +1,173 @@
+// Rows, buttons, switches, fields, texts and groups as view-tree nodes.
+
+import { modOf, tuckLines } from './data.js';
+import { kOf, under, labelOf, helpOf, fnName, tapAct, read, get, dataRefOf, isPlainText, lookOf, hasMod, R } from './ctx.js';
+
+const render = (n, cx) => R.render(n, cx);
+
+// "+ i@./file" or "+ i@DATA": an icon, drawn as its first letter until real icons come.
+function iconOf(n, cx) {
+  const m = modOf(n, 'i');
+  if (!m) return null;
+  let name = '';
+  if (m.src && m.src.startsWith('@./')) name = m.src.slice(3);
+  else if (m.src) name = read(cx, m.src) || '';
+  return { letter: String(name || labelOf(n, cx) || '?').slice(0, 1).toUpperCase(), src: m.src || null };
+}
+
+// "+ n@DATA": a count or dot at the row's end.
+export function markOf(n, cx) {
+  const m = modOf(n, 'n');
+  const v = m && m.src ? read(cx, m.src) : null;
+  if (typeof v === 'number' && v > 0) return { text: String(v) };
+  if (v === true) return { dot: true };
+  return typeof v === 'string' && v ? { text: v } : null;
+}
+
+// The second lines of a row: plain words stay small text, anything else is drawn.
+// U lines (hold, rclick, hover) attach to the row instead of showing.
+export function subLines(n, cx) {
+  return n.children.map(c => (isPlainText(c)
+    ? { t: 'text', k: kOf(c, cx), text: labelOf(c, cx), format: 'bold', sub: true }
+    : render(c, cx))).filter(Boolean);
+}
+
+function liftInputs(row) {
+  const us = row.subs.filter(s => s.t === 'u');
+  row.subs = row.subs.filter(s => s.t !== 'u');
+  us.forEach(u => {
+    if (u.triggers.includes('hold')) row.on.hold = u.act;
+    if (u.triggers.includes('rclick')) row.on.menu = u.act;
+    if (u.triggers.includes('hover')) row.hover = [...(row.hover || []), { k: u.k, label: u.label, act: u.act }];
+  });
+  return row;
+}
+
+export function itemShell(n, cx, role) {
+  const row = { t: 'row', k: kOf(n, cx), role, label: labelOf(n, cx), icon: iconOf(n, cx),
+    subs: subLines(n, cx), help: helpOf(n, cx), mark: markOf(n, cx), on: {} };
+  return liftInputs(row);
+}
+
+// A button whose title is one symbol (‹ ▷ ? ✕) and has no second line
+// draws as a round icon button, wherever it is.
+export function isIconButton(n, label) {
+  return [...label].length <= 2 && !/[A-Za-z0-9]{2}/.test(label) && !n.children.length;
+}
+
+export function renderButton(n, cx, fn, iS) {
+  const row = itemShell(n, cx, 'button');
+  const icon = isIconButton(n, row.label);
+  row.variant = icon ? 'icon' : n.input === 'b' ? 'button' : null;
+  row.chev = !!(n.nav && n.nav.type !== '<' && !icon);
+  row.look = lookOf(cx, iS, n.line, 'b');
+  row.on.tap = tapAct(n, row.label, fn);
+  return row;
+}
+
+// Where a control's value lives:
+//   no @     its own state         x @ON    shows ON, read only
+//   x : @ON  starts from ON, writes into it      x :: @ON shows ON and writes into it
+// In a pick-one list (L + c) each row is a radio for the list's value.
+export function valueModel(n, cx, label) {
+  const r = dataRefOf(n, cx);
+  const k = kOf(n, cx);
+  const mode = n.dir === '::' ? 'both' : n.dir === ':' ? 'write' : r ? 'read' : 'local';
+  const vals = cx.state.vals;
+  const p = cx.pick;
+  if (p) {
+    const cur = p.ref && p.dir !== ':' ? get(cx, p.ref) : vals[p.k];
+    const change = { t: 'pick', k: p.k, path: p.dir && p.ref ? p.ref.path : null, value: label };
+    return { value: cur === label, change };
+  }
+  const value = r && mode !== 'write' ? get(cx, r) : k in vals ? vals[k] : get(cx, r);
+  const path = r && (mode === 'write' || mode === 'both') ? r.path : null;
+  return { value, readOnly: mode === 'read', change: { t: 'set', k, path } };
+}
+
+function renderToggle(n, cx, model) {
+  const fn = fnName(n);
+  const tap = !cx.pick && (n.nav || fn);
+  const row = itemShell(n, cx, tap ? 'item' : 'label');
+  if (tap) row.on.tap = tapAct(n, row.label, fn);
+  if (cx.pick) {
+    row.radio = { on: !!model.value };
+    row.on.tap = model.change;
+    return row;
+  }
+  row.toggle = { on: !!model.value, readOnly: model.readOnly, change: model.change };
+  return row;
+}
+
+// Tick marks under a stepped slider (M3 discrete slider), when there are few enough.
+const tickCount = ([lo, hi], step) => {
+  const count = Math.floor((hi - lo) / step) + 1;
+  return count <= 21 ? count : 0;
+};
+
+function renderField(n, cx, input, model) {
+  const st = modOf(n, 'st');
+  const step = st ? st.num || 1 : null;
+  const range = n.range || (input === 's' ? [0, 100] : null);
+  const f = { t: 'field', k: kOf(n, cx), input: { t: 'text', dt: 'date', s: 'range' }[input],
+    label: labelOf(n, cx), value: model.value ?? (input === 's' ? 50 : ''), readOnly: model.readOnly,
+    range, step, ticks: input === 's' && step ? tickCount(range, step) : 0,
+    subs: subLines(n, cx), help: helpOf(n, cx), change: model.change };
+  if (input === 's') f.change = { ...f.change, number: true };
+  return f;
+}
+
+// "t + ml": a box that grows with the text from one line up to "ml N" lines (4 by
+// default, as in Google's Jetchat), then scrolls. "t + sr": M3 search bar. The title
+// is the placeholder in both.
+function renderTextBox(n, cx, model, variant) {
+  const lines = variant === 'grow' ? modOf(n, 'ml').num || 4 : 1;
+  return { t: 'field', k: kOf(n, cx), input: 'text', variant, maxLines: lines, placeholder: labelOf(n, cx),
+    value: model.value ?? '', readOnly: model.readOnly, help: helpOf(n, cx), change: model.change };
+}
+
+export function renderControl(n, cx, input, iS) {
+  const model = valueModel(n, cx, labelOf(n, cx));
+  const variant = input !== 't' ? null : hasMod(n, 'sr') ? 'search' : hasMod(n, 'ml') ? 'grow' : null;
+  const node = input === 'x' ? renderToggle(n, cx, model)
+    : variant ? renderTextBox(n, cx, model, variant) : renderField(n, cx, input, model);
+  node.look = lookOf(cx, iS, n.line, input);
+  return node;
+}
+
+// T text is Markdown; "+ nm" turns it off. One plain line stays inline;
+// a newline or a block mark (# - * > 1. ```) makes blocks. **word** marks a match.
+export function textFormat(n, t) {
+  if (hasMod(n, 'nm')) return 'plain';
+  return /\n|^\s*(#|[-*+] |>|\d+\. |```)/.test(t) ? 'md-block' : 'md-inline';
+}
+
+export function renderText(n, cx) {
+  if (n.kind !== 'I' && n.children.length) return itemShell(n, cx, 'item');
+  const text = labelOf(n, cx);
+  const node = { t: 'text', k: kOf(n, cx), text, format: n.kind === 'I' ? 'image' : textFormat(n, text),
+    look: lookOf(cx, n.kS, n.line, n.kind), help: helpOf(n, cx), on: {} };
+  // A text with > or @fn is a tap (a chat title that opens its sheet).
+  if (n.nav || fnName(n)) node.on.tap = tapAct(n, text);
+  const lines = n.kind === 'T' && hasMod(n, 'ec') ? tuckLines(n, text) : 0;
+  if (lines) node.tuck = { lines, open: !!cx.state.open[node.k], toggle: { t: 'open', k: node.k, was: !!cx.state.open[node.k] } };
+  return node;
+}
+
+export function renderGroup(n, cx) {
+  const cx2 = under(n, cx);
+  const label = labelOf(n, cx);
+  if (hasMod(n, 'e') || hasMod(n, 'ec')) return expandable(n, cx, label, () => n.children.map(c => render(c, cx2)));
+  return { t: 'group', k: kOf(n, cx), cap: label || null, kids: n.children.map(c => render(c, cx2)).filter(Boolean),
+    look: lookOf(cx, n.kS, n.line) };
+}
+
+// "+ e": M3 expandable list item; "+ ec" starts closed. Parts after "|" on the header
+// line sit in the header row. Rows play "expand" as they show and backwards as they go.
+export function expandable(n, cx, label, makeKids) {
+  const k = kOf(n, cx);
+  const open = k in cx.state.open ? cx.state.open[k] : !hasMod(n, 'ec');
+  const tools = (cx.headParts || []).map((p, i) => render(p, { ...cx, headParts: null, part: i + 1 })).filter(Boolean);
+  const shown = open ? makeKids().filter(Boolean).map(c => ({ ...c, motion: { enter: 'expand', exit: 'expand', ...c.motion } })) : [];
+  return { t: 'expand', k, label, open, tools, kids: shown, toggle: { t: 'open', k, was: open } };
+}

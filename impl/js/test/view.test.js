@@ -1,0 +1,93 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createApp, view, initState, act } from '../index.js';
+
+const make = (layout, data = {}) => {
+  const app = createApp({ layout });
+  return { app, store: { state: initState(app), data } };
+};
+const send = (s, a) => ({ ...s, store: act(s.app, s.store, a).store });
+const root = s => view(s.app, s.store).root;
+
+test('a button with > opens its screen, back returns', () => {
+  let s = make('# Home\n## Settings >\n\n# Settings\n## Dark x');
+  const btn = root(s).screen.kids[0];
+  assert.equal(btn.t, 'row');
+  assert.deepEqual(btn.on.tap, { t: 'go', nav: { type: '>', to: '' }, label: 'Settings' });
+  s = send(s, btn.on.tap);
+  assert.equal(s.store.state.page, 'settings');
+  assert.equal(root(s).top.row.cells.length, 2);
+  s = send(s, { t: 'back' });
+  assert.equal(s.store.state.page, 'home');
+});
+
+test('x :: @ON shows the data and writes into it', () => {
+  let s = make('# Home\n## Dark x :: @DARK', { DARK: false });
+  const sw = root(s).screen.kids[0];
+  assert.equal(sw.toggle.on, false);
+  s = send(s, { ...sw.toggle.change, value: true });
+  assert.equal(s.store.data.DARK, true);
+  assert.equal(root(s).screen.kids[0].toggle.on, true);
+});
+
+test('hd hides, ht lights, data lists repeat per item', () => {
+  const s = make('# Home\n## Gone + hd@A\n## @ITEMS L\n### @NAME T + ht@ON', { A: 1, ITEMS: [{ NAME: 'a', ON: true }, { NAME: 'b' }] });
+  const kids = root(s).screen.kids;
+  assert.equal(kids.length, 1);
+  assert.deepEqual(kids[0].rows.map(r => [r.kids[0].text, !!r.kids[0].lit]), [['a', true], ['b', false]]);
+});
+
+test('expandable rows fold, and play expand when shown', () => {
+  let s = make('# Home\n## Folder + e\n### Inside');
+  const ex = root(s).screen.kids[0];
+  assert.equal(ex.open, true);
+  assert.equal(ex.kids[0].motion.enter, 'expand');
+  s = send(s, ex.toggle);
+  assert.equal(root(s).screen.kids[0].kids.length, 0);
+});
+
+test('a toast closes on its timer, a drawer on back', () => {
+  let s = make('# Home\n## Saved >\n## Menu >>\n\n# Saved + ts\n\n# Menu + d\n## One');
+  const r = act(s.app, s.store, root(s).screen.kids[0].on.tap);
+  assert.equal(r.store.state.toast, 'saved');
+  assert.equal(r.effects[0].type, 'timer');
+  s = { ...s, store: act(s.app, r.store, r.effects[0].action).store };
+  assert.equal(s.store.state.toast, null);
+  s = send(s, root(s).screen.kids[1].on.tap);
+  assert.equal(root(s).pops[0].t, 'drawer');
+  s = send(s, { t: 'key', combo: 'escape' });
+  assert.equal(root(s).pops.length, 0);
+});
+
+test('tooltip mode explains a tap, Do it then runs it', () => {
+  let s = make('# Home\n## Run @go "Starts it"');
+  s = send(s, { t: 'tipMode', on: true });
+  const tap = { ...root(s).screen.kids[0].on.tap, from: root(s).screen.kids[0].k };
+  s = send(s, tap);
+  assert.equal(root(s).tip.text, 'Starts it');
+  const r = act(s.app, s.store, { t: 'doIt' });
+  assert.deepEqual(r.effects[0], { type: 'run', fn: 'go', label: 'Run' });
+  assert.equal(r.store.state.tip, null);
+});
+
+test('L + ab follows new rows only from the bottom, else counts them', () => {
+  let s = make('# Home\n## @MSG L + ab', { MSG: ['a'] });
+  let r = act(s.app, s.store, { t: 'init' });
+  assert.deepEqual(r.effects, [{ type: 'scroll', k: 'home|2', to: 'end' }]);
+  s = { ...s, store: act(s.app, r.store, { t: 'scroll', k: 'home|2', low: false }).store };
+  s = send(s, { t: 'data', data: { MSG: ['a', 'b', 'c'] } });
+  assert.equal(root(s).screen.kids[0].follow.unseen, 2);
+  r = act(s.app, s.store, { t: 'jump', k: 'home|2' });
+  assert.deepEqual(r.effects, [{ type: 'scroll', k: 'home|2', row: 1 }]);
+});
+
+test('a guide lights its line and blocks taps elsewhere', () => {
+  let s = make('# Home\n## Save @save\n## Other @other\n## Tour >\n\n# Tour + gd\n## Save > Home "Saves it"');
+  s = send(s, { t: 'guide', name: 'Tour' });
+  const g = root(s).guide;
+  assert.equal(g.text, 'Saves it');
+  assert.equal(g.lit, 'home|2');
+  const other = root(s).screen.kids[1];
+  const r = act(s.app, s.store, { ...other.on.tap, from: other.k });
+  assert.match(r.effects[0].text, /blocked/);
+});

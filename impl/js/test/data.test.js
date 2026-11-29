@@ -21,7 +21,8 @@ test('badges: dot, count, status, nothing', () => {
 
 test('list item fields win over top-level data', () => {
   const n = line('## X + bd@STATE');
-  assert.deepEqual(badges(n, { item: { STATE: 'idle' } }, ctx({ STATE: 'ready' })), [{ kind: 'status', state: 'idle' }]);
+  const d = ctx({ STATE: 'ready', PAGES: [{ STATE: 'idle' }] });
+  assert.deepEqual(badges(n, { itemPath: ['PAGES', 0] }, d), [{ kind: 'status', state: 'idle' }]);
 });
 
 test('tuck: over 8 lines or 600 characters, ecN changes it', () => {

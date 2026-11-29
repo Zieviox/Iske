@@ -19,7 +19,7 @@ const isTok = (x, list) => x.t !== undefined && list.includes(x.t);
 const isRef = x => x.t !== undefined && /^[@$]/.test(x.t);
 const text = x => x.t ?? x.q;
 
-function newNode(line) {
+export function newNode(line) {
   return {
     line, title: '', titleRef: null,
     kind: null, kS: null, input: null, iS: null, inh: null,
@@ -195,7 +195,7 @@ function parseSplit(depth, body, line, warn) {
   return n;
 }
 
-function parseHeading(depth, body, line, warn) {
+export function parseHeading(depth, body, line, warn) {
   if (depth === 1 && /\S\s+\|\s+\S/.test(body)) return parseGroupBar(body, line, warn);
   if (depth > 1 && /\S\s+\|\s+\S/.test(body)) return parseSplit(depth, body, line, warn);
   if (body.trim() === '|') warn(`line ${line}: a line is "-"; "|" puts things side by side (A | B)`);
