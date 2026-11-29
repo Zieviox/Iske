@@ -1,0 +1,137 @@
+// Fields, groups, expandables, splits, lists, tabs, dropdowns and chips.
+
+import { v, t } from './vdom.js';
+import { draw, register, dress, send, glyph, helpSpan, described } from './draw.js';
+
+const inputOn = (node, D) => ({ input: e => D.send({ ...node.change, value: e.target.value }, node.k) });
+
+function fitBox(f) {
+  f.style.height = 'auto';
+  f.style.height = f.scrollHeight + 'px';
+}
+
+function rangeInput(node, D) {
+  const [min, max] = node.range || [0, 100];
+  return { tag: 'input', attrs: { type: 'range', min, max, step: node.step || null, ...described(node) },
+    props: { value: String(node.value), disabled: !!node.readOnly },
+    on: { input: e => { e.target.previousSibling.textContent = e.target.value; },
+      change: e => D.send({ ...node.change, value: +e.target.value }, node.k) } };
+}
+
+function plainField(node, D) {
+  const range = node.input === 'range';
+  const input = range ? rangeInput(node, D) : { tag: 'input', attrs: { type: node.input, ...described(node) },
+    props: { value: String(node.value ?? ''), disabled: !!node.readOnly }, on: inputOn(node, D) };
+  const ticks = node.ticks ? v('div', 'ticks', Array.from({ length: node.ticks }, () => t('i', '', ''))) : null;
+  return v('label', 'fld', [t('span', 'lbl', node.label), range ? t('span', 'sub2', node.value) : null, input, ticks,
+    ...(node.subs || []).map(s => draw(s, D)), helpSpan(node)]);
+}
+
+// A box that grows with its text up to maxLines, then scrolls; or an M3 search bar.
+function textBox(node, D) {
+  const attrs = { placeholder: node.placeholder, 'aria-label': node.placeholder, ...described(node) };
+  const props = { value: String(node.value ?? ''), disabled: !!node.readOnly };
+  if (node.variant === 'search') {
+    return v('label', 'fld sbar', [glyph(D, '🔍', 'sico'), { tag: 'input', attrs: { type: 'text', ...attrs }, props, on: inputOn(node, D) }, helpSpan(node)]);
+  }
+  const style = { 'max-height': `calc(${node.maxLines} * 24px * var(--t) + 16px * var(--u))` };
+  const area = { tag: 'textarea', attrs: { rows: 1, ...attrs }, props, style, on: inputOn(node, D), after: fitBox };
+  return v('label', 'fld grow', [area, helpSpan(node)]);
+}
+
+const drawField = (node, D) => dress(node.variant ? textBox(node, D) : plainField(node, D), node.look);
+
+function drawGroup(node, D) {
+  return dress(v('div', 'grp', [node.cap ? t('div', 'cap', node.cap) : null, ...node.kids.map(k => draw(k, D))]), node.look);
+}
+
+// M3 expandable list item: header row (label, tools, chevron), then its rows when open.
+function expHead(node, D) {
+  return v('div', 'item exh', [v('span', 'main', [t('span', 'lbl', node.label)]),
+    v('span', 'exhtools', node.tools.map(k => draw(k, D)), { on: { click: e => e.stopPropagation() } }),
+    glyph(D, node.open ? '⌃' : '⌄', 'chev')],
+  { key: node.k + '|head', attrs: { role: 'button', tabindex: 0, 'aria-expanded': String(node.open) }, on: { click: send(D, node.toggle, node.k) } });
+}
+
+const drawExpand = (node, D) => v('div', 'grp exp', [expHead(node, D), ...node.kids.map(k => draw(k, D))]);
+
+function drawSplit(node, D) {
+  return v('div', 'split', node.cells.map((c, i) => v('div', c.fill ? 'splitcell fill' : 'splitcell', [draw(c.node, D)],
+    { key: node.k + '#' + i, style: c.grow ? { flex: `${c.grow} 1 0` } : {} })));
+}
+
+function selectBar(node, D) {
+  const s = node.select;
+  return v('div', s.selecting ? 'selbar' : 'selhead', [s.selecting ? t('span', '', s.count + ' selected') : null,
+    t('button', '', s.selecting ? 'Done' : 'Select', { on: { click: send(D, s.toggle, node.k) } })], { key: node.k + '|sel' });
+}
+
+function moveControls(row, list, D) {
+  const m = row.move;
+  if (m.buttons) {
+    const btn = (label, title, to) => t('button', '', label, { attrs: { title }, on: { click: () => D.send({ t: 'move', k: list.k, from: m.pos, to }, row.k) } });
+    return v('div', 'mv', [btn('↑', 'Move up', m.pos - 1), btn('↓', 'Move down', m.pos + 1)]);
+  }
+  return v('span', 'handle', [glyph(D, '⋮⋮')], { attrs: { title: 'Drag to move' },
+    on: { pointerdown: e => D.drag(e, list.k, m.pos, row.k) } });
+}
+
+function listRow(row, list, D) {
+  const check = row.check ? { tag: 'input', cls: 'chk', attrs: { type: 'checkbox' }, props: { checked: row.check.on },
+    on: { change: send(D, row.check.change, row.k) } } : null;
+  return v('div', row.card ? 'row card' : 'row', [check, v('div', 'grp cell', row.kids.map(k => draw(k, D))),
+    row.move ? moveControls(row, list, D) : null], { key: row.k, attrs: { 'data-k': row.k },
+    motion: row.motion && { enter: D.spec(row.motion.enter, false), exit: D.spec(row.motion.exit, true) } });
+}
+
+// A list; with a head it folds under an expandable header (the header counts as the list for drops).
+function drawList(node, D) {
+  const fk = { 'data-fk': node.k, 'data-n': node.rows.length };
+  const mg = node.drop ? { 'data-mg': node.drop, 'data-fk': node.k } : {};
+  const rows = [node.select ? selectBar(node, D) : null, ...node.rows.map(r => listRow(r, node, D))];
+  if (node.head) {
+    const exp = v('div', 'grp exp', [expHead({ ...node.head, k: node.k }, D), ...rows], { key: node.k + '|exp', attrs: mg });
+    return dress(v('div', 'grp', [exp], { attrs: fk }), node.look);
+  }
+  return dress(v('div', 'grp', [node.cap ? t('div', 'cap', node.cap) : null, ...rows], { attrs: { ...fk, ...mg } }), node.look);
+}
+
+function tabItem(it, node, D) {
+  const mark = it.mark ? (it.mark.dot ? t('span', 'dot', '') : t('span', 'badge', it.mark.text)) : null;
+  const vn = v('button', node.variant === 'chips' ? 'chip' : 'tab', [t('span', 'tl', it.label), mark],
+    { key: it.k, on: { click: send(D, it.act, node.k) } });
+  if (it.on) vn.cls += ' on';
+  it.badges.forEach(b => {
+    if (b.kind === 'status') vn.kids.unshift(t('span', 'sdot ' + b.state, ''));
+    else vn.kids.push(t('span', b.kind === 'count' ? 'bdg big' : 'bdg', b.count ?? ''));
+  });
+  return vn;
+}
+
+function drawTabs(node, D) {
+  const bar = v('div', node.variant === 'chips' ? 'chips' : 'tabbar', node.items.map(it => tabItem(it, node, D)), { key: node.k + '|bar' });
+  return v('div', 'grp', [bar, ...node.body.map(k => draw(k, D))]);
+}
+
+function drawDropdown(node, D) {
+  const card = v('button', 'item dd' + (node.open ? ' open' : ''), [v('span', 'main', [t('span', 'lbl', node.value),
+    node.cap ? t('span', 'sub2', node.cap) : null]), glyph(D, '▾', 'chev')], { key: node.k + '|card', on: { click: send(D, node.toggle, node.k) } });
+  const choices = node.choices.map(c => v('button', 'item', [t('span', 'main', c.label), t('span', 'rad' + (c.on ? ' on' : ''), '')],
+    { key: c.k, on: { click: send(D, c.act, node.k) } }));
+  return v('div', 'grp', [card, ...choices, ...node.body.map(k => draw(k, D))]);
+}
+
+function drawChips(node, D) {
+  const chips = node.items.map(it => dress(v('button', it.on ? 'chip on' : 'chip', [t('span', 'tl', it.label)],
+    { key: it.k, on: { click: send(D, it.act, node.k) } }), it.look));
+  return v('div', 'grp', [node.cap ? t('div', 'cap', node.cap) : null, v('div', 'chips', chips, { key: node.k + '|bar' })]);
+}
+
+// A U line not attached to a row: an icon button when it is "hover", else nothing to see.
+function drawU(node, D) {
+  if (!node.triggers.includes('hover')) return t('span', 'ubind', '');
+  return v('button', 'iconbtn onhover', [glyph(D, node.label)], { attrs: { title: node.label }, on: { click: send(D, node.act, node.k) } });
+}
+
+register({ gone: () => t('span', 'gone', ''), field: drawField, group: drawGroup, expand: drawExpand, split: drawSplit, list: drawList,
+  tabs: drawTabs, dropdown: drawDropdown, chips: drawChips, u: drawU });

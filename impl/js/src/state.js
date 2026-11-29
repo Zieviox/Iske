@@ -143,7 +143,7 @@ function scroll(app, { state, data }, a) {
 // "Jump to latest": to the start of the first new row, else to the very end.
 function jump(app, { state, data }, a) {
   const f = state.follow[a.k] || { n: 0, unseen: 0 };
-  const to = f.unseen ? { type: 'scroll', k: a.k, row: f.n - f.unseen } : { type: 'scroll', k: a.k, to: 'end' };
+  const to = f.unseen ? { type: 'scroll', k: a.k, row: f.n - f.unseen } : { type: 'scroll', k: a.k, to: 'end', smooth: true };
   return ok({ ...state, follow: { ...state.follow, [a.k]: { ...f, unseen: 0 } } }, data, [to]);
 }
 

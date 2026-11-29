@@ -76,5 +76,5 @@ export function playSpec(motion, name, closing, side = 'b') {
   const tm = timing(motion, a, closing);
   const ends = [frame(a.from), frame(a.to)];
   const [from, to] = closing ? ends.reverse() : ends;
-  return { from, to, side, time: tm.time / motion.speed, ease: tm.ease };
+  return { from, to, side, closing: !!closing, time: tm.time / motion.speed, ease: tm.ease };
 }

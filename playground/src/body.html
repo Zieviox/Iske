@@ -1,0 +1,26 @@
+<main>
+<section class="col">
+  <h1>Iske Playground</h1>
+  <p class="sub">Our own spec, drawn live. Edit the layout, data or style and the app updates as you type.</p>
+  <div class="bar">
+    <button id="bHelp">Tooltip mode: off</button>
+    <button id="bScheme">Scheme: auto</button>
+    <select id="bEx" aria-label="Example"></select>
+    <select id="bDev" aria-label="Phone size"></select>
+    <button id="bReset">Reset</button>
+  </div>
+  <div class="phone" id="phone"></div>
+  <div id="log"></div>
+</section>
+<section class="col">
+  <div class="tabs"><button id="t1" class="on">Layout</button><button id="t2">Data</button><button id="t3">Style</button></div>
+  <div class="bar"><button id="bMd">Markdown view: off</button><button id="bConv">Use indents</button></div>
+  <textarea id="lay" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+  <textarea id="dat" spellcheck="false" autocapitalize="off" autocomplete="off" hidden></textarea>
+  <div id="swatches" hidden></div>
+  <textarea id="sty" spellcheck="false" autocapitalize="off" autocomplete="off" hidden></textarea>
+  <div id="msgs"></div>
+  <div id="cmhost" hidden></div>
+  <div id="ref" class="md" hidden></div>
+</section>
+</main>

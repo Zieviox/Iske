@@ -1,6 +1,11 @@
 # Plan: from the prototype to impl + wrappers
 
-The prototype (`playground/index.html`) mixes three things. They move apart:
+**Done (2026-11-29):** steps 1 to 3 below. impl/js holds every rule and gives a
+plain view tree; wrappers/js/dom only draws it; the playground is built from both
+(`cd playground && npm run build`) and draws the same DOM as the v81 prototype.
+Next: shared conformance cases in `test/`, then `wrappers/js/preact`.
+
+The prototype mixed three things. They moved apart:
 
 1. **impl/js** (no UI library, no DOM)
    - `parse.js`: layout lines to a node tree (headings, parts `|`, letters,

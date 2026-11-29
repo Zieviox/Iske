@@ -32,7 +32,7 @@ test('x :: @ON shows the data and writes into it', () => {
 
 test('hd hides, ht lights, data lists repeat per item', () => {
   const s = make('# Home\n## Gone + hd@A\n## @ITEMS L\n### @NAME T + ht@ON', { A: 1, ITEMS: [{ NAME: 'a', ON: true }, { NAME: 'b' }] });
-  const kids = root(s).screen.kids;
+  const kids = root(s).screen.kids.filter(k => k.t !== 'gone');
   assert.equal(kids.length, 1);
   assert.deepEqual(kids[0].rows.map(r => [r.kids[0].text, !!r.kids[0].lit]), [['a', true], ['b', false]]);
 });

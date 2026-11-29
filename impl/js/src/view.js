@@ -50,12 +50,16 @@ function decorate(node, n, cx) {
 function followOf(cx, node) {
   const f = cx.state.follow[node.k] || { unseen: 0 };
   cx.out.follows[node.k] = node.rows.length;
-  return { unseen: f.unseen, jump: { t: 'jump', k: node.k }, report: { t: 'scroll', k: node.k } };
+  const label = f.unseen ? `${f.unseen} new ↓` : 'Jump to latest ↓';
+  return { unseen: f.unseen, label, jump: { t: 'jump', k: node.k }, report: { t: 'scroll', k: node.k } };
 }
 
 // A line's quoted text is its tooltip: on mouse hover, or on press and hold (unless the
 // line's own U hold uses it), gone 1500 ms after (M3 BasicTooltip).
-function addTip(node) {
+// In tooltip mode every row, text and field explains itself when tapped.
+function addTip(node, cx) {
+  const lone = cx.state.tipMode && ['row', 'text', 'field'].includes(node.t);
+  if (lone) node.on = node.on && node.on.tap ? node.on : { ...node.on, tap: { t: 'tip', k: node.k, rich: true } };
   if (!node.help) return node;
   node.on = node.on || {};
   node.on.hover = { t: 'tip', k: node.k };
@@ -65,10 +69,11 @@ function addTip(node) {
 }
 
 export function render(n, cx) {
-  if (allHold(n, 'hd', cx.scope, ctxOf(cx))) return null;
+  // A hidden line still holds its place (so neighbours keep their keys).
+  if (allHold(n, 'hd', cx.scope, ctxOf(cx))) return { t: 'gone', k: kOf(n, cx) + '|gone' };
   const node = renderNode(n, cx);
   if (!node) return null;
   cx.out.byKey[node.k] = node;
-  return addTip(decorate(node, n, cx));
+  return addTip(decorate(node, n, cx), cx);
 }
 R.render = render;

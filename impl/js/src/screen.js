@@ -90,7 +90,7 @@ export function view(app, store, env = {}) {
 function tipNode(tip, out) {
   const node = out.byKey[tip.k];
   if (!node) return null;
-  const name = node.label || node.text || node.placeholder || '';
+  const name = node.label || node.text || node.placeholder || node.cap || (tip.act && tip.act.label) || '';
   return { t: 'tip', k: 'tip:' + tip.k + ':' + tip.id, anchor: tip.k, rich: tip.rich, name,
     text: node.help || (tip.rich ? 'No tooltip yet.' : ''), doIt: tip.rich && tip.act ? { t: 'doIt' } : null,
     motion: { enter: 'tooltip', exit: 'tooltip' } };

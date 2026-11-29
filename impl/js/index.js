@@ -11,5 +11,5 @@ export { playSpec, motionOf, BUILTIN_ANIMS, TIMES, EASES, SPRINGS } from './src/
 export { FOLLOW } from './src/view.js';
 export { parseLayout, layoutStyle, toHashes, toIndents } from './src/parse.js';
 export { parseStyle } from './src/style.js';
-export { ROLES, LETTER, MODS, DRAWER, drawerOf, SIZES, LINES, GAPS } from './src/grammar.js';
+export { ROLES, LETTER, MODS, DRAWER, drawerOf, SIZES, LINES, GAPS, ICONS } from './src/grammar.js';
 export { hasMod, walk, setIn, makeRef, refGet, holds, allHold, badges, STATUS, styleOf, tuckLines } from './src/data.js';

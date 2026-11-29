@@ -1,0 +1,170 @@
+// Draws impl's view tree as DOM vnodes. No rules here: every choice is in the tree.
+// D = { send(action, fromKey), spec(name, closing, side), msym, ICONS, md }.
+
+import { v, t } from './vdom.js';
+
+export const dp = n => `calc(${n}px * var(--u))`;
+export const sp = n => `calc(${n}px * var(--t))`;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+export const send = (D, a, k) => (a ? e => { if (e && e.stopPropagation && a.stop) e.stopPropagation(); D.send(a, k); } : undefined);
+export const glyph = (D, s, cls = '') => (D.ICONS[s] && D.msym ? t('span', (cls + ' msym').trim(), D.ICONS[s]) : t('span', cls, s));
+export const helpId = k => 'h:' + k;
+
+const DRAW = {};
+export const register = table => Object.assign(DRAW, table);
+
+// One node to one vnode, with what every node can carry.
+export function draw(node, D) {
+  if (!node) return t('span', 'gone', '');
+  const f = DRAW[node.t];
+  if (!f) return t('span', 'gone', '');
+  return deco(f(node, D), node, D);
+}
+
+// A look from the style sheet as CSS (lengths in dp, text in sp).
+export function lookCss(look) {
+  if (!look) return { style: {}, cls: '' };
+  const s = {};
+  if (look.bg) s.background = look.bg;
+  if (look.fg) s.color = look.fg;
+  if (look.radius != null) s['border-radius'] = dp(look.radius);
+  if (look.font) Object.assign(s, { 'font-size': sp(look.font.size), 'line-height': sp(look.font.line) });
+  if (look.weight) s['font-weight'] = look.weight;
+  if (look.align) s['text-align'] = { start: 'left', end: 'right' }[look.align] || 'center';
+  if (look.gap != null) s.gap = dp(look.gap);
+  if (look.grow) s.flex = `${look.grow} 1 0`;
+  if (look.width != null) s.width = typeof look.width === 'number' ? dp(look.width) : look.width;
+  if (look.margin != null) s.margin = dp(look.margin);
+  if (look.ring) s['--ring'] = look.ring;
+  return { style: s, cls: (look.fg ? ' inkset' : '') + (look.ring ? ' ring' : '') };
+}
+
+export function dress(vn, look) {
+  const c = lookCss(look);
+  vn.style = { ...(vn.style || {}), ...c.style };
+  vn.cls = (vn.cls || '') + c.cls;
+  return vn;
+}
+
+const motionOf = (m, D) => (m ? { enter: m.enter && D.spec(m.enter, false, m.side), exit: m.exit && D.spec(m.exit, true, m.side) } : null);
+
+// Badges: a status dot goes first, a count or dot at the end (on the first chip of chips).
+function addBadges(vn, list) {
+  const host = (vn.kids || []).find(k => k.cls && /\bchips\b/.test(k.cls))?.kids?.[0] || vn;
+  list.forEach(b => {
+    if (b.kind === 'status') host.kids = [t('span', 'sdot ' + b.state, ''), ...(host.kids || [])];
+    else host.kids = [...(host.kids || []), t('span', b.kind === 'count' ? 'bdg big' : 'bdg', b.count ?? '')];
+  });
+}
+
+const STICK = { bottom: ' stick-b', top: ' stick-t' };
+const JUSTIFY = { center: 'center', start: 'flex-start', end: 'flex-end' };
+
+function deco(vn, node, D) {
+  vn.key = node.k;
+  vn.attrs = { ...(vn.attrs || {}), 'data-k': node.k };
+  if (node.lit) vn.cls += ' hl';
+  if (node.badges) addBadges(vn, node.badges);
+  if (node.shape) (node.tuck ? vn.kids[0] : vn).cls += ' ' + node.shape;
+  if (node.follow) vn.cls += ' follow';
+  if (node.stick) vn.cls += STICK[node.stick];
+  if (node.align) {
+    vn.style = { ...(vn.style || {}), 'text-align': node.align, 'justify-content': JUSTIFY[node.align] };
+    vn.cls += ' aligned';
+  }
+  const m = motionOf(node.motion, D);
+  if (m) vn.motion = { ...m, ...(vn.motion || {}) };
+  return vn;
+}
+
+// Pointer hooks every node may carry (hold, right click, mouse hover); the mount wires them.
+export function hooks(node, D) {
+  const on = node.on || {};
+  const out = {};
+  if (on.tap) out.click = send(D, on.tap, node.k);
+  if (on.menu) out.contextmenu = e => { e.preventDefault(); D.send(on.menu, node.k); };
+  if (on.hover) out.pointerenter = e => { if (e.pointerType === 'mouse') D.send(on.hover, node.k); };
+  if (on.leave) out.pointerleave = e => { if (e.pointerType === 'mouse') D.send(on.leave, node.k); };
+  if (on.hold) out.pointerdown = e => D.hold(e, on.hold, node.k);
+  return out;
+}
+
+const helpSpan = (node) => (node.help ? t('span', 'help', node.help, { attrs: { id: helpId(node.k) } }) : null);
+const described = node => (node.help ? { 'aria-describedby': helpId(node.k) } : {});
+
+// "**word**" in a text (a search match) is marked.
+export const boldHtml = s => String(s).split(/(\*\*[^*]+\*\*)/).map(p => (p.startsWith('**') ? `<mark>${esc(p.slice(2, -2))}</mark>` : esc(p))).join('');
+
+function textHtml(node, D) {
+  const md = D.md;
+  if (node.format === 'bold' || ((node.format === 'md-inline' || node.format === 'md-block') && !md)) return boldHtml(node.text);
+  if (node.format === 'md-block') return md.purify.sanitize(md.marked.parse(String(node.text), { breaks: true }));
+  return md.purify.sanitize(md.marked.parseInline(String(node.text)));
+}
+
+function drawText(node, D) {
+  const tap = !!(node.on && node.on.tap);
+  const attrs = { ...described(node), ...(tap ? { role: 'button', tabindex: 0 } : {}) };
+  const on = hooks(node, D);
+  let vn;
+  if (node.format === 'image') vn = t('div', 'ico img', node.text, { attrs, on });
+  else if (node.format === 'plain') vn = v('span', 'txt', [t('span', '', node.text), helpSpan(node)], { attrs, on });
+  else {
+    const plainMark = node.format === 'bold' || !D.md;
+    const cls = node.sub ? 'sub2' : plainMark ? 'txt' : 'txt mdt';
+    const help = node.help ? `<span class="help" id="${esc(helpId(node.k))}">${esc(node.help)}</span>` : '';
+    vn = { tag: node.format === 'md-block' && !plainMark ? 'div' : 'span', cls, html: textHtml(node, D) + help, attrs, on };
+  }
+  if (tap) vn.cls += ' tap';
+  dress(vn, node.look);
+  return node.tuck ? tuck(vn, node, D) : vn;
+}
+
+// A long text shows N lines fading out, then "Show more" (open state comes from the tree).
+function tuck(vn, node, D) {
+  const open = node.tuck.open;
+  if (!open) vn.cls += ' tuck';
+  vn.style = { ...vn.style, '--tk': node.tuck.lines };
+  const btn = v('button', 'tucktog', [glyph(D, open ? '⌃' : '⌄', 'chev'), t('span', '', open ? 'Show less' : 'Show more')],
+    { attrs: { 'aria-expanded': String(open) }, on: { click: send(D, node.tuck.toggle, node.k) } });
+  return v('div', 'tuckwrap', [vn, btn]);
+}
+
+const TAGS = { button: 'button', label: 'label', item: 'div' };
+
+function rowMain(node, D, iconOnly) {
+  const lbl = iconOnly ? glyph(D, node.label, 'lbl') : t('span', 'lbl', node.label);
+  return v('span', 'main', [lbl, ...node.subs.map(s => draw(s, D)), helpSpan(node)]);
+}
+
+function rowEnd(node, D) {
+  const m = node.mark;
+  const end = [m ? (m.dot ? t('span', 'dot', '') : t('span', 'badge', m.text)) : null];
+  if (node.chev) end.push(glyph(D, '›', 'chev'));
+  if (node.radio) end.push(t('span', 'rad' + (node.radio.on ? ' on' : ''), ''));
+  if (node.toggle) end.push(toggle(node, D));
+  (node.hover || []).forEach(h => end.push(v('button', 'iconbtn onhover', [glyph(D, h.label)],
+    { key: h.k, attrs: { title: h.label }, on: { click: e => { e.stopPropagation(); D.send(h.act, h.k); } } })));
+  return end;
+}
+
+function toggle(node, D) {
+  const tg = node.toggle;
+  const box = { tag: 'input', props: { type: 'checkbox', checked: tg.on, disabled: !!tg.readOnly },
+    on: { change: e => D.send({ ...tg.change, value: e.target.checked }, node.k) } };
+  return v('span', 'sw', [box, t('i', '', '')], { on: { click: e => e.stopPropagation() } });
+}
+
+function drawRow(node, D) {
+  const iconOnly = node.variant === 'icon';
+  const tag = TAGS[node.role] || 'div';
+  const cls = 'item' + (iconOnly ? ' iconbtn' : node.variant === 'button' ? ' btn' : '');
+  const tap = node.on && node.on.tap && tag === 'div';
+  const attrs = { ...described(node), ...(tap ? { role: 'button', tabindex: 0 } : {}) };
+  const icon = node.icon ? t('span', 'ico', node.icon.letter, { attrs: { title: node.icon.src || 'icon' } }) : null;
+  const vn = v(tag, cls, [icon, rowMain(node, D, iconOnly), ...rowEnd(node, D)], { attrs, on: hooks(node, D) });
+  return dress(vn, node.look);
+}
+
+register({ text: drawText, row: drawRow, divider: n => t('hr', 'divider', '') });
+export { esc, helpSpan, described };

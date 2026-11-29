@@ -34,3 +34,11 @@ export const drawerOf = g => g && g.mods.find(m => DRAWER.test(m.id));
 export const SIZES = [0, 12, 14, 16, 22, 24];
 export const LINES = [0, 16, 20, 24, 28, 32];
 export const GAPS = [0, 4, 8, 16, 24];
+// Symbols a layout writes, and the Material Symbols icon each one stands for.
+export const ICONS = {
+  '?': 'help', '✕': 'close', '×': 'close', '‹': 'arrow_back', '▷': 'play_arrow', '▶': 'play_arrow',
+  '⋮': 'more_vert', '+': 'add', '📌': 'push_pin', '☰': 'menu', '✓': 'check', '⌕': 'search', '›': 'chevron_right',
+  '▾': 'arrow_drop_down', '⌄': 'expand_more', '🔍': 'search', '⌃': 'expand_less', '▴': 'arrow_drop_up',
+  '⋮⋮': 'drag_indicator', '✎': 'edit', '◂': 'chevron_left', '⊕': 'add_circle', '⤢': 'open_in_full', '■': 'stop',
+  '▸': 'chevron_right', '↻': 'refresh',
+};

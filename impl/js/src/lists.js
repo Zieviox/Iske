@@ -3,6 +3,7 @@
 import { hasMod, modOf, badges, refGet } from './data.js';
 import { kOf, under, labelOf, fillRefs, fnName, tapAct, ref, get, warn, ctxOf, dataRefOf, lookOf, R } from './ctx.js';
 import { expandable, markOf, isIconButton } from './rows.js';
+import { newNode } from './parse.js';
 
 const render = (n, cx) => R.render(n, cx);
 const idOf = (item, i) => (item && typeof item === 'object' ? JSON.stringify(item) : item === undefined ? i : String(item));
@@ -27,7 +28,7 @@ function listOrder(n, k, items, cx) {
 }
 
 // A data list with no children: each item is a row titled by the item.
-const itemLine = (n, item) => ({ ...n, kind: null, title: String(item), titleRef: null, children: [], mods: [], refs: [], nav: null });
+const itemLine = (n, item) => ({ ...newNode(n.line), title: String(item) });
 
 function listRow(n, cx, it, L, pos) {
   const scope = n.titleRef ? { params: cx.scope.params, itemPath: it.itemPath } : cx.scope;
@@ -61,8 +62,12 @@ export function renderList(n, cx) {
   if (hasMod(n, 'cd')) return renderDropdown(n, cx, k);
   const cap = n.titleRef ? fillRefs(n.title, cx) : labelOf(n, cx);
   const cx2 = { ...cx, headParts: null };
-  if (hasMod(n, 'e') || hasMod(n, 'ec')) return expandable(n, cx, cap, () => [listBody(n, cx2, k + '|rows')]);
-  return { ...listBody(n, cx2, k), cap: cap || null };
+  if (!hasMod(n, 'e') && !hasMod(n, 'ec')) return { ...listBody(n, cx2, k), cap: cap || null };
+  // An expandable list: its header row folds the rows; they play "expand" as they show.
+  const ex = expandable(n, cx, cap, () => []);
+  const body = ex.open ? listBody(n, cx2, k) : { t: 'list', k, look: null, drop: null, select: null, rows: [] };
+  const rows = body.rows.map(r => ({ ...r, motion: { enter: 'expand', exit: 'expand' } }));
+  return { ...body, rows, head: { label: ex.label, open: ex.open, tools: ex.tools, toggle: ex.toggle } };
 }
 
 /* ---- pick one: tabs (+ ct), chips (C + c) or a dropdown (+ cd) ---- */
