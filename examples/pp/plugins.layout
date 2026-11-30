@@ -7,18 +7,18 @@
 ### $sub T
 
 # Plugins | ▷ @plugins_tour | ? @help | ✕ @close
-## Tab L :: @PLUGINS.TAB + ct
+## Tab L :: @PLUGINS.TAB -- ct
 
-### Profile + n@PROFILE_DOT
-#### Editing the active profile · tap to change @PROFILES L :: @PROFILE.NAME + cd
-#### Sent top to bottom @PROFILE.BLOCKS L + m
+### Profile -- n@PROFILE_DOT
+#### Editing the active profile · tap to change @PROFILES L :: @PROFILE.NAME -- cd
+#### Sent top to bottom @PROFILE.BLOCKS L -- m
 ##### Block @NAME @ON @SUB
 
 #### Add a row > Add a block
 ##### System prompts and message plugins T
 
-### Library + n@UPDATE_COUNT
-#### Filter C :: @PLUGINS.FILTER + c
+### Library -- n@UPDATE_COUNT
+#### Filter C :: @PLUGINS.FILTER -- c
 
 ##### All
 ##### AI sites
@@ -26,15 +26,15 @@
 ##### Themes
 ##### Tools
 
-#### Update all b_prim @update_all + hd@UPDATE_COUNT-0
+#### Update all b_prim @update_all -- hd@UPDATE_COUNT-0
 ##### @UPDATE_TEXT T
 
 #### @INSTALLED L
-##### @NAME > Plugin + n@UPDATE
+##### @NAME > Plugin -- n@UPDATE
 ###### @SUB T
 
 #### Get more @OFFERS L
-##### @NAME @install + i@./get
+##### @NAME @install -- i@./get
 ###### @SUB T
 
 #### @FAILED L
@@ -53,13 +53,13 @@
 ##### A friend's plugin repository, with a signed catalogue T
 
 #### Install L
-##### Install from a file @plugin_file_install + i@./impexp
+##### Install from a file @plugin_file_install -- i@./impexp
 ###### A plugin's .zip T
 
-##### Install from a link or an AI's answer > Install + i@./plus
+##### Install from a link or an AI's answer > Install -- i@./plus
 
-#### Runtime plugins @RUNTIME L + ec
-##### @NAME > Plugin + n@UPDATE
+#### Runtime plugins @RUNTIME L -- ec
+##### @NAME > Plugin -- n@UPDATE
 ###### @SUB T
 
 # Plugin

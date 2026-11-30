@@ -25,10 +25,18 @@ function drawDrawer(node, D) {
   return v('div', 'scrim side d' + node.side, [box], { key: node.k, on: { click: send(D, node.close, node.k) }, motion: scrimMotion(m, D) });
 }
 
+// A dialog takes the focus when it opens (WAI-ARIA dialog pattern): its first text field, else
+// its first button; focus already inside it stays where it is.
+function focusIn(el) {
+  if (el.contains(el.getRootNode().activeElement)) return;
+  const first = el.querySelector('input[type=text],textarea,input[type=date]') || el.querySelector('button');
+  if (first) first.focus({ preventScroll: true });
+}
+
 function drawPanel(node, D) {
   const m = { enter: D.spec(node.motion.enter, false), exit: D.spec(node.motion.exit, true) };
   const box = v('div', 'floatp', [node.title ? t('div', 'fhead', node.title) : null, drawScreen({ k: node.k + '|scr', kids: node.kids }, D, 'screen fbody')],
-    { attrs: { role: 'dialog' }, on: { click: e => e.stopPropagation() } });
+    { attrs: { role: 'dialog', 'aria-modal': 'true' }, on: { click: e => e.stopPropagation() }, after: focusIn });
   return v('div', 'scrim center', [box], { key: node.k, on: { click: send(D, node.close, node.k) }, motion: scrimMotion(m, D) });
 }
 

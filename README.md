@@ -5,11 +5,11 @@ Markdown-like lines, and an implementation draws it. Material 3 is the default
 look; a style sheet changes it.
 
 ```
-# Chat + hd | ☰ > Chats + bd@UNREAD | @TITLE T >> Chat sheet | 🔍 b_find > Find
-## @MESSAGES L + pl ab
-### @TEXT T + bu ec
-## Bar + ab cp
-### Message t :: @DRAFT + ml6
+# Chat -- hd | ☰ > Chats -- bd@UNREAD | @TITLE T >> Chat sheet | 🔍 b_find > Find
+## @MESSAGES L -- pl ab
+### @TEXT T -- bu ec
+## Bar -- ab cp
+### Message t :: @DRAFT -- ml6
 ```
 
 **Try it:** https://zieviox.github.io/iske/ (playground, a six-step tutorial and the full vocabulary).

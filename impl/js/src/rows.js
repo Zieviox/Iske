@@ -1,6 +1,6 @@
 // Rows, buttons, switches, fields, texts and groups as view-tree nodes.
 
-import { ICONS } from './grammar.js';
+import { ICONS, NAMED_ICONS } from './grammar.js';
 import { modOf, tuckLines } from './data.js';
 import { kOf, under, labelOf, helpOf, fnName, tapAct, atOf, read, get, dataRefOf, isPlainText, lookOf, hasMod, R } from './ctx.js';
 
@@ -13,7 +13,8 @@ function iconOf(n, cx) {
   let name = '';
   if (m.src && m.src.startsWith('@./')) name = m.src.slice(3);
   else if (m.src) name = read(cx, m.src) || '';
-  return { letter: String(name || labelOf(n, cx) || '?').slice(0, 1).toUpperCase(), src: m.src || null };
+  return { letter: String(name || labelOf(n, cx) || '?').slice(0, 1).toUpperCase(), src: m.src || null,
+    sym: NAMED_ICONS[name] || null };
 }
 
 // "+ n@DATA": a count or dot at the row's end.
@@ -170,5 +171,6 @@ export function expandable(n, cx, label, makeKids) {
   const open = k in cx.state.open ? cx.state.open[k] : !hasMod(n, 'ec');
   const tools = (cx.headParts || []).map((p, i) => render(p, { ...cx, headParts: null, part: i + 1 })).filter(Boolean);
   const shown = open ? makeKids().filter(Boolean).map(c => ({ ...c, motion: { enter: 'expand', exit: 'expand', ...c.motion } })) : [];
-  return { t: 'expand', k, label, iconOnly: !!ICONS[label], open, tools, kids: shown, toggle: { t: 'open', k, was: open } };
+  return { t: 'expand', k, label, icon: iconOf(n, cx), iconOnly: !!ICONS[label], open, tools, kids: shown,
+    toggle: { t: 'open', k, was: open } };
 }

@@ -18,13 +18,13 @@ const STEPS = [
     text: '<code>L</code> makes a list. With data (<code>@FRUITS L</code>) the line under it repeats once per item, and <code>@NAME</code> reads that item.',
     lay: '# Home\n## Menu L b\n### Open\n### Share\n## @FRUITS L\n### @NAME T',
     dat: '{\n  "FRUITS": [\n    { "NAME": "Apple" },\n    { "NAME": "Pear" },\n    { "NAME": "Plum" }\n  ]\n}' },
-  { title: '+ adds modifiers',
+  { title: '-- adds modifiers',
     text: 'Words after <code>+</code> change how a line works. <code>c</code> pick one, <code>ct</code> as tabs, <code>hd@DATA</code> hide while DATA is set, <code>e</code> fold. A quoted text at the end is the tooltip (hold the line).',
-    lay: '# Home\n## Theme L x :: @THEME + c\n### Light\n### Dark\n## Only in dark mode T + hd@THEME-Light\n## More + ec\n### Folded away until you open it. T\n## Save b "Keeps your choice"',
+    lay: '# Home\n## Theme L x :: @THEME -- c\n### Light\n### Dark\n## Only in dark mode T -- hd@THEME-Light\n## More -- ec\n### Folded away until you open it. T\n## Save b "Keeps your choice"',
     dat: '{ "THEME": "Light" }' },
   { title: '@function runs app code',
-    text: '<code>@send</code> (lowercase) calls a function the app gives. Here the log under the phone shows the call. <code>|</code> puts parts side by side, and <code># Name + d</code> is a drawer.',
-    lay: '# Home | ☰ >> Menu\n## Draft t :: @DRAFT | Send @send\n\n# Menu + ds\n## Chats >\n## Settings >\n\n# Chats\n## No chats yet. T\n\n# Settings\n## Sounds x',
+    text: '<code>@send</code> (lowercase) calls a function the app gives. Here the log under the phone shows the call. <code>|</code> puts parts side by side, and <code># Name -- d</code> is a drawer.',
+    lay: '# Home | ☰ >> Menu\n## Draft t :: @DRAFT | Send @send\n\n# Menu -- ds\n## Chats >\n## Settings >\n\n# Chats\n## No chats yet. T\n\n# Settings\n## Sounds x',
     dat: '{ "DRAFT": "" }' },
 ];
 

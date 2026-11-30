@@ -35,6 +35,13 @@ export const SIZES = [0, 12, 14, 16, 22, 24];
 export const LINES = [0, 16, 20, 24, 28, 32];
 export const GAPS = [0, 4, 8, 16, 24];
 // Symbols a layout writes, and the Material Symbols icon each one stands for.
+// "i@./name": names with a Material Symbol draw it (M3 list item leading icon: 24dp,
+// on-surface-variant, no container); any other name draws its first letter in a tile.
+export const NAMED_ICONS = {
+  folder: 'folder', settings: 'settings', file: 'description', files: 'file_copy', attach: 'attach_file',
+  help: 'help', search: 'search', chat: 'chat', key: 'key', palette: 'palette', plugin: 'extension',
+};
+
 export const ICONS = {
   '?': 'help', '✕': 'close', '×': 'close', '‹': 'arrow_back', '▷': 'play_arrow', '▶': 'play_arrow',
   '⋮': 'more_vert', '+': 'add', '📌': 'push_pin', '☰': 'menu', '✓': 'check', '⌕': 'search', '›': 'chevron_right',

@@ -2,6 +2,8 @@
 
 import { LETTER, MODS, DRAWER } from './grammar.js';
 
+// Modifiers start with "--" ("+" is the old spelling, still read). A keyboard's — or – counts
+// too, but only when everything after it is a modifier, so a dash in a title stays text.
 export function tokenize(s) {
   const out = [];
   const re = /"([^"]*)"|'([^']*)'|\S+/g;
@@ -9,6 +11,8 @@ export function tokenize(s) {
   while ((m = re.exec(s))) {
     if (m[1] !== undefined) out.push({ q: m[1] });
     else if (m[2] !== undefined) out.push({ q: m[2] });
+    else if (m[0] === '--') out.push({ t: '+' });
+    else if (/^--[^-]/.test(m[0])) out.push({ t: '+' }, { t: m[0].slice(2) });
     else if (/^\+[^+]/.test(m[0])) out.push({ t: '+' }, { t: m[0].slice(1) });
     else out.push({ t: m[0] });
   }
@@ -47,11 +51,15 @@ function parseMod(x, n, warn) {
   n.mods.push({ id: m[1], src: m[2] ? '@' + m[2] : null, val, num: m[4] ? +m[4] : null });
 }
 
+const isMod = x => x.q !== undefined || isRef(x) || /^([a-z]+?)(?:@[\w./]+(-\S*)?|\d+(\.\d+)?)?$/.test(x.t || '');
+const dashAt = tk => tk.findIndex((x, i) => isTok(x, ['—', '–']) && i < tk.length - 1 && tk.slice(i + 1).every(isMod));
+
 function takeMods(tk, n, warn) {
   let at = tk.findIndex(x => isTok(x, ['+']));
+  if (at < 0) at = dashAt(tk);
   if (at < 0) {
     at = tk.findIndex(x => isTok(x, ['/']));
-    if (at >= 0) warn(`line ${n.line}: modifiers now start with + (not /)`);
+    if (at >= 0) warn(`line ${n.line}: modifiers now start with -- (not /)`);
   }
   if (at < 0) return tk;
   tk.slice(at + 1).forEach(x => parseMod(x, n, warn));

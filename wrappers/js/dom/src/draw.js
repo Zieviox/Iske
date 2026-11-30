@@ -162,9 +162,16 @@ function drawRow(node, D) {
   const cls = 'item' + (iconOnly ? ' iconbtn' : node.variant === 'button' ? ' btn' : '');
   const tap = node.on && node.on.tap && tag === 'div';
   const attrs = { ...described(node), ...(tap ? { role: 'button', tabindex: 0 } : {}) };
-  const icon = node.icon ? t('span', 'ico', node.icon.letter, { attrs: { title: node.icon.src || 'icon' } }) : null;
+  const icon = rowIcon(node.icon, D);
   const vn = v(tag, cls, [icon, rowMain(node, D, iconOnly), ...rowEnd(node, D)], { attrs, on: hooks(node, D) });
   return dress(vn, node.look);
+}
+
+// A row's leading icon: its Material Symbol when it has one and the font is on, else a letter tile.
+export function rowIcon(icon, D) {
+  if (!icon) return null;
+  if (icon.sym && D.msym) return t('span', 'ico sym msym', icon.sym, { attrs: { 'aria-hidden': 'true' } });
+  return t('span', 'ico', icon.letter, { attrs: { title: icon.src || 'icon' } });
 }
 
 register({ text: drawText, row: drawRow, divider: n => t('hr', 'divider', '') });

@@ -84,7 +84,7 @@ button.item{cursor:pointer}
 .panel{border-radius:calc(14px*var(--u));border:calc(1px*var(--u)) solid var(--m-outline);overflow:hidden}
 .panel>button{display:flex;justify-content:space-between;align-items:center;width:100%;padding:calc(10px*var(--u)) calc(12px*var(--u));border:0;background:var(--m-surface-container);color:var(--m-on-surface);font:inherit;font-weight:500;min-height:calc((44px - var(--dn,0px))*var(--u))}
 .panel>div{padding:calc(8px*var(--u));display:flex;flex-direction:column;gap:calc(8px*var(--u))}
-.scrim{position:absolute;inset:0;z-index:2;background:rgba(0,0,0,.45);display:flex;align-items:flex-end}
+.scrim{position:absolute;inset:0;z-index:2;background:rgba(0,0,0,.32);display:flex;align-items:flex-end}
 .scrim.side{align-items:stretch}
 .drawer{width:min(calc(360px*var(--u)),calc(100% - 56px*var(--u)));background:var(--m-surface-container-low);color:var(--m-on-surface);border-radius:0 calc(16px*var(--u)) calc(16px*var(--u)) 0;display:flex;flex-direction:column;overflow:hidden}
 @keyframes slidein{from{transform:translateX(-100%)}}
@@ -171,6 +171,7 @@ span.txt:not(.mdt){white-space:pre-line}
 .selhead button,.selbar button{border:0;background:none;color:inherit;font:inherit;font-size:calc(13px*var(--t));min-height:calc(36px*var(--u));padding:0 calc(4px*var(--u))}
 .selhead button{color:var(--m-primary)}
 .cell{flex:1 1 0}
+.ico.sym{background:none;border-radius:0;color:var(--m-on-surface-variant);font-size:calc(24px*var(--u));font-weight:normal}
 .ico.img{width:100%;height:calc(80px*var(--u))}
 .warn{font-size:calc(12px*var(--t));color:var(--m-error);padding:calc(2px*var(--u))}
 /* M3 segmented list (ListTokens: gap 2, outer CornerLarge 16, inner CornerExtraSmall 4; sample fill surfaceContainer). Main screen only. */
@@ -243,7 +244,8 @@ span.txt:not(.mdt){white-space:pre-line}
 .topbar .txt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
 .topbar .item .lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fld.grow{padding:0}
-.fld.grow textarea{width:100%;resize:none;border:0;outline:none;background:transparent;color:var(--m-on-surface);font:inherit;font-size:calc(16px*var(--t));line-height:calc(24px*var(--t));padding:calc(8px*var(--u)) 0;overflow-y:auto;field-sizing:content}
+.fld.grow .boxscroll{overflow-y:auto;overscroll-behavior:contain}
+.fld.grow textarea{display:block;width:100%;resize:none;border:0;outline:none;background:transparent;color:var(--m-on-surface);font:inherit;font-size:calc(16px*var(--t));line-height:calc(24px*var(--t));padding:calc(8px*var(--u)) 0;overflow:hidden;field-sizing:content}
 .fld.grow textarea::placeholder{color:var(--m-on-surface-variant)}
 .exp>.exh~*{margin-left:calc(16px*var(--u))}
 .exhtools{display:flex;align-items:center;flex:none}
@@ -259,7 +261,7 @@ span.txt:not(.mdt){white-space:pre-line}
 .phone mark{background:none;color:var(--m-primary);font-weight:600}
 .txt{display:block}
 .scrim.center{align-items:center;justify-content:center}
-.floatp{background:var(--m-surface-container-high);color:var(--m-on-surface);border-radius:calc(28px*var(--u));min-width:min(calc(280px*var(--u)),calc(100% - 48px*var(--u)));max-width:min(calc(560px*var(--u)),calc(100% - 48px*var(--u)));max-height:calc(100% - 96px*var(--u));display:flex;flex-direction:column;padding:calc(24px*var(--u)) 0;overflow:hidden}
+.floatp{background:var(--m-surface-container-high);color:var(--m-on-surface);border-radius:calc(28px*var(--u));width:min(95%,calc(560px*var(--u)));min-width:min(95%,calc(280px*var(--u)));max-height:calc(100% - 96px*var(--u));display:flex;flex-direction:column;padding:calc(24px*var(--u)) 0;overflow:hidden}
 .fhead{font-size:calc(24px*var(--t));line-height:calc(32px*var(--t));padding:0 calc(24px*var(--u)) calc(16px*var(--u))}
 .toast{position:absolute;left:calc(12px*var(--u));right:calc(12px*var(--u));bottom:calc(12px*var(--u));z-index:4;max-width:calc(600px*var(--u));margin:0 auto;min-height:calc((48px - var(--dn,0px))*var(--u));display:flex;align-items:center;padding:0 calc(8px*var(--u)) 0 calc(16px*var(--u));background:var(--m-inverse-surface);color:var(--m-inverse-on-surface);border-radius:calc(4px*var(--u));box-shadow:0 2px 6px rgba(0,0,0,.3)}
 .note{font-size:calc(14px*var(--t));line-height:calc(20px*var(--t))}
@@ -274,5 +276,11 @@ span.txt:not(.mdt){white-space:pre-line}
 .banner .nacts{margin-left:auto}
 .banner .nacts>*{color:var(--m-primary)}
 .floatp .fbody{padding:0;flex:1 1 auto}
+/* M3 dialog actions (DialogTokens): text buttons, end-aligned, 8dp apart, 24dp under the
+   content; 40dp high in a 48dp touch target. A row of only buttons wraps instead of overflowing. */
+.floatp .screen .split:not(:has(.fld,.txt,.sw)){flex-wrap:wrap;justify-content:flex-end;gap:calc(8px*var(--u));margin-top:calc(24px*var(--u))}
+.floatp .screen .split:not(:has(.fld,.txt,.sw))>.splitcell{flex:0 0 auto;margin:0}
+.floatp .screen .split:not(:has(.fld,.txt,.sw)) .item:not(.prim){color:var(--m-primary);background:transparent;min-height:calc(48px*var(--u));padding-inline:calc(12px*var(--u));font-weight:500}
+
 .floatp .screen .item:not(.btn){padding-inline:calc(24px*var(--u))}
 .floatp .screen .cap,.floatp .screen .txt,.floatp .screen .item.btn,.floatp .screen .fld{margin-inline:calc(24px*var(--u))}

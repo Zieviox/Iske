@@ -6,7 +6,7 @@ Only what Gtex confirmed, plus items marked *to try*. Full rules: `SPEC.md`.
 
 ```
 # Group                      a group (one # per level); first top-level group = start screen
-## Title letters / modifiers title first, then letters, then modifiers after a slash
+## Title letters -- modifiers title first, then letters, then modifiers after `--` (`+` is the old spelling; a keyboard's — or – counts when only modifiers follow)
 // comment                   ignored
 ```
 
@@ -65,7 +65,7 @@ Title data sits before the letter, value data after it (*to try*).
 
 A quoted text at the end of the line. `' '` works too. Help from a value: `/ $help` (*to try*).
 
-## Modifiers (after `/`, separated by spaces)
+## Modifiers (after `--`, separated by spaces)
 
 | Letter | Meaning |
 |---|---|

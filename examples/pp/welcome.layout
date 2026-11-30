@@ -1,28 +1,28 @@
 // TRY 1: PP first launch, from ui-redesign/SPEC.md "Welcome and log in". Not tested, up for refinement.
 // Full screen. Log in happens inside the real site view; a card there says when PP sees you are in.
 
-# Welcome + hd
-## PromptPipe T + ac
-## Your prompts, your sites, one place. T_hint + ac
+# Welcome -- hd
+## PromptPipe T -- ac
+## Your prompts, your sites, one place. T_hint -- ac
 ## Use the AI chat sites you already have, with your own prompts and profiles. T
 ## Start b_prim > Pick a site
 
 # Pick a site
 ## Which chat site do you want to use? T
-## @SITES L x :: @PICKED + c
+## @SITES L x :: @PICKED -- c
 ### @NAME
-## Next b_prim > Log in + hd@PICKED-
+## Next b_prim > Log in -- hd@PICKED-
 ## Later @skip_login
 
 # Log in
-## @PICKED_TEXT T + bd@LOGIN_STATE
+## @PICKED_TEXT T -- bd@LOGIN_STATE
 ## PromptPipe has no AI of its own. It uses the chat site for you, like you would. T
 ## How it works
 ### 1. Tap Open site. T
 ### 2. Log in like normal. T
 ### 3. Come back here. T
 ## Open site b_prim @open_login > Site view
-## Good to know + ec
+## Good to know -- ec
 ### You log in on the site's own page, not in a PromptPipe form. T
 ### Use an account you can afford to lose. T
 ### Sites may limit automated use. T
@@ -30,14 +30,14 @@
 ## Later @skip_login
 
 // The site's own page, with a card at the bottom while you log in.
-# Site view + hd | @SV.TITLE T
-## @PAGES L x :: @SV.PAGE + ct
-### @NAME + bd@STATE
+# Site view -- hd | @SV.TITLE T
+## @PAGES L x :: @SV.PAGE -- ct
+### @NAME -- bd@STATE
 ## Address t :: @SV.URL | ↻ @reload
 ## The site page shows here. T_hint
-## Logging in + ab hd@LOGGED_IN
+## Logging in -- ab hd@LOGGED_IN
 ### Log in like normal. PromptPipe tells you when it sees you are in. T
 ### I am logged in @mark_logged_in
-## Logged in + ab hd@LOGGED_IN-
+## Logged in -- ab hd@LOGGED_IN-
 ### Logged in. I can see the chat box. T
 ### Done @done_login

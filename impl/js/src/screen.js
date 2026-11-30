@@ -44,8 +44,10 @@ function popNode(p, cx) {
   const d = drawerOf(g);
   const anim = g.anim || {};
   if (!d) {
-    // "+ hd" on a panel leaves its name out (the lines under it say what it is).
-    return { t: 'panel', k: 'pop:' + p, title: hasMod(g, 'hd') ? '' : g.title, kids: kids(g.children, cxp), close: { t: 'back' },
+    // "-- hd" on a panel leaves its name out (the lines under it say what it is); a data word
+    // in the heading ("# Dialog @TITLE") is its title instead, as a toast's is.
+    const title = g.refs && g.refs.length ? String(read(cx, g.refs[0]) ?? '') : hasMod(g, 'hd') ? '' : g.title;
+    return { t: 'panel', k: 'pop:' + p, title, kids: kids(g.children, cxp), close: { t: 'back' },
       motion: { enter: anim.open || 'panel', exit: anim.close || 'panel' } };
   }
   const side = d.id.replace(/^df?/, '') || 'b';

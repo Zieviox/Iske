@@ -76,7 +76,7 @@ Title first, then markers: `Delete b >> Confirm`. Never `b Delete`.
 - Order on the line matters: input letters after `L` pass down to the children, letters before (or without) `L` apply to the line itself. Modifiers are after `+` (A4f, A4m).
 
 ```
-## Theme L x + c
+## Theme L x -- c
 ### Light
 ### Dark
 ```
@@ -106,18 +106,18 @@ Auto-detect is to be tried and refined in use.
 A style from the style sheet goes on the letter by its ID: `b12` (style 12) or `b_black` (style named black). The colon forms (`b:12`, `b:accent`) are dropped, but kept in Parked ideas in case R&D needs them.
 
 ## A4f. Modifiers after a separator [CONFIRMED by Gtex 2026-11-25; separator is now `+`, see A4m]
-- Line shape: `title letters + modifiers`. The modifiers apply to the whole line, not to one letter.
-- Several modifiers are separated by spaces: `+ m k`. A modifier can have more than one letter and can be a sub modifier of another: `pc` = panel, default closed. (Revised 2026-11-25: replaces "written together", `/ mc` (old).)
+- Line shape: `title letters -- modifiers`. The modifiers apply to the whole line, not to one letter.
+- Several modifiers are separated by spaces: `-- m k`. A modifier can have more than one letter and can be a sub modifier of another: `pc` = panel, default closed. (Revised 2026-11-25: replaces "written together", `/ mc` (old).)
 - `:` is NOT used for modifiers any more. Gtex reserved `:` for a return type (meaning to be defined). Earlier drafts used `x:c` and then ` : m`; both superseded.
 - Modifier letters are lowercase. Each letter means one thing only.
 - The letter `m` for "move" (drag to reorder) is only PROPOSED. Gtex wants a meaningful letter; not yet confirmed.
-- The title can be data, so nothing is typed: `@BLOCKS L + m` (see A4d).
+- The title can be data, so nothing is typed: `@BLOCKS L -- m` (see A4d).
 - Gtex's reply was a bare "/" to the options `+`, `|`, `/`; read as choosing `/`.
 
 ```
-## @BLOCKS L + m
+## @BLOCKS L -- m
 ### @NAME x @ON
-## Theme L x + c
+## Theme L x -- c
 ### Light
 ### Dark
 ```
@@ -141,7 +141,7 @@ Telling title data from value data: by position, before the letter is the title,
 # Block $name $on
 ## $name x :: $on
 
-## @BLOCKS L + m
+## @BLOCKS L -- m
 ### Block @NAME @ON
 ```
 
@@ -168,15 +168,15 @@ A second line is just a text child. No new syntax. How it is drawn (smaller, qui
 - The modifier letter `i` means "icon or image" ("Can be icon or image so I guess yeah"). Note it sits next to capital `I` (image structure); to be watched in use.
 
 ```
-### Text file @text_file + i@./file
-### @NAME x :: @ON + i@ICON
+### Text file @text_file -- i@./file
+### @NAME x :: @ON -- i@ICON
 ```
 
 ## A4l. Panel and fold [CONFIRMED to try by Gtex 2026-11-25 ("I guess we can try that")] [SUPERSEDED 2026-11-25: p/pc -> e/ec, see A5m]
 - Fold and select are modifiers, not new components.
 - A panel is closable by default and open as its default state.
-- `p` = panel modifier: `## Advanced L + p`. Letter to be tried in use.
-- `k` = select mode ("pick many rows, then act") on a list, e.g. `@BLOCKS L + m k`. Gtex: "Ok". `s` is taken by slider, so `k`.
+- `p` = panel modifier: `## Advanced L -- p`. Letter to be tried in use.
+- `k` = select mode ("pick many rows, then act") on a list, e.g. `@BLOCKS L -- m k`. Gtex: "Ok". `s` is taken by slider, so `k`.
 - `pc` = panel, default closed (sub modifier of `p`). [CONFIRMED by Gtex]
 
 ## A5. Open items
@@ -192,26 +192,26 @@ A second line is just a text child. No new syntax. How it is drawn (smaller, qui
 10. Prism's question list, B6: scope (every screen except chat and message bar?), plugins drawing their own sheets, tap with command and data, where it lives and how it is tested, and whether every element carries `id`, `help`, `shortcut`.
 
 ## A4m. Modifier separator is `+` [CONFIRMED by Gtex 2026-11-25]
-Replaces `/` (it clashed with file paths like `i@./plugins`). One `+` per line, before all modifiers: `## Plugins > + i@./plugins n@UPDATES`. The old `/` form is history only.
+Replaces `/` (it clashed with file paths like `i@./plugins`). One `+` per line, before all modifiers: `## Plugins > -- i@./plugins n@UPDATES`. The old `/` form is history only.
 
 ## A4n. What `~` was meant for (Gtex 2026-11-25)
 The baseline text (C 11.2) reads `~name` as a hand-coded "custom element". Gtex's intent was different: `~` uses a group as a type or preset (a new copy built from it), instead of placing that group itself. Close to our reusable pieces (A4h). Gtex: maybe not needed; parked. Name match stays; bring `~Block` back if a name clash shows up in testing.
 
 ## A5e. From Settings TRY 1 (Gtex 2026-11-25)
-- Data list with a caption: word title first, then the data: `## Theme @THEMES L x :: @LOOK.THEME + c`.
+- Data list with a caption: word title first, then the data: `## Theme @THEMES L x :: @LOOK.THEME -- c`.
 - Range on a slider: `60,200`, no slash. Spelling (in the playground): `## UI scale s 60,200 :: @LOOK.SCALE` (a separate word, since `s60` would read as a style ID).
-- Badge: modifier `n@DATA` (proposed, letter not confirmed): a number shows a count (0 hides it), yes shows a dot. `## Plugins > + i@./plugins n@UPDATES`.
+- Badge: modifier `n@DATA` (proposed, letter not confirmed): a number shows a count (0 hides it), yes shows a dot. `## Plugins > -- i@./plugins n@UPDATES`.
 - Title that changes with state: title from data, `## @SAFE_MODE_LABEL @safe_mode` (with no words left, the first data is the title). No new syntax.
 - Rows plugins add: a repeated data list, `## @PLUGIN_ROWS L` / `### @LABEL @run`. No new syntax.
 
 ## A5f. Tabs and dropdown [PROPOSED, in the playground for testing, 2026-11-25]
 Sub modifiers of `c` (pick one): `ct` draws the choices as tabs, `cd` as a dropdown. Each choice's own lines show below it only while it is picked, so no "show only when" syntax is needed for tabs.
 ```
-## Tab L :: @PLUGINS.TAB + ct
+## Tab L :: @PLUGINS.TAB -- ct
 ### Profile
-#### Editing @PROFILES L :: @PROFILE.NAME + cd
-### Catalogue + n@UPDATE_COUNT
-#### Filter L x :: @PLUGINS.FILTER + c
+#### Editing @PROFILES L :: @PROFILE.NAME -- cd
+### Catalogue -- n@UPDATE_COUNT
+#### Filter L x :: @PLUGINS.FILTER -- c
 ```
 `cc` draws the choices as chips (wrapped pills). `cd` is drawn like the wireframe: a card with the picked value, the caption under it and a chevron; tapping opens the choices. A badge whose data is a word (`Update`) shows as a pill.
 Wireframe screenshots for comparison: iske/wireframe-shots/.
@@ -238,7 +238,7 @@ Open: "show only when" for other cases (Update all only with updates), top bar b
 - Open: heading form vs indented lines.
 
 ## A5b. From the playground check (Gtex 2026-11-25)
-- `$value` inside a quoted help text (filled in from a passed value): NOT agreed. Needs research and testing. Gtex's alternative to test: give it as a modifier, `/$value`. Implemented in the playground for testing: `## $name x :: $on + $help` (also works as `/$help`). Quoted help stays literal text.
+- `$value` inside a quoted help text (filled in from a passed value): NOT agreed. Needs research and testing. Gtex's alternative to test: give it as a modifier, `/$value`. Implemented in the playground for testing: `## $name x :: $on -- $help` (also works as `/$help`). Quoted help stays literal text.
 - Captions on named lists and the top bar (group name plus Back) are modifiers with defaults: on unless a modifier turns them off. Letters not chosen yet.
 - Still open: pop-up look (playground always draws a bottom sheet), and whether `:` starts from the data's value.
 - **Styling is a placeholder** (Gtex 2026-11-25): the style file (props `bg fg weight w m gap size align round`, colour roles, `12 bg:...`) comes from the baseline and has NOT been discussed. Nothing about styling is decided.
@@ -700,20 +700,20 @@ Things that were replaced are kept here, and full earlier copies of the kit are 
 - **Earlier copies.** `old/v0-page-G/` is the kit as first written (page, with `G`). `old/v0.1-panel/` is the version that renamed page to panel.
 
 ### A5h. Alignment modifier (CONFIRMED by Gtex 2026-11-25)
-`ac` centre, `as` start, `ae` end, after `+` like any modifier. On a line it aligns that line (`Update all b_prim + ae`). On a `#` heading it goes on the title part and centres the bar title (M3's centre-aligned top bar): `# Plugins + ac | ? @help | ✕ @close`.
+`ac` centre, `as` start, `ae` end, after `+` like any modifier. On a line it aligns that line (`Update all b_prim -- ae`). On a `#` heading it goes on the title part and centres the bar title (M3's centre-aligned top bar): `# Plugins -- ac | ? @help | ✕ @close`.
 Looks: M3 defaults (sizes from the Compose material3 token files), flat rows, Material Symbols icons, `scale` / `text-scale` and `text-weight` in the style file, colours from three seeds (%primary, %neutral, %neutral-variant).
 
 ### A5i. Hide, switch plus tap, number box (Gtex 2026-11-25)
-- Hide `hd` and highlight `ht` (modifiers, CONFIRMED by Gtex 2026-11-25; replaces `+ -` and `@DATA-x`). `hd` alone always hides. `hd@DATA` hides while DATA has something. `hd@DATA-x` hides while DATA is x. `hd@DATA-` and `hd@DATA-0` hide while DATA is 0, no, empty or missing. `ht` takes the same conditions and highlights the row as an M3 selected item (secondary-container, full round). `#### Update all b_prim @update_all + hd@UPDATE_COUNT-0`, `## Found @FOUND L + hd@UI.QUERY-`, `### @NAME > Chat + n@STATUS ht@CURRENT`
+- Hide `hd` and highlight `ht` (modifiers, CONFIRMED by Gtex 2026-11-25; replaces `-- -` and `@DATA-x`). `hd` alone always hides. `hd@DATA` hides while DATA has something. `hd@DATA-x` hides while DATA is x. `hd@DATA-` and `hd@DATA-0` hide while DATA is 0, no, empty or missing. `ht` takes the same conditions and highlights the row as an M3 selected item (secondary-container, full round). `#### Update all b_prim @update_all -- hd@UPDATE_COUNT-0`, `## Found @FOUND L -- hd@UI.QUERY-`, `### @NAME > Chat -- n@STATUS ht@CURRENT`
 - A switch line can also be tapped: several things on one line, no either/or. [CONFIRMED] `##### @URL x :: @ON @source_remove` (the switch toggles @ON, a tap on the row runs source_remove).
-- Step is a modifier [CONFIRMED by Gtex; letter `st` PROPOSED]: `+ st` = steps of 1, `+ st5` = steps of 5. The range stays separate on the letter (`s 1,10`). A stepped slider draws as M3's discrete slider with tick marks. Replaces the number box (`nb` dropped). `## Pages at once s 1,10 :: @SITES.PAGES + st`
+- Step is a modifier [CONFIRMED by Gtex; letter `st` PROPOSED]: `-- st` = steps of 1, `-- st5` = steps of 5. The range stays separate on the letter (`s 1,10`). A stepped slider draws as M3's discrete slider with tick marks. Replaces the number box (`nb` dropped). `## Pages at once s 1,10 :: @SITES.PAGES -- st`
 - A quoted help text may also sit after the modifiers.
-- Chips are a TYPE: `C` (M3's official name, chips) [CONFIRMED by Gtex]. Letters after C pass to the chips like after L. `C` = filter chips, several on by default [CONFIRMED]; `C + c` = pick one; a chip line with `@fn` or `>` is a tap (assist chip). `cc` is gone. `#### Filter C :: @PLUGINS.FILTER + c`
+- Chips are a TYPE: `C` (M3's official name, chips) [CONFIRMED by Gtex]. Letters after C pass to the chips like after L. `C` = filter chips, several on by default [CONFIRMED]; `C -- c` = pick one; a chip line with `@fn` or `>` is a tap (assist chip). `cc` is gone. `#### Filter C :: @PLUGINS.FILTER -- c`
 - Section headers and row text: stay M3; the wireframe is only a test reference [Gtex].
 - Letters `ct`, `cd`, `n@`, `st`: OK for now (Gtex 2026-11-25, "We good for now"). Next when resumed: Chats drawer in Iske.
 
 ### A5j. Drawer modifier (CONFIRMED by Gtex 2026-11-25)
-`d` on a `#` heading (Gtex 2026-11-25 11:00: drawer is used far more than date, so drawer gets `d`; was `dr`; a drawer is NOT a pop-up): the group opens as M3's modal navigation drawer (from the start edge, max 360 wide, surface-container-low, large end corners, scrim). Any `>` or `>>` to it opens the drawer; tapping the scrim or `<` closes it. `# Chats + dfs | ✓ @select | ? @help | ✕ <`
+`d` on a `#` heading (Gtex 2026-11-25 11:00: drawer is used far more than date, so drawer gets `d`; was `dr`; a drawer is NOT a pop-up): the group opens as M3's modal navigation drawer (from the start edge, max 360 wide, surface-container-low, large end corners, scrim). Any `>` or `>>` to it opens the drawer; tapping the scrim or `<` closes it. `# Chats -- dfs | ✓ @select | ? @help | ✕ <`
 
 ### A5k. Grouped lists [CONFIRMED by Gtex 2026-11-25: default, flat stays as an option]
 - Rows on the main screen are drawn as M3's segmented list (Compose `SegmentedListItem`): each run of rows is one block, 2dp gap between rows (ListTokens.SegmentedGap), outer corners CornerLarge 16, inner corners CornerExtraSmall 4, fill surface-container (the official sample's colour), 16 from the screen edge. Highlighted and dragged rows round to 16. Dividers become plain space. Drawer and pop-ups keep their own M3 looks.
@@ -729,26 +729,28 @@ Looks: M3 defaults (sizes from the Compose material3 token files), flat rows, Ma
 - Date input letter `d` -> `dt` (drawer took `d`, see A5j).
 - Panel `p` / `pc` -> expandable `e` / `ec` (M3 expandable list item: flat header row, expand_more/expand_less on the right, children fold in place; `e` open by default, `ec` starts closed). M3 has no "panel".
 - Drawer content follows M3 NavigationDrawerTokens: rows 56, full round, 12 from the sides, padding 16 start / 24 end, LabelLarge; open chat (`ht`) = secondary-container over the whole row; expandable headers on-surface-variant.
-- Search bar = modifier `sr` on a text field (Gtex 2026-11-25 11:32: "search is a modifier"; letters `sr` proposed). Draws M3 search bar (SearchBarTokens: 56 high, full round, surface-container-high, BodyLarge, leading search icon); the title is the placeholder. `## Search chats, #tag t :: @UI.QUERY + sr`
-- Drawer letters (Gtex 2026-11-25 11:35, combined into one token): `d`, then `f` for full screen, then one side: `s` start, `e` end, `u` up (top), `b` bottom (default). Examples: `d` bottom, `ds` start, `du` up, `dfu` full from the top. The Chats drawer is full screen: `# Chats + dfs` (Gtex 2026-11-26).
-- Buttons in an expandable header row (CONFIRMED by Gtex 2026-11-26): parts after `|` on an `e`/`ec` header line sit in the header row, left of the chevron (same rule as a `#` heading's bar). `### @NAME @CHATS L + e m n@COUNT | ✎ >> Folder`
+- Search bar = modifier `sr` on a text field (Gtex 2026-11-25 11:32: "search is a modifier"; letters `sr` proposed). Draws M3 search bar (SearchBarTokens: 56 high, full round, surface-container-high, BodyLarge, leading search icon); the title is the placeholder. `## Search chats, #tag t :: @UI.QUERY -- sr`
+- Drawer letters (Gtex 2026-11-25 11:35, combined into one token): `d`, then `f` for full screen, then one side: `s` start, `e` end, `u` up (top), `b` bottom (default). Examples: `d` bottom, `ds` start, `du` up, `dfu` full from the top. The Chats drawer is full screen: `# Chats -- dfs` (Gtex 2026-11-26).
+- Buttons in an expandable header row (CONFIRMED by Gtex 2026-11-26): parts after `|` on an `e`/`ec` header line sit in the header row, left of the chevron (same rule as a `#` heading's bar). `### @NAME @CHATS L -- e m n@COUNT | ✎ >> Folder`
 - Recursion (CONFIRMED by Gtex 2026-11-27): a reusable block may use itself, like a function calling itself; it stops when its data runs out (renderer cap: 12 deep). Folders in folders:
-  `# Folder $name $chats $folders` / `## $name + e | ✎ >> Folder menu` / `### $chats L + m` / `#### @NAME > Chat` / `##### @TAGS_TEXT T` / `### $folders L + m` / `#### Folder @NAME @CHATS @FOLDERS` (subfolders sit inside the folder's expandable, so folding hides them); the drawer uses it as `## @FOLDERS L + m` / `### Folder @NAME @CHATS @FOLDERS`. `$name` inside a title is filled like `@NAME`. Chosen over a `rp` modifier (could come later as a shortcut).
+  `# Folder $name $chats $folders` / `## $name -- e | ✎ >> Folder menu` / `### $chats L -- m` / `#### @NAME > Chat` / `##### @TAGS_TEXT T` / `### $folders L -- m` / `#### Folder @NAME @CHATS @FOLDERS` (subfolders sit inside the folder's expandable, so folding hides them); the drawer uses it as `## @FOLDERS L -- m` / `### Folder @NAME @CHATS @FOLDERS`. `$name` inside a title is filled like `@NAME`. Chosen over a `rp` modifier (could come later as a shortcut).
 - Nested expandables indent 16 per level (Gtex 2026-11-28 "we can try"; M3 has no rule).
 - Drag groups (CONFIRMED by Gtex 2026-11-28): `m` with a number (`m1`, `m2`) puts data lists in a group that trade rows. Drop on another list's rows (lands at that spot) or on an expandable header (lands at the top of its list). Plain `m` reorders inside its own list only. Chats drawer: Pinned, folder chats and loose chats are `m1` (drop on Pinned = pin), folders are `m2`. A row can't drop into itself.
-- Stick to an edge (CONFIRMED by Gtex 2026-11-28): `ab` keeps a line at the bottom of its screen or drawer while the rest scrolls (and pushes it to the bottom when content is short); `at` does the same at the top. Same family as `ac`/`as`/`ae`. `## Settings > + i@./settings ab`
+- Stick to an edge (CONFIRMED by Gtex 2026-11-28): `ab` keeps a line at the bottom of its screen or drawer while the rest scrolls (and pushes it to the bottom when content is short); `at` does the same at the top. Same family as `ac`/`as`/`ae`. `## Settings > -- i@./settings ab`
 
 ### A5n. Find (TRY 1, 2026-11-28; layout iske/try-find.layout)
-- Find = `# Find + dfu | ✕ <` (full screen from the top), opened by 🔍 in the chat bar. The search itself is app code; the layout only shows `FIND` data: search bar (`sr`), Recent and Try chips (hidden while typing), the messages hint, then Chats, Functions (with shortcut on the right), Settings and Messages, each hidden when empty.
+- Find = `# Find -- dfu | ✕ <` (full screen from the top), opened by 🔍 in the chat bar. The search itself is app code; the layout only shows `FIND` data: search bar (`sr`), Recent and Try chips (hidden while typing), the messages hint, then Chats, Functions (with shortcut on the right), Settings and Messages, each hidden when empty.
 - Small additions while building it: chips (`C`) now show their caption; data chips take a tap from the line under them (`## Recent @FIND.RECENT C` / `### @NAME @find_run`).
-- Several `hd` (or `ht`) on one line (CONFIRMED by Gtex 2026-11-28): ALL conditions must hold ("both"). Never blocked; a warning when two can't both hold (same data, different values). `## A + hd@X hd@Y`
+- Several `hd` (or `ht`) on one line (CONFIRMED by Gtex 2026-11-28): ALL conditions must hold ("both"). Never blocked; a warning when two can't both hold (same data, different values). `## A -- hd@X hd@Y`
 - User input `U` (CONFIRMED to try by Gtex 2026-11-28; covers keyboard, mouse and other devices): the words after `U` are triggers. Keys (`ctrl+k`, `f3`) run the line's action anywhere on the screen; `hold` (press and hold) and `rclick` act on the row the line sits under; `hover` shows the line as an icon button on that row (PC). The line itself draws nothing.
   `## Find U ctrl+k f3 >> Find` / `#### Unpin U hold @unpin` / `#### 📌 U hover @unpin`
 - Data chips follow the list rule (implementation, not new syntax): the line under `## Recent @FIND.RECENT C` is the template for each chip, so `### @NAME @find_run` makes them taps.
 - Renderer fixes 2026-11-28 (no syntax): in `A | B`, a text after a part that already fills sizes to its content (shortcuts, counts); `**word**` in text from data is marked (search matches); default style sheet has `hint` (M3 supporting text: on-surface-variant, 14), used as `T_hint`.
 
 ### A5o. Pop-up look (Gtex 2026-11-28: "either a drawer or a floating panel")
-- `>>` opens a floating panel: M3 dialog look (DialogTokens: surface-container-high, CornerExtraLarge 28, 280 to 560 wide, padding 24, title HeadlineSmall 24/32). The scrim or Esc closes it. Anything that slides in from an edge is a drawer (`+ d...`). This closes open item A5.2.
+- `>>` opens a floating panel: M3 dialog look (DialogTokens: surface-container-high, CornerExtraLarge 28, 280 to 560 wide, padding 24, title HeadlineSmall 24/32). The scrim or Esc closes it. Anything that slides in from an edge is a drawer (`-- d...`). This closes open item A5.2.
+- Dialog numbers, from standards (Gtex 2026-11-30: "UI fixes based on standards not vibes"), now Iske defaults in iske.css: width 280 to 560 and never past 95% of the screen (Android `dialog_min_width_minor` 95%); scrim black at 32% (M3 ScrimTokens opacity 0.32); action row = text buttons, end-aligned, 8 apart, 24 above the content (M3 dialog actions); each action at least 48 high (M3 / Android minimum touch target 48dp); focus moves into the dialog on open, first text field else first button, and the box is `aria-modal` (WAI-ARIA APG dialog pattern). Field label comes from data, never a generic "Value" (M3 text field: label names the input).
+- Row icons by name (2026-11-30, implementation, no syntax): `i@./folder` and other plain names (folder, settings, file, files, attach, help, search, chat, key, palette, plugin) draw the Material Symbol, 24 and on-surface-variant with no container (M3 list item leading icon, ListTokens LeadingIconSize 24). Unknown names keep the letter tile. Reason (anti-CMake): generalizes the existing `i@` icon, no new letter.
 
 ### A0b. Scope (Gtex 2026-11-28)
 Iske handles ALL PP UI and UI animation: every screen including the chat screen and message bar, toasts, banners and overlays. This replaces the earlier "every screen except chat and message bar" idea (B3/B6).
@@ -769,10 +771,10 @@ Iske handles ALL PP UI and UI animation: every screen including the chat screen 
 - Renderer = a separate library (Gtex 2026-11-28): the Iske renderer is its own library that PP and other apps (Marginal, Tint...) use, not part of PP. App code supplies data and functions; the library draws, animates and handles input. It is framework-agnostic JS, with thin wrappers per host or framework (e.g. Preact, PP host) (Gtex 2026-11-28).
 
 ### A5q. Toast and banner (letters OK'd by Gtex 2026-11-28, built in playground v64)
-- Both are heading mods on a panel, opened with `>>` (or by app code), like `+ d` makes a drawer. Neither dims nor blocks the screen.
-- A toast's or banner's heading can read data like a row's label: `# Toast @TOAST.TEXT + ts` shows TOAST.TEXT (generalizes the heading-is-the-message rule; 2026-11-30).
-- `# Chat deleted + ts` = toast (M3 snackbar, Compose SnackbarTokens): bottom, inverse-surface, corner 4, 48 high, padding 16/14, BodyMedium, buttons LabelLarge in inverse-primary, max 600 wide; one at a time. Time: `ts4` = 4 s; no number = 4 s (SnackbarDuration.Short), or stays until tapped when it has a button (Compose: Indefinite with an action). Motion: scale 0.8 + fade on the fast spring (built-in `toast`).
-- `# Safe mode + bn` = banner: under the top bar, pushes the screen down, stays until a button is tapped. Heading = title, text lines = message, buttons on the right. M3 (Compose) has no banner component, so its look (surface-container-high, divider under, primary text buttons) is ours. Motion: built-in `banner` (y -16 + fade, medium2).
+- Both are heading mods on a panel, opened with `>>` (or by app code), like `-- d` makes a drawer. Neither dims nor blocks the screen.
+- A toast's or banner's heading can read data like a row's label: `# Toast @TOAST.TEXT -- ts` shows TOAST.TEXT (generalizes the heading-is-the-message rule; 2026-11-30).
+- `# Chat deleted -- ts` = toast (M3 snackbar, Compose SnackbarTokens): bottom, inverse-surface, corner 4, 48 high, padding 16/14, BodyMedium, buttons LabelLarge in inverse-primary, max 600 wide; one at a time. Time: `ts4` = 4 s; no number = 4 s (SnackbarDuration.Short), or stays until tapped when it has a button (Compose: Indefinite with an action). Motion: scale 0.8 + fade on the fast spring (built-in `toast`).
+- `# Safe mode -- bn` = banner: under the top bar, pushes the screen down, stays until a button is tapped. Heading = title, text lines = message, buttons on the right. M3 (Compose) has no banner component, so its look (surface-container-high, divider under, primary text buttons) is ours. Motion: built-in `banner` (y -16 + fade, medium2).
 - A tap on any button in either one runs it and closes it.
 
 ### A5r. Indents instead of # (Gtex 2026-11-28, built in playground v65)
@@ -788,7 +790,7 @@ Iske handles ALL PP UI and UI animation: every screen including the chat screen 
 - Playground: the "Tooltip mode" button stands in for PP's `help()`.
 
 ### A5t. Guides (Gtex 2026-11-28, built in playground v67)
-- `# Quick start + gd` makes a block a guide; open it with `>> Quick start` (or `iske.guide('Quick start')` from app code). `~` stays reserved for custom syntax (Gtex).
+- `# Quick start -- gd` makes a block a guide; open it with `>> Quick start` (or `iske.guide('Quick start')` from app code). `~` stays reserved for custom syntax (Gtex).
 - Each `##` line is a step. `## Enter sends > Settings` lights the line called "Enter sends" on the Settings screen (name matching, as in `Delete > Confirm`). Card text = the step's quoted text, else that line's own tooltip. A step without `>` is a plain card, nothing lit. Lines under a step are extra buttons. Skip guide, Back and Next/Done come by default.
 - Lit line: a ring plus dim around it (a look only); taps are blocked by identity (only the lit line and the card take taps), per PP's spotlight rule. Scrolled into view once per step; the card moves to the top when the line is in the lower half. Line not on screen: nothing dimmed or blocked, card says so and offers "Take me there" (the `>` screen) and Skip step. Esc ends the guide.
 - Card look reuses the M3 rich tooltip (surface-container, corner 12, TitleSmall, BodyMedium, primary text buttons); M3 has no guide/spotlight component.
@@ -800,7 +802,7 @@ Iske handles ALL PP UI and UI animation: every screen including the chat screen 
 - Fixed on the way: rows with 3 lines of text were squeezed below their content height (flex shrink); rows now never shrink.
 
 ### A5v. Markdown (Gtex 2026-11-28, built in playground v71)
-- `T` text is Markdown, always on. `+ nm` (no Markdown) turns it off for that line (letter proposed by Prism with the build).
+- `T` text is Markdown, always on. `-- nm` (no Markdown) turns it off for that line (letter proposed by Prism with the build).
 - One plain line stays inline (bold, italic, code, links); a newline or a block mark (`#`, `-`, `*`, `>`, `1.`, ```` ``` ````) gives blocks (headings, lists, quotes, code blocks).
 - Library: marked 12.0.2 + DOMPurify 3.1.6 behind one wrapper (`textNode`); output is always sanitised (site replies are untrusted). Without the libraries it falls back to **bold** only.
 - Row titles and second lines keep the old `**word**` highlight (Find hits), not full Markdown.
@@ -810,13 +812,13 @@ Iske handles ALL PP UI and UI animation: every screen including the chat screen 
 Research: M3 has no chat component. Google's M3 sample Jetchat (compose-samples) and web chat design systems agree: your message = bubble on the right, AI reply = full-width plain text, composer = growing box with its buttons on a row under the text. Letters proposed by Prism, TRY:
 - `pl` on a list: plain look. No cards or row backgrounds, 16 between messages, captions small (12, on-surface-variant), buttons become small text buttons (40 high, primary) and 40 icon buttons; expandable headers become a quiet 32-high line.
 - `bu` on a line: a bubble (Jetchat "me": corner 20, top-right 4, padding 16/12), on the right, max 80% wide, surface-container-high. A message group holding a bubble hides its caption.
-- ~~`cp`~~ replaced by `fl` (2026-11-30, Gtex). `fl` = **fill**: a rounded surface (surface-container-high) and no border, on any line. On a field (`t`, `d`): corner 16, no underline (Gtex's option C). On a group: corner 28 with the field and buttons inside, the field drawn bare, and a `|` row of buttons puts the first left and the rest right (what `cp` did for the message bar: `## Bar + ab fl`).
-- Text fields by default (Gtex 2026-11-30, option D): a single underline (outline-variant, 2 primary when focused), no box. Was M3 outlined. `+ fl` gives the filled look instead. Previews: /mnt/project-files/promptpipe/iske/text-field-options.png. NOT TESTED on the phone, up for refinement.
+- ~~`cp`~~ replaced by `fl` (2026-11-30, Gtex). `fl` = **fill**: a rounded surface (surface-container-high) and no border, on any line. On a field (`t`, `d`): corner 16, no underline (Gtex's option C). On a group: corner 28 with the field and buttons inside, the field drawn bare, and a `|` row of buttons puts the first left and the rest right (what `cp` did for the message bar: `## Bar -- ab fl`).
+- Text fields by default (Gtex 2026-11-30, option D): a single underline (outline-variant, 2 primary when focused), no box. Was M3 outlined. `-- fl` gives the filled look instead. Previews: /mnt/project-files/promptpipe/iske/text-field-options.png. NOT TESTED on the phone, up for refinement.
 - `ml` / `ml N` on `t`: a text box that grows from 1 line up to N lines (4 by default, as in Jetchat), then scrolls. Title = placeholder. Caret and focus survive redraws.
 - New icon glyphs: `◂` chevron_left, `▸` chevron_right, `⊕` add_circle, `⤢` open_in_full, `■` stop.
 - Draft: iske/try-chat.layout (+ .data.json). Still open: header crowding (group name "Chat" takes space), long-message tuck, follow-bottom + Jump to latest.
 - LATER (Gtex 2026-11-28): turn the chat looks into native Iske features instead of a chat-only hack per element. Fine as they are for this release.
-- Top bar (v74, matching the wireframe + current app: burger, chat title, site pill, Find, ?): `# Chat + hd | ☰ > Chats | @TITLE T >> Chat sheet | @SITE_PILL C >> Site menu | 🔍 > Find | ? @help`. Renderer: `hd` on a screen heading keeps its name out of the bar; a `T` with `>` or `@fn` is tappable; bar parts shrink (title cut with …, pill cut with …). Icon size: M3 48 touch area (CONFIRMED by Gtex 2026-11-28), ring drawn at 34.
+- Top bar (v74, matching the wireframe + current app: burger, chat title, site pill, Find, ?): `# Chat -- hd | ☰ > Chats | @TITLE T >> Chat sheet | @SITE_PILL C >> Site menu | 🔍 > Find | ? @help`. Renderer: `hd` on a screen heading keeps its name out of the bar; a `T` with `>` or `@fn` is tappable; bar parts shrink (title cut with …, pill cut with …). Icon size: M3 48 touch area (CONFIRMED by Gtex 2026-11-28), ring drawn at 34.
 - Find ring + round pill (v75, CONFIRMED by Gtex 2026-11-28: likes Find's round accent ring; pill stays in the top bar, not the composer). New style prop `ring %colour` = a 34 round outline around the icon. Styles `# find` (ring %primary) and `# pill` (radius 999), used as `🔍 b_find > Find` and `@SITE_PILL C_pill >> Site menu`. Chips now take styles. Research 2026-11-28: no vendor sets a picker shape; ChatGPT top dropdown, Gemini/Perplexity in the composer.
 
 ## Rule: no feature without replacing one (Gtex 2026-11-29, anti-CMake)
@@ -824,7 +826,7 @@ Every new Iske feature must **replace or generalize an existing one**, or come w
 
 Features added during the full PP screen move (2026-11-29), with their reasons:
 - **Controlled mode** (`env.controlled`; go/back/Esc emit a `nav` effect; the app answers `{t:'nav', page, stack, pops, banners, toast}`). Generalizes go/back rather than adding a new navigation: same `>` and `<` lines, only who keeps "where you are" changes. Reason: an app with its own State (PP) must be the single source of truth, or Back, deep links and Iske disagree.
-- **Data caption on a dropdown** (`:: @X + cd` shows the picked value from data). Generalizes the existing caption (no new syntax): the caption now fills data refs like any title.
+- **Data caption on a dropdown** (`:: @X -- cd` shows the picked value from data). Generalizes the existing caption (no new syntax): the caption now fills data refs like any title.
 - **`hd` on a pop-up group hides its title bar.** Reuses `hd` (no new name); a group with its own header row needed it.
 - **Mount `last` getter** (wrapper API, not syntax): the app reads the last view's lists to map a row move back to its data. No layout change.
 None of these add a new name to the language.
@@ -844,36 +846,36 @@ One modifier for status dots and notification dots (Gtex: only if it covers noti
 - a number = M3 large badge, 16 dp high, LabelSmall %on-error on %error (BadgeTokens LargeSize 16).
 - `ready` / `busy` / `off` / `none` = status dot before the label: %ok green, %primary pulsing, %warn amber, %error (current app's site pill states). New roles %ok, %warn.
 - empty / false = nothing.
-Several on one line are fine: `@SITE_PILL C_pill >> Site menu + bd@SITE_STATE bd@SITE_UPDATE`, `☰ > Chats + bd@UNREAD`.
+Several on one line are fine: `@SITE_PILL C_pill >> Site menu -- bd@SITE_STATE bd@SITE_UPDATE`, `☰ > Chats -- bd@UNREAD`.
 Renderer: top bar title keeps at least 48 so the pill shrinks first (SE 320).
 
 ## A5y. Long-message tuck = `ec` on a T [built v77, from Gtex "search and implement" 2026-11-28] **[TO REFINE LATER: not properly reviewed, rushed for the release (Gtex 2026-11-29)]**
-Refines the existing `ec` (collapsed) instead of a new letter. `#### @TEXT T + bu ec`: a text over 600 characters or over 8 lines shows 6 lines fading out (mask, as in the current app) and a "Show more ⌄" / "Show less ⌃" line under it (on-surface-variant, 13). `ecN` shows N lines (long = over N + 2). Shorter texts look normal. Full text stays in the page; button has aria-expanded; open state kept across redraws. Basis: PP SPEC "Long messages" + app isLongText; pattern sources: Primer truncation, Dynatrace ExpandableText, SAP Fiori expandable text.
+Refines the existing `ec` (collapsed) instead of a new letter. `#### @TEXT T -- bu ec`: a text over 600 characters or over 8 lines shows 6 lines fading out (mask, as in the current app) and a "Show more ⌄" / "Show less ⌃" line under it (on-surface-variant, 13). `ecN` shows N lines (long = over N + 2). Shorter texts look normal. Full text stays in the page; button has aria-expanded; open state kept across redraws. Basis: PP SPEC "Long messages" + app isLongText; pattern sources: Primer truncation, Dynatrace ExpandableText, SAP Fiori expandable text.
 
 ## A5z. Follow the bottom = `ab` on a list [built v78, Gtex "go on" 2026-11-28] **[TO REFINE LATER: not properly reviewed, rushed for the release (Gtex 2026-11-29)]**
-Reuses `ab` (keep at the bottom): on an `L` it means the list keeps to its newest end, like the PP chat. `## @MESSAGES L + pl ab`. Numbers from the current app (ui.js nearBottom/jumpButton): follows new rows only when you were under 80 px from the bottom; scrolled up over 60 px shows a "Jump to latest ↓" pill above the stuck bar; rows added while up show "N new ↓" (primary colour) and tapping goes to the first new row. Opening the screen starts at the bottom. Jetchat (M3 sample) does the same with a 56 dp threshold.
+Reuses `ab` (keep at the bottom): on an `L` it means the list keeps to its newest end, like the PP chat. `## @MESSAGES L -- pl ab`. Numbers from the current app (ui.js nearBottom/jumpButton): follows new rows only when you were under 80 px from the bottom; scrolled up over 60 px shows a "Jump to latest ↓" pill above the stuck bar; rows added while up show "N new ↓" (primary colour) and tapping goes to the first new row. Opening the screen starts at the bottom. Jetchat (M3 sample) does the same with a 56 dp threshold.
 
 ## A6. Chat screen in the PP app + Site view [v79/v80, Gtex "go ahead" 2026-11-28] **[TO REFINE LATER: not properly reviewed, rushed for the release (Gtex 2026-11-29)]**
-- PP app example now uses the TRY 2 chat screen (try-chat.layout) instead of the placeholder. Fixes found on the way: mods must come after the nav (`@SITE_PILL C_pill >> Site menu + bd@...`); a chip line with > or @fn makes data chips taps; Site menu = `## @SITE_LIST L x :: @CHAT.SITE + c`.
-- Site view (PP SPEC "Site view" + app siteview.js), opened from Site menu "Open the site page": header `# Site view + hd | @SV.TITLE T | @SV.PILL C_pill >> Site menu`; page tabs `## @PAGES L x :: @SV.PAGE + ct` with `### @NAME + bd@STATE` (data tabs now take per-tab badges); address `t` + reload + new tab; "Linked to chat" + Open chat, or "Import this chat"; placeholder for the page hole. States: replying = busy, ready, idle (new word, %outline).
+- PP app example now uses the TRY 2 chat screen (try-chat.layout) instead of the placeholder. Fixes found on the way: mods must come after the nav (`@SITE_PILL C_pill >> Site menu -- bd@...`); a chip line with > or @fn makes data chips taps; Site menu = `## @SITE_LIST L x :: @CHAT.SITE -- c`.
+- Site view (PP SPEC "Site view" + app siteview.js), opened from Site menu "Open the site page": header `# Site view -- hd | @SV.TITLE T | @SV.PILL C_pill >> Site menu`; page tabs `## @PAGES L x :: @SV.PAGE -- ct` with `### @NAME -- bd@STATE` (data tabs now take per-tab badges); address `t` + reload + new tab; "Linked to chat" + Open chat, or "Import this chat"; placeholder for the page hole. States: replying = busy, ready, idle (new word, %outline).
 - Gaps: close (✕) on a linked tab; "+" at the end of the tab row; tabs wrap long names (M3 scrollable tabs not built); captions can't mix text and @DATA ("AI page · @SITE" needs a full data string).
 
 ## A7. Chat sheet sub-screens + look fixes [v81, Gtex "do both" 2026-11-28] **[TO REFINE LATER: not properly reviewed, rushed for the release (Gtex 2026-11-29)]**
 - Chat sheet follows the wireframe: name row (opens Rename, sub "Rename"), Tags, Actions (Copy, Share or export…, Pin to top, Move to folder… with where it is, Sub-chats), Versions and branches, History ("Saved 02:21 · N messages").
 - New screens: Rename (M3 dialog: field, Cancel / Save), Move to (pick one + New folder…), Sub-chats, History (this chat's commits), Full text (what was sent, plain text, line breaks kept). PP app example now has no "no group named" warnings.
-- Looks (Mirror 2026-11-24 list): reply foot is ONE row (`#### ⋯ + ec | arrows | @TIME T_hint`), opened it shows actions, the reply's tags, the chat's tags muted (C_muted), Add tag; Quick edit has one Edit pill in its title row (`Edit b_pill >> Edit profile`); drawer footer has a divider line; Find hint was already there. Globe icon: not in Iske (PP app's action row only).
+- Looks (Mirror 2026-11-24 list): reply foot is ONE row (`#### ⋯ -- ec | arrows | @TIME T_hint`), opened it shows actions, the reply's tags, the chat's tags muted (C_muted), Add tag; Quick edit has one Edit pill in its title row (`Edit b_pill >> Edit profile`); drawer footer has a divider line; Find hint was already there. Globe icon: not in Iske (PP app's action row only).
 - Renderer: plain (`nm`) text keeps line breaks.
 - Gaps: ~~"⋯" is a text dot row~~ (v83: drawn as Material more_horiz); "+ tag" can't be written (a + starts modifiers), so it reads "Add tag".
 
 ## A8. Tab row parts, scrollable tabs [v83/v84, Gtex "yes" 2026-11-29] **[TO REFINE LATER: not properly reviewed, rushed for the release (Gtex 2026-11-29)]**
 Reuses "|" (parts after an expandable header already sit in its header row). No new names.
-- A part after "|" on a tab list line sits at the END of the tab row: `## @PAGES L x :: @SV.PAGE + ct | ⊕ @new_tab`.
-- A part after "|" on the tab line sits INSIDE each tab: `### @NAME + bd@STATE | ✕ @close_tab + hd@LINKED-` (the ✕ shows on linked tabs only). Tapping it runs its action, not the tab.
+- A part after "|" on a tab list line sits at the END of the tab row: `## @PAGES L x :: @SV.PAGE -- ct | ⊕ @new_tab`.
+- A part after "|" on the tab line sits INSIDE each tab: `### @NAME -- bd@STATE | ✕ @close_tab -- hd@LINKED-` (the ✕ shows on linked tabs only). Tapping it runs its action, not the tab.
 - Tabs that don't fit side by side scroll (M3 scrollable tab row, Compose TabRowDefaults: 52 dp start edge, 90 dp minimum tab); the picked tab is kept in view; the end part stays visible.
-- Same for pick-one chips (`C + c`).
+- Same for pick-one chips (`C -- c`).
 
 ## A9. Welcome screens, captions, conformance tests, Pages site [2026-11-29] **[TO REFINE LATER: NOT TESTED, rushed for the release (Gtex 2026-11-29)]**
-- Welcome and log in (PP UI SPEC "Welcome and log in"): `examples/pp/welcome.layout`. A `#` heading with `+ hd` and no bar parts is a full screen with no top bar. No new names.
+- Welcome and log in (PP UI SPEC "Welcome and log in"): `examples/pp/welcome.layout`. A `#` heading with `-- hd` and no bar parts is a full screen with no top bar. No new names.
 - Titles fill `@DATA` words in place (`AI page · @SITE T`), as list captions already did.
 - `test/`: shared conformance cases (layout, data, actions, expected tree); `node test/run.mjs` (`--update` rewrites the expected trees).
 - GitHub Pages site (`docs/`, built by `playground/build.mjs site`): the playground plus a six-step tutorial (lines, arrows, data, lists, modifiers, functions) and a vocabulary sheet that stays visible (a side column on wide screens, a bar fixed at the bottom on phones).

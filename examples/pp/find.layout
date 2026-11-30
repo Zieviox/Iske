@@ -1,14 +1,14 @@
 // TRY 1: PP Find in Iske, from the rewrite code (runtime-screen/lists.js find_render,
 // commands.js COMMANDS). The search itself is app code: the layout only shows FIND.
 
-# Find + dfu | ✕ <
+# Find -- dfu | ✕ <
 
-## Find chats and functions t :: @FIND.QUERY + sr
+## Find chats and functions t :: @FIND.QUERY -- sr
 
-## Recent @FIND.RECENT C + hd@FIND.QUERY
+## Recent @FIND.RECENT C -- hd@FIND.QUERY
 ### @NAME @find_run
 
-## Try C + hd@FIND.QUERY
+## Try C -- hd@FIND.QUERY
 ### model @find_try
 ### profile @find_try
 ### plugin @find_try
@@ -16,19 +16,19 @@
 ### export @find_try
 ### folder @find_try
 
-## In messages too: quotes for a phrase, #tag, in:folder, is:you T_hint + hd@FIND.QUERY
+## In messages too: quotes for a phrase, #tag, in:folder, is:you T_hint -- hd@FIND.QUERY
 
-## Chats @FIND.CHATS L + hd@FIND.CHATS-
+## Chats @FIND.CHATS L -- hd@FIND.CHATS-
 ### @NAME > Chat
 
-## Functions @FIND.FUNCTIONS L + hd@FIND.FUNCTIONS-
-### @NAME @find_run | @KEY T_hint + ae
+## Functions @FIND.FUNCTIONS L -- hd@FIND.FUNCTIONS-
+### @NAME @find_run | @KEY T_hint -- ae
 #### @PLACE T
 
-## Settings @FIND.SETTINGS L + hd@FIND.SETTINGS-
+## Settings @FIND.SETTINGS L -- hd@FIND.SETTINGS-
 ### @NAME @find_run
 #### @PLACE T
 
-## Messages @FIND.MESSAGES L + hd@FIND.MESSAGES-
+## Messages @FIND.MESSAGES L -- hd@FIND.MESSAGES-
 ### @NAME > Chat
 #### @SNIPPET T

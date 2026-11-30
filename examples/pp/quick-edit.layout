@@ -1,16 +1,16 @@
 // A reusable piece. Its values come in as $name $on $help.
 # Block $name $on $help
-## $name x :: $on + $help i@./block
+## $name x :: $on -- $help i@./block
 
 # Quick edit
 ## @PROFILE.NAME T | Edit b_pill >> Edit profile
-## @BLOCKS L + m k
+## @BLOCKS L -- m k
 ### Block @NAME @ON @HELP
 ## Add to your message L
-### Text file @text_file "Puts a file's text in the box" + i@./file
+### Text file @text_file "Puts a file's text in the box" -- i@./file
 #### Put its text in the box T
-### Several text files @text_files + i@./files
-### Attach files @attach_files + i@./attach
+### Several text files @text_files -- i@./files
+### Attach files @attach_files -- i@./attach
 ### Settings b12 >
 
 # Edit profile
@@ -19,11 +19,11 @@
 ## Cancel <
 
 # Settings
-## Theme L x + c
+## Theme L x -- c
 ### Light
 ### Dark
 ## Volume s :: @VOLUME
-## Advanced L + ec
+## Advanced L -- ec
 ### Show hidden blocks x
 ### Quiet mode x
 ## Back <

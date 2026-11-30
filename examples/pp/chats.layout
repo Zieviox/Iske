@@ -6,45 +6,45 @@
 ## Find U ctrl+k f3 >> Find
 ## The chat screen, not written yet T
 
-# Chats + dfs | ✓ @select | ? @help | ✕ <
+# Chats -- dfs | ✓ @select | ? @help | ✕ <
 
 ## New chat b_prim @chat_new | Folder b @folder_new
 
-## Search chats, #tag t :: @UI.QUERY + sr
+## Search chats, #tag t :: @UI.QUERY -- sr
 
-## @TAGS C :: @UI.QUERY + c
+## @TAGS C :: @UI.QUERY -- c
 
-## Picked + hd@UI.SELECTING-
+## Picked -- hd@UI.SELECTING-
 ### @SEL_TEXT T | Pin @pin_picked | Move >> Move to | Delete b_danger @delete_picked
 
-## Found @FOUND L + hd@UI.QUERY-
-### @NAME > Chat + n@STATUS
+## Found @FOUND L -- hd@UI.QUERY-
+### @NAME > Chat -- n@STATUS
 #### @TAGS_TEXT T
 
-## Pinned @PINNED L + e m1 hd@UI.QUERY
-### @NAME > Chat + n@STATUS ht@CURRENT
+## Pinned @PINNED L -- e m1 hd@UI.QUERY
+### @NAME > Chat -- n@STATUS ht@CURRENT
 #### @TAGS_TEXT T
 #### Unpin U hold @unpin
 #### 📌 U hover @unpin
 
-## @FOLDERS L + m2 hd@UI.QUERY
+## @FOLDERS L -- m2 hd@UI.QUERY
 ### Folder @NAME @CHATS @FOLDERS
 
-## @LOOSE L + m1 hd@UI.QUERY
-### @NAME > Chat + n@STATUS
+## @LOOSE L -- m1 hd@UI.QUERY
+### @NAME > Chat -- n@STATUS
 #### @TAGS_TEXT T
 
 ## On the site… >> On the site
 
-## Settings > + i@./settings ab
+## Settings > -- i@./settings ab
 
 # Folder $name $chats $folders
 // A folder uses itself for its subfolders; it stops where FOLDERS is empty.
-## $name + e | ✎ >> Folder menu
-### $chats L + m1
-#### @NAME > Chat + n@STATUS
+## $name -- e | ✎ >> Folder menu
+### $chats L -- m1
+#### @NAME > Chat -- n@STATUS
 ##### @TAGS_TEXT T
-### $folders L + m2
+### $folders L -- m2
 #### Folder @NAME @CHATS @FOLDERS
 
 # Move to

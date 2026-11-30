@@ -2,44 +2,44 @@
 // Message bar, Long messages, Versions and branches). Chat looks (pl, bu, fl, ml) are TRY.
 // Every "??" comment is something Iske can't say yet.
 
-# Chat + hd | ☰ > Chats + bd@UNREAD | @TITLE T >> Chat sheet | @SITE_PILL C_pill >> Site menu + bd@SITE_STATE bd@SITE_UPDATE | 🔍 b_find > Find | ? @help
+# Chat -- hd | ☰ > Chats -- bd@UNREAD | @TITLE T >> Chat sheet | @SITE_PILL C_pill >> Site menu -- bd@SITE_STATE bd@SITE_UPDATE | 🔍 b_find > Find | ? @help
 ## Find U ctrl+k f3 >> Find
 
 // "ab" on a list: it follows new messages only when you are at the bottom;
 // scrolled up, a "Jump to latest" pill shows ("N new" when messages came in).
-## @MESSAGES L + pl ab
+## @MESSAGES L -- pl ab
 
 // Your message: a bubble on the right.
 // Long ones (over 8 lines / 600 chars) show 6 lines fading out + "Show more" (ec).
-### You + hd@ROLE-reply
-#### @TEXT T + bu ec
-#### ◂ @branch_prev + hd@BRANCH_TEXT- | @BRANCH_TEXT T | ▸ @branch_next + hd@BRANCH_TEXT-
+### You -- hd@ROLE-reply
+#### @TEXT T -- bu ec
+#### ◂ @branch_prev -- hd@BRANCH_TEXT- | @BRANCH_TEXT T | ▸ @branch_next -- hd@BRANCH_TEXT-
 #### Copy @copy | Edit @edit
 
 // A reply: plain full-width Markdown.
-### @SITE + hd@ROLE-user
+### @SITE -- hd@ROLE-user
 #### @TEXT T
-#### @FOOT_TEXT + ec
+#### @FOOT_TEXT -- ec
 ##### @THINKING T
 ##### Sent with @SENT_WITH C
 ##### Show the full text >> Full text
 // The foot is ONE row (wireframe): actions toggle, version arrows, time.
 // Opened: the actions, this reply's tags, then the chat's tags muted (C_muted).
-#### ⋯ + ec | ◂ @version_prev + hd@VERSION_TEXT- | @VERSION_TEXT T | ▸ @version_next + hd@VERSION_TEXT- | @TIME T_hint
+#### ⋯ -- ec | ◂ @version_prev -- hd@VERSION_TEXT- | @VERSION_TEXT T | ▸ @version_next -- hd@VERSION_TEXT- | @TIME T_hint
 ##### Copy @copy | Quote @quote | Send again @send_again | Select text @select_text
 ##### @OWN_TAGS C
 ##### @CHAT_TAGS C_muted "From the chat tags"
 ##### Add tag @tag_add
 
 // Message bar, stuck to the bottom: the box grows to 6 lines, its buttons sit under it.
-## Bar + ab fl
-### Message t :: @DRAFT + ml6
-### ⊕ > Quick edit | ⤢ @bigger | ▷ @send + hd@REPLYING | ■ @stop + hd@REPLYING-
+## Bar -- ab fl
+### Message t :: @DRAFT -- ml6
+### ⊕ > Quick edit | ⤢ @bigger | ▷ @send -- hd@REPLYING | ■ @stop -- hd@REPLYING-
 ### Bigger U ctrl+e @bigger
 ### Send U ctrl+enter @send
 
 // A reply finishing in another chat: a toast, tap to go there.
-# Reply ready + ts
+# Reply ready -- ts
 ## Open @open_ready
 
 # Chat sheet
@@ -63,10 +63,10 @@
 
 # Rename
 ## Name t :: @CHAT.NAME_EDIT
-## Cancel < | Save @rename_save + ae
+## Cancel < | Save @rename_save -- ae
 
 # Move to
-## @MOVE_TO L x :: @CHAT.FOLDER + c
+## @MOVE_TO L x :: @CHAT.FOLDER -- c
 ## New folder… @folder_new
 
 # Sub-chats
@@ -83,20 +83,20 @@
 
 // What was really sent for one reply (profile rows + your message).
 # Full text
-## @FULL_TEXT T + nm
+## @FULL_TEXT T -- nm
 ## Copy @copy_full | Close <
 
 # Site menu
-## @SITE_LIST L x :: @CHAT.SITE + c
+## @SITE_LIST L x :: @CHAT.SITE -- c
 ### @NAME
 ## Open the site page > Site view
 
 // Site view (PP SPEC "Site view" + app siteview.js): one tab per site page with its
 // state dot, the address bar, reload, and what the page is linked to.
-# Site view + hd | @SV.TITLE T | @SV.PILL C_pill >> Site menu
-## @PAGES L x :: @SV.PAGE + ct | ⊕ @new_tab
-### @NAME + bd@STATE | ✕ @close_tab + hd@LINKED-
+# Site view -- hd | @SV.TITLE T | @SV.PILL C_pill >> Site menu
+## @PAGES L x :: @SV.PAGE -- ct | ⊕ @new_tab
+### @NAME -- bd@STATE | ✕ @close_tab -- hd@LINKED-
 ## Address t :: @SV.URL | ↻ @reload
-## @SV.LINK_TEXT T + hd@SV.LINKED- | Open chat b @open_chat + hd@SV.LINKED-
-## Import this chat b_prim @import_page + hd@SV.LINKED
+## @SV.LINK_TEXT T -- hd@SV.LINKED- | Open chat b @open_chat -- hd@SV.LINKED-
+## Import this chat b_prim @import_page -- hd@SV.LINKED
 ## The site page shows here. T_hint

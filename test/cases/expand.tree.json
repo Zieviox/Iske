@@ -40,6 +40,7 @@
      "t": "expand",
      "k": "home|2",
      "label": "Folder",
+     "icon": null,
      "iconOnly": false,
      "open": true,
      "tools": [
@@ -89,6 +90,7 @@
      "t": "expand",
      "k": "home|4",
      "label": "Closed",
+     "icon": null,
      "iconOnly": false,
      "open": true,
      "tools": [],

@@ -1,7 +1,7 @@
 // Fields, groups, expandables, splits, lists, tabs, dropdowns and chips.
 
 import { v, t } from './vdom.js';
-import { draw, register, dress, send, glyph, helpSpan, described } from './draw.js';
+import { draw, register, dress, send, glyph, helpSpan, described, rowIcon } from './draw.js';
 import { fitTabs } from './measure.js';
 
 const inputOn = (node, D) => ({ input: e => D.send({ ...node.change, value: e.target.value }, node.k) });
@@ -35,9 +35,14 @@ function textBox(node, D) {
   if (node.variant === 'search') {
     return v('label', 'fld sbar', [glyph(D, '🔍', 'sico'), { tag: 'input', attrs: { type: 'text', ...attrs }, props, on: inputOn(node, D) }, helpSpan(node)]);
   }
+  // The box is as tall as its text and the wrapper around it scrolls: Android hides a selection
+  // handle scrolled out of a scrolling container, not one scrolled out of a text box that
+  // scrolls itself (it was drawn over the screen above; PP bug, fixed before in 09be986).
   const style = { 'max-height': `calc(${node.maxLines} * 24px * var(--t) + 16px * var(--u))` };
-  const area = { tag: 'textarea', attrs: { rows: 1, ...attrs }, props, style, on: inputOn(node, D), after: fitBox };
-  return v('label', 'fld grow', [area, helpSpan(node)]);
+  const on = inputOn(node, D);
+  const input = e => { fitBox(e.target); on.input(e); };
+  const area = { tag: 'textarea', attrs: { rows: 1, ...attrs }, props, on: { ...on, input }, after: fitBox };
+  return v('label', 'fld grow', [v('div', 'boxscroll', [area], { style }), helpSpan(node)]);
 }
 
 const drawField = (node, D) => dress(node.variant ? textBox(node, D) : plainField(node, D), node.look);
@@ -49,7 +54,7 @@ function drawGroup(node, D) {
 // M3 expandable list item: header row (label, tools, chevron), then its rows when open.
 function expHead(node, D) {
   const lbl = node.iconOnly ? glyph(D, node.label, 'lbl') : t('span', 'lbl', node.label);
-  return v('div', 'item exh', [v('span', 'main', [lbl]),
+  return v('div', 'item exh', [rowIcon(node.icon, D), v('span', 'main', [lbl]),
     v('span', 'exhtools', node.tools.map(k => draw(k, D)), { on: { click: e => e.stopPropagation() } }),
     glyph(D, node.open ? '⌃' : '⌄', 'chev')],
   { key: node.k + '|head', attrs: { role: 'button', tabindex: 0, 'aria-expanded': String(node.open) }, on: { click: send(D, node.toggle, node.k) } });
