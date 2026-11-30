@@ -32,7 +32,7 @@
 ##### Add tag @tag_add
 
 // Message bar, stuck to the bottom: the box grows to 6 lines, its buttons sit under it.
-## Bar + ab cp
+## Bar + ab fl
 ### Message t :: @DRAFT + ml6
 ### ⊕ > Quick edit | ⤢ @bigger | ▷ @send + hd@REPLYING | ■ @stop + hd@REPLYING-
 ### Bigger U ctrl+e @bigger

@@ -27,7 +27,7 @@ export const ROLES = {
 };
 
 export const LETTER = /^([LTICU]|dt|[btxs])(\d+|_[\w-]+)?$/;
-export const MODS = ['c', 'ct', 'cd', 'm', 'k', 'e', 'ec', 'i', 'n', 'ac', 'as', 'ae', 'ab', 'at', 'hd', 'ht', 'st', 'sr', 'ts', 'bn', 'gd', 'nm', 'pl', 'bu', 'cp', 'ml', 'bd'];
+export const MODS = ['c', 'ct', 'cd', 'm', 'k', 'e', 'ec', 'i', 'n', 'ac', 'as', 'ae', 'ab', 'at', 'hd', 'ht', 'st', 'sr', 'ts', 'bn', 'gd', 'nm', 'pl', 'bu', 'fl', 'ml', 'bd'];
 // Drawer: d, then f (full) and one side: s start, e end, u up, b bottom (default). dfu = full, from the top.
 export const DRAWER = /^df?[seub]?$/;
 export const drawerOf = g => g && g.mods.find(m => DRAWER.test(m.id));

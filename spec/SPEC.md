@@ -810,7 +810,8 @@ Iske handles ALL PP UI and UI animation: every screen including the chat screen 
 Research: M3 has no chat component. Google's M3 sample Jetchat (compose-samples) and web chat design systems agree: your message = bubble on the right, AI reply = full-width plain text, composer = growing box with its buttons on a row under the text. Letters proposed by Prism, TRY:
 - `pl` on a list: plain look. No cards or row backgrounds, 16 between messages, captions small (12, on-surface-variant), buttons become small text buttons (40 high, primary) and 40 icon buttons; expandable headers become a quiet 32-high line.
 - `bu` on a line: a bubble (Jetchat "me": corner 20, top-right 4, padding 16/12), on the right, max 80% wide, surface-container-high. A message group holding a bubble hides its caption.
-- `cp` on a group: a composer box (corner 28, surface-container-high); the field on top, the `|` buttons row under it, first button left, the rest right.
+- ~~`cp`~~ replaced by `fl` (2026-11-30, Gtex). `fl` = **fill**: a rounded surface (surface-container-high) and no border, on any line. On a field (`t`, `d`): corner 16, no underline (Gtex's option C). On a group: corner 28 with the field and buttons inside, the field drawn bare, and a `|` row of buttons puts the first left and the rest right (what `cp` did for the message bar: `## Bar + ab fl`).
+- Text fields by default (Gtex 2026-11-30, option D): a single underline (outline-variant, 2 primary when focused), no box. Was M3 outlined. `+ fl` gives the filled look instead. Previews: /mnt/project-files/promptpipe/iske/text-field-options.png. NOT TESTED on the phone, up for refinement.
 - `ml` / `ml N` on `t`: a text box that grows from 1 line up to N lines (4 by default, as in Jetchat), then scrolls. Title = placeholder. Caret and focus survive redraws.
 - New icon glyphs: `◂` chevron_left, `▸` chevron_right, `⊕` add_circle, `⤢` open_in_full, `■` stop.
 - Draft: iske/try-chat.layout (+ .data.json). Still open: header crowding (group name "Chat" takes space), long-message tuck, follow-bottom + Jump to latest.
@@ -819,7 +820,7 @@ Research: M3 has no chat component. Google's M3 sample Jetchat (compose-samples)
 - Find ring + round pill (v75, CONFIRMED by Gtex 2026-11-28: likes Find's round accent ring; pill stays in the top bar, not the composer). New style prop `ring %colour` = a 34 round outline around the icon. Styles `# find` (ring %primary) and `# pill` (radius 999), used as `🔍 b_find > Find` and `@SITE_PILL C_pill >> Site menu`. Chips now take styles. Research 2026-11-28: no vendor sets a picker shape; ChatGPT top dropdown, Gemini/Perplexity in the composer.
 
 ## Rule: no feature without replacing one (Gtex 2026-11-29, anti-CMake)
-Every new Iske feature must **replace or generalize an existing one**, or come with a **written reason here** why it can't. Breaking changes are allowed until 1.0. The chat hacks (`pl`, `bu`, `cp`, `ml6`...) get generalized soon after this release.
+Every new Iske feature must **replace or generalize an existing one**, or come with a **written reason here** why it can't. Breaking changes are allowed until 1.0. The chat hacks (`pl`, `bu`, `cp`, `ml6`...) get generalized soon after this release (`cp` done: now the general `fl`).
 
 Features added during the full PP screen move (2026-11-29), with their reasons:
 - **Controlled mode** (`env.controlled`; go/back/Esc emit a `nav` effect; the app answers `{t:'nav', page, stack, pops, banners, toast}`). Generalizes go/back rather than adding a new navigation: same `>` and `<` lines, only who keeps "where you are" changes. Reason: an app with its own State (PP) must be the single source of truth, or Back, deep links and Iske disagree.
@@ -831,7 +832,7 @@ None of these add a new name to the language.
 ## Eval and potential revision (Gtex 2026-11-28)
 **Gtex 2026-11-29: everything from A5w on (all the chat-screen work and after) is TO REFINE LATER and not properly reviewed; it was rushed to reach the release.**
 Every NEW name (not a reuse of an existing one) is filed here for evaluation and possible renaming after this release, together with turning the chat mods into native Iske features. Reuses (like `ec` on a T, `ab` on a list) are not listed.
-- `pl` plain list, `bu` bubble, `cp` composer, `ml N` growing text box (A5w)
+- `pl` plain list, `bu` bubble, `ml N` growing text box (A5w); `cp` composer became the general `fl` fill (2026-11-30)
 - style prop `ring`, styles `# find` / `# pill` (b_find, C_pill) (v75)
 - `bd@DATA` badge / status dot, roles `%ok` and `%warn`, state words ready/busy/off/none/idle (A5x, v76; idle v80)
 - style `# muted` (C_muted: chat tags under a reply, %outline) (v81)
