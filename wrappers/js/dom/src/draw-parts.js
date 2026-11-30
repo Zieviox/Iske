@@ -80,7 +80,7 @@ function moveControls(row, list, D) {
   const m = row.move;
   const last = list.rows.length - 1;
   const btn = (label, title, to, off) => v('button', 'item iconbtn', [glyph(D, label)], { attrs: { title, 'aria-label': title },
-    props: { disabled: off }, on: { click: () => D.send({ t: 'move', k: list.k, from: m.pos, to }, row.k) } });
+    props: { disabled: off }, on: { click: () => D.send({ t: 'move', k: list.k, pos: m.pos, to }, row.k) } });
   const handle = m.handle ? v('span', 'handle', [glyph(D, '⋮⋮')], { attrs: { title: 'Drag to move' },
     on: { pointerdown: e => D.drag(e, list.k, m.pos, row.k) } }) : null;
   if (!m.buttons) return handle;

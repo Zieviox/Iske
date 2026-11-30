@@ -31,7 +31,7 @@ function dropAction(ev, row, listK, pos, mids) {
     const at = rows.filter(r => { const b = r.getBoundingClientRect(); return b.top + b.height / 2 < ev.clientY; }).length;
     return { t: 'moveAcross', k: listK, pos, to: to.dataset.fk, at };
   }
-  return { t: 'move', k: listK, from: pos, to: mids.filter((m, i) => i !== pos && m < ev.clientY).length };
+  return { t: 'move', k: listK, pos, to: mids.filter((m, i) => i !== pos && m < ev.clientY).length };
 }
 
 // Drag by the handle (mouse and touch). The row follows the pointer; on release the

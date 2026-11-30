@@ -89,9 +89,9 @@ const moved = (arr, a, b) => {
 function move(app, store, a, env) {
   const { state, data } = store;
   const L = view(app, store, env).lists[a.k];
-  if (!L || a.to < 0 || a.to >= L.n || a.from === a.to) return ok(state, data);
-  if (L.path) return ok(state, setIn(data, L.path, moved(walk(data, L.path), a.from, a.to)));
-  return ok({ ...state, order: { ...state.order, [a.k]: moved(L.order, a.from, a.to) } }, data);
+  if (!L || a.to < 0 || a.to >= L.n || a.pos === a.to) return ok(state, data);
+  if (L.path) return ok(state, setIn(data, L.path, moved(walk(data, L.path), a.pos, a.to)));
+  return ok({ ...state, order: { ...state.order, [a.k]: moved(L.order, a.pos, a.to) } }, data);
 }
 
 // "+ m1": lists with the same number trade rows. The row leaves one list and lands in the other at "at".

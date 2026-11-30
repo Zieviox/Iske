@@ -112,3 +112,12 @@ test('controlled: taps that go somewhere only tell the app; nav sets where it is
   assert.deepEqual(n.state.pops, ['sheet']);
   assert.ok(JSON.stringify(view(s.app, n, env).root.top).includes('Story'));
 });
+
+test('a move carries its start in pos; from stays the source row key', () => {
+  let s = make('# Home\n## @ITEMS L -- m\n### @NAME T', { ITEMS: ['a', 'b', 'c', 'd'].map(NAME => ({ NAME })) });
+  const k = root(s).screen.kids[0].k;
+  s = send(s, { t: 'move', k, pos: 3, to: 0, from: 'row:3' });
+  assert.deepEqual(s.store.data.ITEMS.map(x => x.NAME), ['d', 'a', 'b', 'c']);
+  s = send(s, { t: 'move', k, pos: 1, to: 3, from: 'row:1' });
+  assert.deepEqual(s.store.data.ITEMS.map(x => x.NAME), ['d', 'b', 'c', 'a']);
+});
