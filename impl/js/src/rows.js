@@ -122,9 +122,11 @@ function renderField(n, cx, input, model) {
 // "t -- ml": a box that grows with the text from one line up to "ml N" lines (4 by
 // default, as in Google's Jetchat), then scrolls. "t + sr": M3 search bar. The title
 // is the placeholder in both.
+// With "fl" a growing box is a form field: the title is its label above a filled container.
 function renderTextBox(n, cx, model, variant) {
   const lines = variant === 'grow' ? modOf(n, 'ml').num || 4 : 1;
-  return { t: 'field', k: kOf(n, cx), input: 'text', variant, maxLines: lines, placeholder: labelOf(n, cx),
+  const label = variant === 'grow' && hasMod(n, 'fl') ? labelOf(n, cx) : null;
+  return { t: 'field', k: kOf(n, cx), input: 'text', variant, maxLines: lines, label, placeholder: label ? null : labelOf(n, cx),
     value: model.value ?? '', readOnly: model.readOnly, help: helpOf(n, cx), change: model.change };
 }
 

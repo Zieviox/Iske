@@ -312,3 +312,10 @@ span.txt:not(.mdt){white-space:pre-line}
 /* The chat's reply foot (plain) keeps its own quiet fold row. */
 .screen .plain .item.exh{color:var(--m-on-surface-variant);font-weight:400;margin-top:0;padding-top:0;min-height:calc((32px - var(--dn,0px))*var(--u))}
 .screen .plain .item.exh .chev{color:var(--m-on-surface-variant)}
+
+/* "t -- ml fl": a multi-line form field, filled like the one-line "fl" field (corner 16,
+   surface-container-high), label above, at least 56 high (M3 text field container height),
+   2 primary outline when focused (M3 focus indicator). ml only sets how far it grows. */
+.fld.grow.fill{gap:calc(4px*var(--u));padding:calc(4px*var(--u)) calc(2px*var(--u))}
+.fld.grow.fill .boxscroll{background:var(--m-surface-container-high);border-radius:calc(16px*var(--u));min-height:calc(56px*var(--u));padding:calc(8px*var(--u)) calc(16px*var(--u));box-sizing:border-box}
+.fld.grow.fill .boxscroll:focus-within{outline:calc(2px*var(--u)) solid var(--m-primary)}

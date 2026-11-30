@@ -30,7 +30,7 @@ function plainField(node, D) {
 
 // A box that grows with its text up to maxLines, then scrolls; or an M3 search bar.
 function textBox(node, D) {
-  const attrs = { placeholder: node.placeholder, 'aria-label': node.placeholder, ...described(node) };
+  const attrs = { placeholder: node.placeholder, 'aria-label': node.label || node.placeholder, ...described(node) };
   const props = { value: String(node.value ?? ''), disabled: !!node.readOnly };
   if (node.variant === 'search') {
     return v('label', 'fld sbar', [glyph(D, '🔍', 'sico'), { tag: 'input', attrs: { type: 'text', ...attrs }, props, on: inputOn(node, D) }, helpSpan(node)]);
@@ -42,7 +42,8 @@ function textBox(node, D) {
   const on = inputOn(node, D);
   const input = e => { fitBox(e.target); on.input(e); };
   const area = { tag: 'textarea', attrs: { rows: 1, ...attrs }, props, on: { ...on, input }, after: fitBox };
-  return v('label', 'fld grow', [v('div', 'boxscroll', [area], { style }), helpSpan(node)]);
+  const label = node.label ? t('span', 'lbl', node.label) : null;
+  return v('label', 'fld grow', [label, v('div', 'boxscroll', [area], { style }), helpSpan(node)]);
 }
 
 const drawField = (node, D) => dress(node.variant ? textBox(node, D) : plainField(node, D), node.look);
