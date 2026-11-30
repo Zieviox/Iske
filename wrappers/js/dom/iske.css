@@ -241,7 +241,7 @@ span.txt:not(.mdt){white-space:pre-line}
 .fld.grow{padding:0}
 .fld.grow textarea{width:100%;resize:none;border:0;outline:none;background:transparent;color:var(--m-on-surface);font:inherit;font-size:calc(16px*var(--t));line-height:calc(24px*var(--t));padding:calc(8px*var(--u)) 0;overflow-y:auto;field-sizing:content}
 .fld.grow textarea::placeholder{color:var(--m-on-surface-variant)}
-.exp .exp{margin-left:calc(16px*var(--u))}
+.exp>.exh~*{margin-left:calc(16px*var(--u))}
 .exhtools{display:flex;align-items:center;flex:none}
 .exhtools:empty{display:none}
 .exh{cursor:pointer}

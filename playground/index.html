@@ -303,7 +303,7 @@ span.txt:not(.mdt){white-space:pre-line}
 .fld.grow{padding:0}
 .fld.grow textarea{width:100%;resize:none;border:0;outline:none;background:transparent;color:var(--m-on-surface);font:inherit;font-size:calc(16px*var(--t));line-height:calc(24px*var(--t));padding:calc(8px*var(--u)) 0;overflow-y:auto;field-sizing:content}
 .fld.grow textarea::placeholder{color:var(--m-on-surface-variant)}
-.exp .exp{margin-left:calc(16px*var(--u))}
+.exp>.exh~*{margin-left:calc(16px*var(--u))}
 .exhtools{display:flex;align-items:center;flex:none}
 .exhtools:empty{display:none}
 .exh{cursor:pointer}
@@ -797,7 +797,7 @@ span.CodeMirror-selectedtext { background: none; }
     mod
   ));
 
-  // ../impl/js/src/grammar.js
+  // impl/js/src/grammar.js
   var ROLES = {
     "primary": ["#2457d6", "#aec6ff"],
     "on-primary": ["#ffffff", "#002a77"],
@@ -860,7 +860,7 @@ span.CodeMirror-selectedtext { background: none; }
     "\u22EF": "more_horiz"
   };
 
-  // ../impl/js/src/parse.js
+  // impl/js/src/parse.js
   function tokenize(s) {
     const out = [];
     const re = /"([^"]*)"|'([^']*)'|\S+/g;
@@ -1100,7 +1100,7 @@ span.CodeMirror-selectedtext { background: none; }
     return root.children;
   }
 
-  // ../impl/js/src/colours.js
+  // impl/js/src/colours.js
   var TONES = {
     "X": [40, 80],
     "on-X": [100, 20],
@@ -1180,7 +1180,7 @@ span.CodeMirror-selectedtext { background: none; }
     out.roles[name] = out.main === "light" ? [mine, built] : [built, mine];
   }
 
-  // ../impl/js/src/style.js
+  // impl/js/src/style.js
   function parseStyleLine(t2, i, out, warn2) {
     const [id, ...rest] = t2.split(/\s+/);
     if (id[0] === "@") warn2(`style line ${i + 1}: colours are marked with %, like %${id.slice(1)}`);
@@ -1245,7 +1245,7 @@ span.CodeMirror-selectedtext { background: none; }
     return out;
   }
 
-  // ../impl/js/src/motion.js
+  // impl/js/src/motion.js
   var TIMES = {
     short1: 50,
     short2: 100,
@@ -1335,7 +1335,7 @@ span.CodeMirror-selectedtext { background: none; }
     return { from, to, side, closing: !!closing, time: tm.time / motion.speed, ease: tm.ease };
   }
 
-  // ../impl/js/src/app.js
+  // impl/js/src/app.js
   function lintConds(n, warn2) {
     ["hd", "ht"].forEach((id) => {
       const ms = n.mods.filter((x) => x.id === id && x.src && x.val !== void 0);
@@ -1391,7 +1391,7 @@ span.CodeMirror-selectedtext { background: none; }
   }
   var firstGroup = (app2) => Object.keys(app2.groups)[0] || null;
 
-  // ../impl/js/src/data.js
+  // impl/js/src/data.js
   var hasMod = (n, id) => n.mods.some((m) => m.id === id);
   var modOf = (n, id) => n.mods.find((m) => m.id === id);
   function walk(o, path) {
@@ -1459,7 +1459,7 @@ span.CodeMirror-selectedtext { background: none; }
     return t2.length > 600 || t2.split("\n").length > lines + 2 ? lines : 0;
   }
 
-  // ../impl/js/src/ctx.js
+  // impl/js/src/ctx.js
   var warn = (cx, m) => {
     if (!cx.out.warnings.includes(m)) cx.out.warnings.push(m);
   };
@@ -1524,7 +1524,7 @@ span.CodeMirror-selectedtext { background: none; }
   }
   var R = { render: null };
 
-  // ../impl/js/src/rows.js
+  // impl/js/src/rows.js
   var render = (n, cx) => R.render(n, cx);
   function iconOf(n, cx) {
     const m = modOf(n, "i");
@@ -1696,7 +1696,7 @@ span.CodeMirror-selectedtext { background: none; }
     return { t: "expand", k, label, iconOnly: !!ICONS[label], open, tools, kids: shown, toggle: { t: "open", k, was: open } };
   }
 
-  // ../impl/js/src/lists.js
+  // impl/js/src/lists.js
   var render2 = (n, cx) => R.render(n, cx);
   var idOf = (item, i) => item && typeof item === "object" ? JSON.stringify(item) : item === void 0 ? i : String(item);
   function listItems(n, cx) {
@@ -1811,7 +1811,7 @@ span.CodeMirror-selectedtext { background: none; }
       t: "dropdown",
       k,
       value: p.cur || "",
-      cap: (n.titleRef ? n.title : labelOf(n, cx)) || null,
+      cap: (n.titleRef ? fillRefs(n.title, cx) : labelOf(n, cx)) || null,
       open,
       toggle: { t: "open", k, was: open },
       choices: shown.map((c, i) => ({ k: k + "#" + i, label: c.label, on: c.label === p.cur, act: { ...p.set(c.label), close: k } })),
@@ -1870,7 +1870,7 @@ span.CodeMirror-selectedtext { background: none; }
     return { t: "split", k: kOf(n, cx) + "|split", cells };
   }
 
-  // ../impl/js/src/view.js
+  // impl/js/src/view.js
   var ALIGN = { ac: "center", as: "start", ae: "end" };
   var LOOKS = { pl: "plain", bu: "bubble", cp: "composer" };
   var FOLLOW = { seenUnder: 80, showOver: 60 };
@@ -1931,7 +1931,7 @@ span.CodeMirror-selectedtext { background: none; }
   }
   R.render = render3;
 
-  // ../impl/js/src/screen.js
+  // impl/js/src/screen.js
   var rootCx = (app2, store, dark2, out, key2) => ({
     app: app2,
     data: store.data,
@@ -1975,7 +1975,7 @@ span.CodeMirror-selectedtext { background: none; }
       return {
         t: "panel",
         k: "pop:" + p,
-        title: g.title,
+        title: hasMod(g, "hd") ? "" : g.title,
         kids: kids(g.children, cxp),
         close: { t: "back" },
         motion: { enter: anim.open || "panel", exit: anim.close || "panel" }
@@ -2099,7 +2099,7 @@ span.CodeMirror-selectedtext { background: none; }
     };
   }
 
-  // ../impl/js/src/state.js
+  // impl/js/src/state.js
   function initState(app2) {
     return {
       page: firstGroup(app2),
@@ -2135,7 +2135,9 @@ span.CodeMirror-selectedtext { background: none; }
   }
   var ok = (state, data, effects = []) => ({ state, data, effects });
   var log = (text2) => ({ type: "log", text: text2 });
-  function go(app2, { state, data }, a) {
+  var told = (state, data, a) => ok(state, data, [{ type: "nav", nav: a.nav || { type: "<" }, label: a.label || "", from: a.from || null }]);
+  function go(app2, { state, data }, a, env = {}) {
+    if (env.controlled) return told(state, data, a);
     if (a.nav.type === "<") return back(app2, { state, data });
     const to = (a.nav.to || a.label).toLowerCase();
     const g = app2.groups[to];
@@ -2147,7 +2149,8 @@ span.CodeMirror-selectedtext { background: none; }
     }
     return ok({ ...state, pops: [], stack: [...state.stack, state.page], page: to }, data);
   }
-  function back(app2, { state, data }) {
+  function back(app2, { state, data }, a = {}, env = {}) {
+    if (env.controlled) return told(state, data, { ...a, nav: { type: "<" } });
     if (state.pops.length) return ok({ ...state, pops: state.pops.slice(0, -1) }, data);
     if (!state.stack.length) return ok(state, data);
     return ok({ ...state, page: state.stack[state.stack.length - 1], stack: state.stack.slice(0, -1) }, data);
@@ -2219,7 +2222,7 @@ span.CodeMirror-selectedtext { background: none; }
   function key(app2, store, a, env) {
     const { state, data } = store;
     if (a.combo === "escape" && state.guide) return ok({ ...state, guide: null }, data);
-    if (a.combo === "escape" && state.pops.length) return back(app2, store);
+    if (a.combo === "escape" && (state.pops.length || env.controlled)) return back(app2, store, a, env);
     const hit = view(app2, store, env).keys.find((k) => k.combo === a.combo);
     return hit ? reduce(app2, store, hit.act, env) : ok(state, data);
   }
@@ -2232,7 +2235,22 @@ span.CodeMirror-selectedtext { background: none; }
     const to = f.unseen ? { type: "scroll", k: a.k, row: f.n - f.unseen } : { type: "scroll", k: a.k, to: "end", smooth: true };
     return ok({ ...state, follow: { ...state.follow, [a.k]: { ...f, unseen: 0 } } }, data, [to]);
   }
+  function nav(app2, { state, data }, a) {
+    const has = (p) => !!app2.groups[String(p).toLowerCase()];
+    const low = (list) => (list || []).map((p) => String(p).toLowerCase()).filter(has);
+    const page = a.page && has(a.page) ? a.page.toLowerCase() : state.page;
+    const toast = a.toast && has(a.toast) ? a.toast.toLowerCase() : null;
+    return ok({
+      ...state,
+      page,
+      stack: a.stack ? low(a.stack) : state.stack,
+      pops: low(a.pops),
+      banners: a.banners ? low(a.banners) : state.banners,
+      toast: "toast" in a ? toast : state.toast
+    }, data);
+  }
   var HANDLERS = {
+    nav,
     go,
     back,
     closeNote,
@@ -2264,7 +2282,7 @@ span.CodeMirror-selectedtext { background: none; }
     return h2 ? h2(app2, store, a, env) : ok(store.state, store.data, [log(`unknown action "${a.t}"`)]);
   }
 
-  // ../impl/js/src/act.js
+  // impl/js/src/act.js
   var TAPS = ["go", "run", "press", "set", "pick", "chip", "open", "sel", "selMode", "move", "moveAcross"];
   function blockedByGuide(before, a) {
     const g = before.root.guide;
@@ -2310,7 +2328,7 @@ span.CodeMirror-selectedtext { background: none; }
     return { store: s.store, effects: [...r.effects, ...s.effects] };
   }
 
-  // ../wrappers/js/dom/src/vdom.js
+  // wrappers/js/dom/src/vdom.js
   var v = (tag, cls, kids2, more = {}) => ({ tag, cls, kids: [].concat(kids2 ?? []).filter((x) => x != null && x !== false), ...more });
   var t = (tag, cls, text2, more = {}) => ({ tag, cls, text: text2 == null ? "" : String(text2), ...more });
   function setAttrs(el, now, was = {}) {
@@ -2413,7 +2431,7 @@ span.CodeMirror-selectedtext { background: none; }
     ctx.after.forEach((f) => f());
   }
 
-  // ../wrappers/js/dom/src/draw.js
+  // wrappers/js/dom/src/draw.js
   var dp = (n) => `calc(${n}px * var(--u))`;
   var sp = (n) => `calc(${n}px * var(--t))`;
   var esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -2578,7 +2596,7 @@ span.CodeMirror-selectedtext { background: none; }
   }
   register({ text: drawText, row: drawRow, divider: (n) => t("hr", "divider", "") });
 
-  // ../wrappers/js/dom/src/measure.js
+  // wrappers/js/dom/src/measure.js
   var unit = (el) => +getComputedStyle(el.closest(".phone") || el).getPropertyValue("--u") || 1;
   var phoneOf = (el) => el.closest(".phone") || el.parentElement;
   var byKey = (root, k) => root.querySelector(`[data-k="${CSS.escape(k)}"]`);
@@ -2674,7 +2692,7 @@ span.CodeMirror-selectedtext { background: none; }
     bar._seen = !fits;
   }
 
-  // ../wrappers/js/dom/src/draw-layers.js
+  // wrappers/js/dom/src/draw-layers.js
   function drawBar(node, D) {
     if (!node) return null;
     return v("div", node.center ? "topbar center" : "topbar", [draw(node.row, D)], { key: node.k, after: placeTitle });
@@ -2700,7 +2718,7 @@ span.CodeMirror-selectedtext { background: none; }
     const box = v(
       "div",
       "floatp",
-      [t("div", "fhead", node.title), drawScreen({ k: node.k + "|scr", kids: node.kids }, D, "screen fbody")],
+      [node.title ? t("div", "fhead", node.title) : null, drawScreen({ k: node.k + "|scr", kids: node.kids }, D, "screen fbody")],
       { attrs: { role: "dialog" }, on: { click: (e) => e.stopPropagation() } }
     );
     return v("div", "scrim center", [box], { key: node.k, on: { click: send(D, node.close, node.k) }, motion: scrimMotion(m, D) });
@@ -2787,7 +2805,7 @@ span.CodeMirror-selectedtext { background: none; }
   }
   register({ bar: drawBar });
 
-  // ../wrappers/js/dom/src/input.js
+  // wrappers/js/dom/src/input.js
   function holdGesture(e, ms, fire) {
     const el = e.currentTarget;
     let done = false;
@@ -2886,7 +2904,7 @@ span.CodeMirror-selectedtext { background: none; }
     return Promise.all(anims.map((a) => a.finished.then(() => a.cancel(), () => null)));
   }
 
-  // ../wrappers/js/dom/src/draw-parts.js
+  // wrappers/js/dom/src/draw-parts.js
   var inputOn = (node, D) => ({ input: (e) => D.send({ ...node.change, value: e.target.value }, node.k) });
   function fitBox(f) {
     f.style.height = "auto";
@@ -3080,7 +3098,7 @@ span.CodeMirror-selectedtext { background: none; }
     u: drawU
   });
 
-  // ../wrappers/js/dom/src/mount.js
+  // wrappers/js/dom/src/mount.js
   function setVars(host, app2, env, root) {
     Object.entries(app2.roles).forEach(([k, pair]) => host.style.setProperty("--m-" + k, pair[env.dark ? 1 : 0]));
     host.style.setProperty("--u", app2.sizing.u);
@@ -3150,6 +3168,10 @@ span.CodeMirror-selectedtext { background: none; }
       get store() {
         return m.store;
       },
+      // The last view (its lists, keys, rows by key): what the app reads to map a move back.
+      get last() {
+        return m.last;
+      },
       redraw: () => m.draw(),
       setOpts(o) {
         Object.assign(m.opts, o);
@@ -3167,7 +3189,7 @@ span.CodeMirror-selectedtext { background: none; }
     };
   }
 
-  // src/examples.js
+  // playground/src/examples.js
   var DEF_LAY = `// A reusable piece. Its values come in as $name $on $help.
 # Block $name $on $help
 ## $name x :: $on + $help i@./block
@@ -4078,7 +4100,7 @@ color #ffffff
     ["Guide", GUIDE_LAY, '{ "UI": { "ENTER": false } }']
   ];
 
-  // src/main.js
+  // playground/src/main.js
   var $ = (id) => document.getElementById(id);
   function h(tag, cls, txt) {
     const e = document.createElement(tag);
