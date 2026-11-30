@@ -5,6 +5,7 @@ import { hasMod, modOf } from './data.js';
 import { drawerOf } from './grammar.js';
 import { parseHeading } from './parse.js';
 import { render } from './view.js';
+import { read } from './ctx.js';
 
 const rootCx = (app, store, dark, out, key) => ({ app, data: store.data, state: store.state, dark, out, key,
   scope: { params: {}, itemPath: null }, part: null, inh: null, pick: null, headParts: null, depth: 0 });
@@ -53,15 +54,17 @@ function popNode(p, cx) {
     motion: { enter: anim.open || 'drawer', exit: anim.close || 'drawer', side } };
 }
 
-// "+ ts" toast (M3 snackbar) and "+ bn" banner: the heading is the message, the lines
-// under it its buttons; a tap on a button closes it.
+// "+ ts" toast (M3 snackbar) and "+ bn" banner: the heading is the message (or its data:
+// "# Toast @TEXT + ts" shows TEXT, as a row's label would), the lines under it its buttons;
+// a tap on a button closes it.
 function noteNode(p, cx) {
   const g = cx.app.groups[p];
   const kind = noteKind(g);
   const anim = g.anim || {};
   const nodes = kids(g.children, { ...cx, key: 'note:' + p });
   const isAct = x => x.on && x.on.tap && x.t === 'row';
-  return { t: 'note', k: 'note:' + p, kind, msg: g.title, extra: nodes.filter(x => !isAct(x)),
+  const msg = g.refs && g.refs.length ? String(read(cx, g.refs[0]) ?? '') : g.title;
+  return { t: 'note', k: 'note:' + p, kind, msg, extra: nodes.filter(x => !isAct(x)),
     acts: nodes.filter(isAct), motion: { enter: anim.open || kind, exit: anim.close || kind } };
 }
 

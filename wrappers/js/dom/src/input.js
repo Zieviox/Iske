@@ -12,8 +12,9 @@ export function holdGesture(e, ms, fire) {
 }
 
 // The list of the same group under the pointer. A folder's header counts as its list.
+// Asked of the row's own root, so it also finds rows inside a shadow root.
 function dropTarget(x, y, group, row) {
-  const el = document.elementFromPoint(x, y);
+  const el = row.getRootNode().elementFromPoint(x, y);
   const exh = el && el.closest('.exh');
   const exp = exh && exh.parentElement;
   const host = exp ? (exp.matches('[data-mg]') ? exp : exp.querySelector('[data-mg]')) : el && el.closest('[data-mg]');

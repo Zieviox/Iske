@@ -770,6 +770,7 @@ Iske handles ALL PP UI and UI animation: every screen including the chat screen 
 
 ### A5q. Toast and banner (letters OK'd by Gtex 2026-11-28, built in playground v64)
 - Both are heading mods on a panel, opened with `>>` (or by app code), like `+ d` makes a drawer. Neither dims nor blocks the screen.
+- A toast's or banner's heading can read data like a row's label: `# Toast @TOAST.TEXT + ts` shows TOAST.TEXT (generalizes the heading-is-the-message rule; 2026-11-30).
 - `# Chat deleted + ts` = toast (M3 snackbar, Compose SnackbarTokens): bottom, inverse-surface, corner 4, 48 high, padding 16/14, BodyMedium, buttons LabelLarge in inverse-primary, max 600 wide; one at a time. Time: `ts4` = 4 s; no number = 4 s (SnackbarDuration.Short), or stays until tapped when it has a button (Compose: Indefinite with an action). Motion: scale 0.8 + fade on the fast spring (built-in `toast`).
 - `# Safe mode + bn` = banner: under the top bar, pushes the screen down, stays until a button is tapped. Heading = title, text lines = message, buttons on the right. M3 (Compose) has no banner component, so its look (surface-container-high, divider under, primary text buttons) is ours. Motion: built-in `banner` (y -16 + fade, medium2).
 - A tap on any button in either one runs it and closes it.

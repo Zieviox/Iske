@@ -1251,11 +1251,12 @@
     const anim = g.anim || {};
     const nodes = kids(g.children, { ...cx, key: "note:" + p });
     const isAct = (x) => x.on && x.on.tap && x.t === "row";
+    const msg = g.refs && g.refs.length ? String(read(cx, g.refs[0]) ?? "") : g.title;
     return {
       t: "note",
       k: "note:" + p,
       kind,
-      msg: g.title,
+      msg,
       extra: nodes.filter((x) => !isAct(x)),
       acts: nodes.filter(isAct),
       motion: { enter: anim.open || kind, exit: anim.close || kind }
@@ -1978,7 +1979,7 @@
     }, { capture: true, once: true });
   }
   function dropTarget(x, y, group, row) {
-    const el = document.elementFromPoint(x, y);
+    const el = row.getRootNode().elementFromPoint(x, y);
     const exh = el && el.closest(".exh");
     const exp = exh && exh.parentElement;
     const host = exp ? exp.matches("[data-mg]") ? exp : exp.querySelector("[data-mg]") : el && el.closest("[data-mg]");
