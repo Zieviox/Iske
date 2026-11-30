@@ -19,7 +19,7 @@ const STEPS = [
     lay: '# Home\n## Menu L b\n### Open\n### Share\n## @FRUITS L\n### @NAME T',
     dat: '{\n  "FRUITS": [\n    { "NAME": "Apple" },\n    { "NAME": "Pear" },\n    { "NAME": "Plum" }\n  ]\n}' },
   { title: '-- adds modifiers',
-    text: 'Words after <code>+</code> change how a line works. <code>c</code> pick one, <code>ct</code> as tabs, <code>hd@DATA</code> hide while DATA is set, <code>e</code> fold. A quoted text at the end is the tooltip (hold the line).',
+    text: 'Words after <code>--</code> change how a line works. <code>c</code> pick one, <code>ct</code> as tabs, <code>hd@DATA</code> hide while DATA is set, <code>e</code> fold. A quoted text at the end is the tooltip (hold the line).',
     lay: '# Home\n## Theme L x :: @THEME -- c\n### Light\n### Dark\n## Only in dark mode T -- hd@THEME-Light\n## More -- ec\n### Folded away until you open it. T\n## Save b "Keeps your choice"',
     dat: '{ "THEME": "Light" }' },
   { title: '@function runs app code',

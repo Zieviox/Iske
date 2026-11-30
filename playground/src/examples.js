@@ -2,17 +2,17 @@
 
 const DEF_LAY = `// A reusable piece. Its values come in as $name $on $help.
 # Block $name $on $help
-## $name x :: $on + $help i@./block
+## $name x :: $on -- $help i@./block
 
 # Quick edit
 ## @PROFILE.NAME T | Edit b_pill >> Edit profile
-## @BLOCKS L + m k
+## @BLOCKS L -- m k
 ### Block @NAME @ON @HELP
 ## Add to your message L
-### Text file @text_file "Puts a file's text in the box" + i@./file
+### Text file @text_file "Puts a file's text in the box" -- i@./file
 #### Put its text in the box T
-### Several text files @text_files + i@./files
-### Attach files @attach_files + i@./attach
+### Several text files @text_files -- i@./files
+### Attach files @attach_files -- i@./attach
 ### Settings b12 >
 
 # Edit profile
@@ -21,11 +21,11 @@ const DEF_LAY = `// A reusable piece. Its values come in as $name $on $help.
 ## Cancel <
 
 # Settings
-## Theme L x + c
+## Theme L x -- c
 ### Light
 ### Dark
 ## Volume s :: @VOLUME
-## Advanced L + ec
+## Advanced L -- ec
 ### Show hidden blocks x
 ### Quiet mode x
 ## Back <
@@ -47,47 +47,47 @@ const SET_LAY = `// TRY 1: PP Settings in Iske, from the rewrite code (runtime-s
 // Draft only. Every "??" comment is something Iske can't say yet.
 
 # Settings
-## Plugins > + i@./plugins n@UPDATES
+## Plugins > -- i@./plugins n@UPDATES
 ### Profile blocks and the plugin library T
-## Prompt Library > + i@./prompt
+## Prompt Library > -- i@./prompt
 ### System prompts you keep and link T
 ## -
-## Look > + i@./look
+## Look > -- i@./look
 ### Theme, accent, quick actions T
-## Sites > + i@./sites
+## Sites > -- i@./sites
 ### Pages at once, waiting for replies T
-## Chats and Storage > + i@./storage
+## Chats and Storage > -- i@./storage
 ### Chat folder, move chats, storage check T
-## Git > + i@./retry
+## Git > -- i@./retry
 ### History and backup T
 ## -
-## Credentials > + i@./char
+## Credentials > -- i@./char
 ### API keys, tokens, passwords T
-## Import and Export > + i@./impexp
+## Import and Export > -- i@./impexp
 ### Profiles, prompts, name clashes T
-## Local API > + i@./api
+## Local API > -- i@./api
 ### Address, token, folder T
 ## -
-## Advanced > + i@./adv
+## Advanced > -- i@./adv
 ### Reset, safe mode, logs T
-## Help > + i@./help
+## Help > -- i@./help
 ### Shortcuts, quick start T
 
 # Look
-## Light or dark L x :: @LOOK.MODE + c
+## Light or dark L x :: @LOOK.MODE -- c
 ### As the system
 ### Light
 ### Dark
-## Accent L x :: @LOOK.ACCENT + c
+## Accent L x :: @LOOK.ACCENT -- c
 ### Warm orange
 ### Blue
 ### Green
 ### Rose
 ### Violet
-## Theme @THEMES L x :: @LOOK.THEME + c
+## Theme @THEMES L x :: @LOOK.THEME -- c
 ## UI scale s 60,200 :: @LOOK.SCALE
 ## Text size s 12,24 :: @LOOK.TEXT
-## Quick actions under replies L x :: @LOOK.QUICK_ACTIONS + c
+## Quick actions under replies L x :: @LOOK.QUICK_ACTIONS -- c
 ### Newest reply only
 ### Every reply
 ### Collapsed
@@ -97,7 +97,7 @@ const SET_LAY = `// TRY 1: PP Settings in Iske, from the rewrite code (runtime-s
 ## Back <
 
 # Sites
-## Pages at once s 1,10 :: @SITES.PAGES + st "How many chats can be answered at the same time. More than 5 uses a lot of memory and can look like a bot to the site."
+## Pages at once s 1,10 :: @SITES.PAGES -- st "How many chats can be answered at the same time. More than 5 uses a lot of memory and can look like a bot to the site."
 ## Give up after this long with no activity on the page s 0,60 :: @SITES.IDLE_MIN "In minutes. 0 = no limit."
 ## Give up after this long in total s 0,120 :: @SITES.TOTAL_MIN "In minutes. 0 = no limit."
 ## Back <
@@ -125,7 +125,7 @@ const SET_LAY = `// TRY 1: PP Settings in Iske, from the rewrite code (runtime-s
 ## Back <
 
 # Import and Export
-## Importing a name you already have L x :: @IMPORT.CLASH + c
+## Importing a name you already have L x :: @IMPORT.CLASH -- c
 ### Ask each time
 ### Always keep both
 ### Always replace
@@ -257,18 +257,18 @@ const PLG_LAY = `// TRY 1: PP Plugins screen in Iske, laid out like the wirefram
 ### $sub T
 
 # Plugins | ▷ @plugins_tour | ? @help | ✕ @close
-## Tab L :: @PLUGINS.TAB + ct
+## Tab L :: @PLUGINS.TAB -- ct
 
-### Profile + n@PROFILE_DOT
-#### Editing the active profile · tap to change @PROFILES L :: @PROFILE.NAME + cd
-#### Sent top to bottom @PROFILE.BLOCKS L + m
+### Profile -- n@PROFILE_DOT
+#### Editing the active profile · tap to change @PROFILES L :: @PROFILE.NAME -- cd
+#### Sent top to bottom @PROFILE.BLOCKS L -- m
 ##### Block @NAME @ON @SUB
 
 #### Add a row > Add a block
 ##### System prompts and message plugins T
 
-### Library + n@UPDATE_COUNT
-#### Filter C :: @PLUGINS.FILTER + c
+### Library -- n@UPDATE_COUNT
+#### Filter C :: @PLUGINS.FILTER -- c
 
 ##### All
 ##### AI sites
@@ -276,15 +276,15 @@ const PLG_LAY = `// TRY 1: PP Plugins screen in Iske, laid out like the wirefram
 ##### Themes
 ##### Tools
 
-#### Update all b_prim @update_all + hd@UPDATE_COUNT-0
+#### Update all b_prim @update_all -- hd@UPDATE_COUNT-0
 ##### @UPDATE_TEXT T
 
 #### @INSTALLED L
-##### @NAME > Plugin + n@UPDATE
+##### @NAME > Plugin -- n@UPDATE
 ###### @SUB T
 
 #### Get more @OFFERS L
-##### @NAME @install + i@./get
+##### @NAME @install -- i@./get
 ###### @SUB T
 
 #### @FAILED L
@@ -303,13 +303,13 @@ const PLG_LAY = `// TRY 1: PP Plugins screen in Iske, laid out like the wirefram
 ##### A friend's plugin repository, with a signed catalogue T
 
 #### Install L
-##### Install from a file @plugin_file_install + i@./impexp
+##### Install from a file @plugin_file_install -- i@./impexp
 ###### A plugin's .zip T
 
-##### Install from a link or an AI's answer > Install + i@./plus
+##### Install from a link or an AI's answer > Install -- i@./plus
 
-#### Runtime plugins @RUNTIME L + ec
-##### @NAME > Plugin + n@UPDATE
+#### Runtime plugins @RUNTIME L -- ec
+##### @NAME > Plugin -- n@UPDATE
 ###### @SUB T
 
 # Plugin
@@ -472,7 +472,7 @@ ease emphasized-decelerate
 // Names: on-primary, secondary-container, on-secondary-container,
 //   surface, on-surface, on-surface-variant, surface-container,
 //   surface-container-high, surface-container-highest, outline, outline-variant,
-//   error, on-error, switch-on, switch-knob
+//   error, on-error, toggle-on, toggle-knob
 
 // Styles: "# name", then one prop per line. A blank line ends it.
 //   background, color   a %colour or #hex
@@ -485,7 +485,7 @@ ease emphasized-decelerate
 //   align               start, center or end
 //   ring                a %colour: a round outline (the wireframe's Find button)
 // A style named after a letter styles every line with that letter:
-//   b button, t text field, x switch, s slider, dt date,
+//   b button, t text field, x toggle, s slider, dt date,
 //   T text, I image, L list. An ID (b12, b_danger) adds to it.
 
 
@@ -537,45 +537,45 @@ const CHT_LAY = `// TRY 1: PP Chats drawer in Iske, from the rewrite code (runti
 ## Find U ctrl+k f3 >> Find
 ## The chat screen, not written yet T
 
-# Chats + dfs | ✓ @select | ? @help | ✕ <
+# Chats -- dfs | ✓ @select | ? @help | ✕ <
 
 ## New chat b_prim @chat_new | Folder b @folder_new
 
-## Search chats, #tag t :: @UI.QUERY + sr
+## Search chats, #tag t :: @UI.QUERY -- sr
 
-## @TAGS C :: @UI.QUERY + c
+## @TAGS C :: @UI.QUERY -- c
 
-## Picked + hd@UI.SELECTING-
+## Picked -- hd@UI.SELECTING-
 ### @SEL_TEXT T | Pin @pin_picked | Move >> Move to | Delete b_danger @delete_picked
 
-## Found @FOUND L + hd@UI.QUERY-
-### @NAME > Chat + n@STATUS
+## Found @FOUND L -- hd@UI.QUERY-
+### @NAME > Chat -- n@STATUS
 #### @TAGS_TEXT T
 
-## Pinned @PINNED L + e m1 hd@UI.QUERY
-### @NAME > Chat + n@STATUS ht@CURRENT
+## Pinned @PINNED L -- e m1 hd@UI.QUERY
+### @NAME > Chat -- n@STATUS ht@CURRENT
 #### @TAGS_TEXT T
 #### Unpin U hold @unpin
 #### 📌 U hover @unpin
 
-## @FOLDERS L + m2 hd@UI.QUERY
+## @FOLDERS L -- m2 hd@UI.QUERY
 ### Folder @NAME @CHATS @FOLDERS
 
-## @LOOSE L + m1 hd@UI.QUERY
-### @NAME > Chat + n@STATUS
+## @LOOSE L -- m1 hd@UI.QUERY
+### @NAME > Chat -- n@STATUS
 #### @TAGS_TEXT T
 
 ## On the site… >> On the site
 
-## Settings > + i@./settings ab
+## Settings > -- i@./settings ab
 
 # Folder $name $chats $folders
 // A folder uses itself for its subfolders; it stops where FOLDERS is empty.
-## $name + e | ✎ >> Folder menu
-### $chats L + m1
-#### @NAME > Chat + n@STATUS
+## $name -- e | ✎ >> Folder menu
+### $chats L -- m1
+#### @NAME > Chat -- n@STATUS
 ##### @TAGS_TEXT T
-### $folders L + m2
+### $folders L -- m2
 #### Folder @NAME @CHATS @FOLDERS
 
 # Move to
@@ -669,14 +669,14 @@ const CHT_DAT = `{
 const FND_LAY = `// TRY 1: PP Find in Iske, from the rewrite code (runtime-screen/lists.js find_render,
 // commands.js COMMANDS). The search itself is app code: the layout only shows FIND.
 
-# Find + dfu | ✕ <
+# Find -- dfu | ✕ <
 
-## Find chats and functions t :: @FIND.QUERY + sr
+## Find chats and functions t :: @FIND.QUERY -- sr
 
-## Recent @FIND.RECENT C + hd@FIND.QUERY
+## Recent @FIND.RECENT C -- hd@FIND.QUERY
 ### @NAME @find_run
 
-## Try C + hd@FIND.QUERY
+## Try C -- hd@FIND.QUERY
 ### model @find_try
 ### profile @find_try
 ### plugin @find_try
@@ -684,20 +684,20 @@ const FND_LAY = `// TRY 1: PP Find in Iske, from the rewrite code (runtime-scree
 ### export @find_try
 ### folder @find_try
 
-## In messages too: quotes for a phrase, #tag, in:folder, is:you T_hint + hd@FIND.QUERY
+## In messages too: quotes for a phrase, #tag, in:folder, is:you T_hint -- hd@FIND.QUERY
 
-## Chats @FIND.CHATS L + hd@FIND.CHATS-
+## Chats @FIND.CHATS L -- hd@FIND.CHATS-
 ### @NAME > Chat
 
-## Functions @FIND.FUNCTIONS L + hd@FIND.FUNCTIONS-
-### @NAME @find_run | @KEY T_hint + ae
+## Functions @FIND.FUNCTIONS L -- hd@FIND.FUNCTIONS-
+### @NAME @find_run | @KEY T_hint -- ae
 #### @PLACE T
 
-## Settings @FIND.SETTINGS L + hd@FIND.SETTINGS-
+## Settings @FIND.SETTINGS L -- hd@FIND.SETTINGS-
 ### @NAME @find_run
 #### @PLACE T
 
-## Messages @FIND.MESSAGES L + hd@FIND.MESSAGES-
+## Messages @FIND.MESSAGES L -- hd@FIND.MESSAGES-
 ### @NAME > Chat
 #### @SNIPPET T
 `;
@@ -723,7 +723,7 @@ const PP_DAT = JSON.stringify({ ...JSON.parse(SET_DAT), ...JSON.parse(PLG_DAT) }
 // The whole PP app in one layout: the chat screen, ☰ opens Chats, Quick edit is a
 // bottom drawer, Settings holds Plugins. Built from the examples below.
 const QE_LAY = DEF_LAY.replace('# Block $name', '# Quick row $name').replace('### Block @NAME', '### Quick row @NAME')
-  .replace('# Quick edit\n', '# Quick edit + d\n').replace(/\n# Settings\n[\s\S]*$/, '\n');
+  .replace('# Quick edit\n', '# Quick edit -- d\n').replace(/\n# Settings\n[\s\S]*$/, '\n');
 // [name, layout, data, screen it opens on (reached from the first screen)]
 // TRY: toast ("+ ts", M3 snackbar) and banner ("+ bn"), opened with >> like a panel.
 const NOTE_LAY = `# Home
@@ -732,13 +732,13 @@ const NOTE_LAY = `# Home
 ## Safe mode >> Safe mode
 
 // No number: 4 s, or until tapped when it has a button. ts2 = 2 seconds.
-# Chat deleted + ts
+# Chat deleted -- ts
 ## Undo @undo
 
-# Saved + ts2
+# Saved -- ts2
 
 // Banner: the heading is the title, text lines are the message, buttons go on the right.
-# Safe mode + bn
+# Safe mode -- bn
 ## Plugins are off. Turn them on to use site plugins again. T
 ## Turn on @safe_off
 `;
@@ -757,7 +757,7 @@ const GUIDE_LAY = `# Home
 ## Enter sends x :: @UI.ENTER "Shift+Enter makes a new line"
 ## Text size s
 
-# Quick start + gd
+# Quick start -- gd
 ## Welcome "A short tour of the main parts."
 ## Site > Home
 ## Enter sends > Settings "Turn this on to send with the Enter key."
@@ -766,7 +766,7 @@ const GUIDE_LAY = `# Home
 `;
 
 // TRY 2: PP chat screen (try-chat.layout): plain list, bubbles, composer, Markdown.
-const CHAT_LAY = "// TRY 2: PP chat screen and message bar in Iske, from ui-redesign/SPEC.md (Header, Replies,\n// Message bar, Long messages, Versions and branches). Chat looks (pl, bu, cp, ml) are TRY.\n// Every \"??\" comment is something Iske can't say yet.\n\n# Chat + hd | ☰ > Chats + bd@UNREAD | @TITLE T >> Chat sheet | @SITE_PILL C_pill >> Site menu + bd@SITE_STATE bd@SITE_UPDATE | 🔍 b_find > Find | ? @help\n## Find U ctrl+k f3 >> Find\n\n// \"ab\" on a list: it follows new messages only when you are at the bottom;\n// scrolled up, a \"Jump to latest\" pill shows (\"N new\" when messages came in).\n## @MESSAGES L + pl ab\n\n// Your message: a bubble on the right.\n// Long ones (over 8 lines / 600 chars) show 6 lines fading out + \"Show more\" (ec).\n### You + hd@ROLE-reply\n#### @TEXT T + bu ec\n#### ◂ @branch_prev + hd@BRANCH_TEXT- | @BRANCH_TEXT T | ▸ @branch_next + hd@BRANCH_TEXT-\n#### Copy @copy | Edit @edit\n\n// A reply: plain full-width Markdown.\n### @SITE + hd@ROLE-user\n#### @TEXT T\n#### @FOOT_TEXT + ec\n##### @THINKING T\n##### Sent with @SENT_WITH C\n##### Show the full text >> Full text\n// The foot is ONE row (wireframe): actions toggle, version arrows, time.\n// Opened: the actions, this reply's tags, then the chat's tags muted (C_muted).\n#### ⋯ + ec | ◂ @version_prev + hd@VERSION_TEXT- | @VERSION_TEXT T | ▸ @version_next + hd@VERSION_TEXT- | @TIME T_hint\n##### Copy @copy | Quote @quote | Send again @send_again | Select text @select_text\n##### @OWN_TAGS C\n##### @CHAT_TAGS C_muted \"From the chat tags\"\n##### Add tag @tag_add\n\n// Message bar, stuck to the bottom: the box grows to 6 lines, its buttons sit under it.\n## Bar + ab cp\n### Message t :: @DRAFT + ml6\n### ⊕ > Quick edit | ⤢ @bigger | ▷ @send + hd@REPLYING | ■ @stop + hd@REPLYING-\n### Bigger U ctrl+e @bigger\n### Send U ctrl+enter @send\n\n// A reply finishing in another chat: a toast, tap to go there.\n# Reply ready + ts\n## Open @open_ready\n\n# Chat sheet\n// Wireframe \"Chat\" sheet: the name row opens Rename, then tags, Actions,\n// Versions and branches, History.\n## @TITLE >> Rename\n### Rename T\n## Tags @TAGS C\n## Actions\n### Copy the whole chat @copy_chat\n### Share or export… @share\n### Pin to top x :: @CHAT.PINNED\n### Move to folder… > Move to\n#### @CHAT.FOLDER_TEXT T\n### Sub-chats > Sub-chats\n## Versions and branches\n### Switch with the arrows @versions_help\n#### Send again keeps the old reply. Edit and resend branches the chat from that message. T\n## History\n### @CHAT.SAVED_TEXT > History\n\n# Rename\n## Name t :: @CHAT.NAME_EDIT\n## Cancel < | Save @rename_save + ae\n\n# Move to\n## @MOVE_TO L x :: @CHAT.FOLDER + c\n## New folder… @folder_new\n\n# Sub-chats\n## New sub-chat here @subchat_new\n## @CHAT.SUBCHATS L\n### @NAME @subchat_open\n#### @SUB T\n\n// This chat's saved versions (git commits).\n# History\n## @CHAT.COMMITS L\n### @NAME @commit_open\n#### @TIME T\n\n// What was really sent for one reply (profile rows + your message).\n# Full text\n## @FULL_TEXT T + nm\n## Copy @copy_full | Close <\n\n# Site menu\n## @SITE_LIST L x :: @CHAT.SITE + c\n### @NAME\n## Open the site page > Site view\n\n// Site view (PP SPEC \"Site view\" + app siteview.js): one tab per site page with its\n// state dot, the address bar, reload, and what the page is linked to.\n# Site view + hd | @SV.TITLE T | @SV.PILL C_pill >> Site menu\n## @PAGES L x :: @SV.PAGE + ct | ⊕ @new_tab\n### @NAME + bd@STATE | ✕ @close_tab + hd@LINKED-\n## Address t :: @SV.URL | ↻ @reload\n## @SV.LINK_TEXT T + hd@SV.LINKED- | Open chat b @open_chat + hd@SV.LINKED-\n## Import this chat b_prim @import_page + hd@SV.LINKED\n## The site page shows here. T_hint\n";
+const CHAT_LAY = "// TRY 2: PP chat screen and message bar in Iske, from ui-redesign/SPEC.md (Header, Replies,\n// Message bar, Long messages, Versions and branches). Chat looks (pl, bu, cp, ml) are TRY.\n// Every \"??\" comment is something Iske can't say yet.\n\n# Chat -- hd | ☰ > Chats -- bd@UNREAD | @TITLE T >> Chat sheet | @SITE_PILL C_pill >> Site menu -- bd@SITE_STATE bd@SITE_UPDATE | 🔍 b_find > Find | ? @help\n## Find U ctrl+k f3 >> Find\n\n// \"ab\" on a list: it follows new messages only when you are at the bottom;\n// scrolled up, a \"Jump to latest\" pill shows (\"N new\" when messages came in).\n## @MESSAGES L -- pl ab\n\n// Your message: a bubble on the right.\n// Long ones (over 8 lines / 600 chars) show 6 lines fading out + \"Show more\" (ec).\n### You -- hd@ROLE-reply\n#### @TEXT T -- bu ec\n#### ◂ @branch_prev -- hd@BRANCH_TEXT- | @BRANCH_TEXT T | ▸ @branch_next -- hd@BRANCH_TEXT-\n#### Copy @copy | Edit @edit\n\n// A reply: plain full-width Markdown.\n### @SITE -- hd@ROLE-user\n#### @TEXT T\n#### @FOOT_TEXT -- ec\n##### @THINKING T\n##### Sent with @SENT_WITH C\n##### Show the full text >> Full text\n// The foot is ONE row (wireframe): actions toggle, version arrows, time.\n// Opened: the actions, this reply's tags, then the chat's tags muted (C_muted).\n#### ⋯ -- ec | ◂ @version_prev -- hd@VERSION_TEXT- | @VERSION_TEXT T | ▸ @version_next -- hd@VERSION_TEXT- | @TIME T_hint\n##### Copy @copy | Quote @quote | Send again @send_again | Select text @select_text\n##### @OWN_TAGS C\n##### @CHAT_TAGS C_muted \"From the chat tags\"\n##### Add tag @tag_add\n\n// Message bar, stuck to the bottom: the box grows to 6 lines, its buttons sit under it.\n## Bar -- ab cp\n### Message t :: @DRAFT -- ml6\n### ⊕ > Quick edit | ⤢ @bigger | ▷ @send -- hd@REPLYING | ■ @stop -- hd@REPLYING-\n### Bigger U ctrl+e @bigger\n### Send U ctrl+enter @send\n\n// A reply finishing in another chat: a toast, tap to go there.\n# Reply ready -- ts\n## Open @open_ready\n\n# Chat sheet\n// Wireframe \"Chat\" sheet: the name row opens Rename, then tags, Actions,\n// Versions and branches, History.\n## @TITLE >> Rename\n### Rename T\n## Tags @TAGS C\n## Actions\n### Copy the whole chat @copy_chat\n### Share or export… @share\n### Pin to top x :: @CHAT.PINNED\n### Move to folder… > Move to\n#### @CHAT.FOLDER_TEXT T\n### Sub-chats > Sub-chats\n## Versions and branches\n### Switch with the arrows @versions_help\n#### Send again keeps the old reply. Edit and resend branches the chat from that message. T\n## History\n### @CHAT.SAVED_TEXT > History\n\n# Rename\n## Name t :: @CHAT.NAME_EDIT\n## Cancel < | Save @rename_save -- ae\n\n# Move to\n## @MOVE_TO L x :: @CHAT.FOLDER -- c\n## New folder… @folder_new\n\n# Sub-chats\n## New sub-chat here @subchat_new\n## @CHAT.SUBCHATS L\n### @NAME @subchat_open\n#### @SUB T\n\n// This chat's saved versions (git commits).\n# History\n## @CHAT.COMMITS L\n### @NAME @commit_open\n#### @TIME T\n\n// What was really sent for one reply (profile rows + your message).\n# Full text\n## @FULL_TEXT T -- nm\n## Copy @copy_full | Close <\n\n# Site menu\n## @SITE_LIST L x :: @CHAT.SITE -- c\n### @NAME\n## Open the site page > Site view\n\n// Site view (PP SPEC \"Site view\" + app siteview.js): one tab per site page with its\n// state dot, the address bar, reload, and what the page is linked to.\n# Site view -- hd | @SV.TITLE T | @SV.PILL C_pill >> Site menu\n## @PAGES L x :: @SV.PAGE -- ct | ⊕ @new_tab\n### @NAME -- bd@STATE | ✕ @close_tab -- hd@LINKED-\n## Address t :: @SV.URL | ↻ @reload\n## @SV.LINK_TEXT T -- hd@SV.LINKED- | Open chat b @open_chat -- hd@SV.LINKED-\n## Import this chat b_prim @import_page -- hd@SV.LINKED\n## The site page shows here. T_hint\n";
 const CHAT_DAT = "{\n  \"TITLE\": \"Harbour story\",\n  \"SITE_PILL\": [\n    \"DeepSeek · V3 ⌄\"\n  ],\n  \"SITE_STATE\": \"ready\",\n  \"SITE_UPDATE\": true,\n  \"UNREAD\": true,\n  \"DRAFT\": \"\",\n  \"REPLYING\": false,\n  \"CHAT\": {\n    \"PINNED\": true,\n    \"SITE\": \"DeepSeek\",\n    \"NAME_EDIT\": \"Harbour story\",\n    \"FOLDER\": \"Top level (no folder)\",\n    \"FOLDER_TEXT\": \"Top level\",\n    \"SAVED_TEXT\": \"Saved 02:21 · 4 messages\",\n    \"SUBCHATS\": [\n      {\n        \"NAME\": \"Door lore\",\n        \"SUB\": \"3 messages\"\n      }\n    ],\n    \"COMMITS\": [\n      {\n        \"NAME\": \"reply: Frost held the ropes\",\n        \"TIME\": \"02:21\"\n      },\n      {\n        \"NAME\": \"you: Make it colder\",\n        \"TIME\": \"02:20\"\n      },\n      {\n        \"NAME\": \"seed Harbour story\",\n        \"TIME\": \"02:14\"\n      }\n    ]\n  },\n  \"TAGS\": [\n    \"#story\",\n    \"#draft\"\n  ],\n  \"SITE_LIST\": [\n    {\n      \"NAME\": \"DeepSeek\"\n    },\n    {\n      \"NAME\": \"Qwen\"\n    }\n  ],\n  \"MESSAGES\": [\n    {\n      \"ROLE\": \"user\",\n      \"TEXT\": \"Write the opening of a harbour story at dawn.\",\n      \"BRANCH_TEXT\": \"\"\n    },\n    {\n      \"ROLE\": \"reply\",\n      \"SITE\": \"DeepSeek\",\n      \"TEXT\": \"## Dawn\\nThe harbour woke **slowly**, gulls first, then the ropes.\\n\\n- fog on the water\\n- a bell, *twice*\\n\\n> Nobody sails before the bell.\\n\\nUse `ROPE_LEN` here:\\n```\\nrope = 40 m\\n```\",\n      \"FOOT_TEXT\": \"Thought for 4 s · sent with 3\",\n      \"THINKING\": \"Set the mood with sound before sight.\",\n      \"SENT_WITH\": [\n        \"Master prompt\",\n        \"Story & Prose\",\n        \"Your message\"\n      ],\n      \"VERSION_TEXT\": \"2/3\",\n      \"TIME\": \"02:16\",\n      \"OWN_TAGS\": [\n        \"#draft\"\n      ],\n      \"CHAT_TAGS\": [\n        \"#story\",\n        \"#rp\"\n      ]\n    },\n    {\n      \"ROLE\": \"user\",\n      \"TEXT\": \"Make it colder. Here are my notes for this part:\\n1. Frost on the ropes\\n2. Breath that hangs in the air\\n3. The bell sounds dull\\n4. Ice at the edge of the slipway\\n5. Gulls stay quiet\\n6. The harbourmaster wears two coats\\n7. Nets frozen stiff\\n8. A child counts the boats\\n9. Smoke from one chimney only\\n10. Keep it under 300 words\",\n      \"BRANCH_TEXT\": \"Branch 2/2\"\n    },\n    {\n      \"ROLE\": \"reply\",\n      \"SITE\": \"DeepSeek\",\n      \"TEXT\": \"Frost held the ropes stiff as iron.\",\n      \"FOOT_TEXT\": \"Thought for 2 s · sent with 3\",\n      \"THINKING\": \"Cold through touch.\",\n      \"SENT_WITH\": [\n        \"Master prompt\",\n        \"Your message\"\n      ],\n      \"VERSION_TEXT\": \"\",\n      \"TIME\": \"02:21\",\n      \"OWN_TAGS\": [],\n      \"CHAT_TAGS\": [\n        \"#story\",\n        \"#rp\"\n      ]\n    }\n  ],\n  \"PAGES\": [\n    {\n      \"NAME\": \"Harbour story\",\n      \"STATE\": \"busy\",\n      \"LINKED\": true\n    },\n    {\n      \"NAME\": \"Plot knots\",\n      \"STATE\": \"ready\",\n      \"LINKED\": true\n    },\n    {\n      \"NAME\": \"chat.deepseek.com\",\n      \"STATE\": \"idle\",\n      \"LINKED\": false\n    }\n  ],\n  \"SV\": {\n    \"PAGE\": \"Harbour story\",\n    \"URL\": \"https://chat.deepseek.com/a/chat/s/1f3c\",\n    \"LINKED\": \"Harbour story\",\n    \"TITLE\": \"AI page · DeepSeek\",\n    \"PILL\": [\n      \"Profile and site\"\n    ],\n    \"LINK_TEXT\": \"Linked to chat: Harbour story\"\n  },\n  \"MOVE_TO\": [\n    \"Top level (no folder)\",\n    \"Worlds\",\n    \"Drafts\"\n  ],\n  \"FULL_TEXT\": \"[Master prompt]\\nYou are a careful story editor.\\n\\n[Story & Prose]\\nWrite vivid, concrete prose. Keep the user's voice.\\n\\n[Your message]\\nWrite the opening of a harbour story at dawn.\"\n}\n";
 // The chat block of the Chats example is swapped for the real chat screen (TRY 2).
 const CHAT_BODY = CHAT_LAY.replace(/^(\/\/.*\n)+\n/, '');
@@ -776,7 +776,7 @@ const APP_LAY = CHT_LAY.replace(/\n# Settings\n## Not written yet T\n## Back <\n
   + '\n' + QE_LAY + '\n' + FND_LAY.replace(/^\/\/.*\n/gm, '') + '\n' + PP_LAY;
 const APP_DAT = JSON.stringify({ ...JSON.parse(CHAT_DAT), ...JSON.parse(DEF_DAT), ...JSON.parse(PP_DAT), ...JSON.parse(CHT_DAT), ...JSON.parse(FND_DAT) }, null, 2);
 
-const WELCOME_LAY = "// TRY 1: PP first launch, from ui-redesign/SPEC.md \"Welcome and log in\". Not tested, up for refinement.\n// Full screen. Log in happens inside the real site view; a card there says when PP sees you are in.\n\n# Welcome + hd\n## PromptPipe T + ac\n## Your prompts, your sites, one place. T_hint + ac\n## Use the AI chat sites you already have, with your own prompts and profiles. T\n## Start b_prim > Pick a site\n\n# Pick a site\n## Which chat site do you want to use? T\n## @SITES L x :: @PICKED + c\n### @NAME\n## Next b_prim > Log in + hd@PICKED-\n## Later @skip_login\n\n# Log in\n## @PICKED_TEXT T + bd@LOGIN_STATE\n## PromptPipe has no AI of its own. It uses the chat site for you, like you would. T\n## How it works\n### 1. Tap Open site. T\n### 2. Log in like normal. T\n### 3. Come back here. T\n## Open site b_prim @open_login > Site view\n## Good to know + ec\n### You log in on the site's own page, not in a PromptPipe form. T\n### Use an account you can afford to lose. T\n### Sites may limit automated use. T\n## I am logged in @mark_logged_in\n## Later @skip_login\n\n// The site's own page, with a card at the bottom while you log in.\n# Site view + hd | @SV.TITLE T\n## @PAGES L x :: @SV.PAGE + ct\n### @NAME + bd@STATE\n## Address t :: @SV.URL | ↻ @reload\n## The site page shows here. T_hint\n## Logging in + ab hd@LOGGED_IN\n### Log in like normal. PromptPipe tells you when it sees you are in. T\n### I am logged in @mark_logged_in\n## Logged in + ab hd@LOGGED_IN-\n### Logged in. I can see the chat box. T\n### Done @done_login\n";
+const WELCOME_LAY = "// TRY 1: PP first launch, from ui-redesign/SPEC.md \"Welcome and log in\". Not tested, up for refinement.\n// Full screen. Log in happens inside the real site view; a card there says when PP sees you are in.\n\n# Welcome -- hd\n## PromptPipe T -- ac\n## Your prompts, your sites, one place. T_hint -- ac\n## Use the AI chat sites you already have, with your own prompts and profiles. T\n## Start b_prim > Pick a site\n\n# Pick a site\n## Which chat site do you want to use? T\n## @SITES L x :: @PICKED -- c\n### @NAME\n## Next b_prim > Log in -- hd@PICKED-\n## Later @skip_login\n\n# Log in\n## @PICKED_TEXT T -- bd@LOGIN_STATE\n## PromptPipe has no AI of its own. It uses the chat site for you, like you would. T\n## How it works\n### 1. Tap Open site. T\n### 2. Log in like normal. T\n### 3. Come back here. T\n## Open site b_prim @open_login > Site view\n## Good to know -- ec\n### You log in on the site's own page, not in a PromptPipe form. T\n### Use an account you can afford to lose. T\n### Sites may limit automated use. T\n## I am logged in @mark_logged_in\n## Later @skip_login\n\n// The site's own page, with a card at the bottom while you log in.\n# Site view -- hd | @SV.TITLE T\n## @PAGES L x :: @SV.PAGE -- ct\n### @NAME -- bd@STATE\n## Address t :: @SV.URL | ↻ @reload\n## The site page shows here. T_hint\n## Logging in -- ab hd@LOGGED_IN\n### Log in like normal. PromptPipe tells you when it sees you are in. T\n### I am logged in @mark_logged_in\n## Logged in -- ab hd@LOGGED_IN-\n### Logged in. I can see the chat box. T\n### Done @done_login\n";
 const WELCOME_DAT = "{\n  \"SITES\": [\n    { \"NAME\": \"Qwen Chat\", \"NOTE\": \"Free, works without a phone number\" },\n    { \"NAME\": \"DeepSeek\", \"NOTE\": \"Free, good at long writing\" }\n  ],\n  \"PICKED\": \"DeepSeek\",\n  \"PICKED_TEXT\": \"DeepSeek: not logged in\",\n  \"LOGIN_STATE\": \"off\",\n  \"LOGGED_IN\": false,\n  \"PAGES\": [{ \"NAME\": \"Log in · DeepSeek\", \"STATE\": \"busy\" }],\n  \"SV\": { \"PAGE\": \"Log in · DeepSeek\", \"URL\": \"https://chat.deepseek.com/sign_in\", \"TITLE\": \"Log in · DeepSeek\" }\n}\n";
 
 const EXAMPLES = [

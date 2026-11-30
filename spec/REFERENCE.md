@@ -6,7 +6,7 @@ Only what Gtex confirmed, plus items marked *to try*. Full rules: `SPEC.md`.
 
 ```
 # Group                      a group (one # per level); first top-level group = start screen
-## Title letters -- modifiers title first, then letters, then modifiers after `--` (`+` is the old spelling; a keyboard's — or – counts when only modifiers follow)
+## Title letters -- modifiers title first, then letters, then modifiers after `--` (a keyboard's — or – counts when only modifiers follow)
 // comment                   ignored
 ```
 
@@ -34,8 +34,8 @@ Only what Gtex confirmed, plus items marked *to try*. Full rules: `SPEC.md`.
 
 | Syntax | Meaning |
 |---|---|
-| `Title >` | switch to the group with the same name |
-| `Title > Group` | switch to Group |
+| `Title >` | go to the group with the same name |
+| `Title > Group` | go to Group |
 | `Title >>` / `Title >> Group` | pop the group up |
 | `Title <` | go back |
 | `Title @function` | run a function (lowercase, one word, no spaces) |

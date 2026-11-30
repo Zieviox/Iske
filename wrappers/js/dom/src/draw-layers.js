@@ -87,7 +87,7 @@ function drawGuide(node, D) {
   return [spot, card];
 }
 
-// One pill per list that keeps to its end ("L + ab"), placed over that list's screen.
+// One pill per list that keeps to its end ("L -- ab"), placed over that list's screen.
 function jumpPills(D) {
   return D.follows.map(f => t('button', f.unseen ? 'jump new' : 'jump', f.label,
     { key: 'jump:' + f.k, attrs: { 'data-for': f.k }, props: { hidden: true }, on: { click: send(D, f.jump, f.k) },

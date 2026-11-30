@@ -15,14 +15,14 @@ Words: component, variant, props, children, id. No invented terms.
 
 **Rule from Gtex: only what he confirms is official.** Everything else here is a proposal for testing. Status tags: **[CONFIRMED]** said or agreed by Gtex, **[PROPOSED]** my wording or guess, not yet confirmed.
 
-## A0. Syntax at a glance (as of 2026-11-25; only Gtex-confirmed items, see sections below)
+## A0. Syntax at a glance (as of 2026-11-30; only Gtex-confirmed items, see sections below)
 ```
 # Group                        group (one # per level)
-Title letters + modifiers      line shape, title first
+Title letters -- modifiers     line shape, title first
 L T I                          structure: list (direction option), text, image
 b t x s d                      inputs: button, text field, toggle, slider, date
 b12  b_black                   style by ID from the style sheet
-Title >  or  Title > Group     switch to a group (arrow = button)
+Title >  or  Title > Group     go to a group (arrow = button)
 Title >>  or  Title >> Group    pop up the group
 Title <                        go back
 Title @function                run a function (lowercase, one word)
@@ -30,9 +30,9 @@ Title @function                run a function (lowercase, one word)
 @./file                        file path
 @NAME x : @ON                  control writes into data;  :: two ways;  plain = read only
 "help text"                    quoted text at the END of the line = help ('...' fallback)
-+ x y z                        modifiers, separated by spaces
+-- x y z                       modifiers, separated by spaces
   c  pick one (on a toggle list)      m  move rows (letter proposed)
-  k  select mode                      p  panel (closable, open);  pc  starts closed
+  k  select mode                      e  expandable (open);  ec  starts closed
   i  icon or image, source after @: i@./file
 $name                          value passed into a reusable composite (declared on its heading line)
 #### text T                    a second line is just a text child
@@ -46,11 +46,11 @@ $name                          value passed into a reusable composite (declared 
 ## A2. Line shape [PROPOSED: Gtex corrected my wrong order, title first matches the baseline]
 Title first, then markers: `Delete b >> Confirm`. Never `b Delete`.
 
-## A3. Navigation and pop-up [CONFIRMED: `>` switch, `>>` pop up, arrow marks a button, `b` stays elsewhere. PROPOSED: dropping old `Confirm b` auto-navigation]
+## A3. Navigation and pop-up [CONFIRMED: `>` go to, `>>` pop up, arrow marks a button, `b` stays elsewhere. PROPOSED: dropping old `Confirm b` auto-navigation]
 | Syntax | Meaning |
 |---|---|
-| `Confirm >` | button, switches to group Confirm (name matches) |
-| `Delete > Confirm` | button, switches to group Confirm (name differs) |
+| `Confirm >` | button, goes to group Confirm (name matches) |
+| `Delete > Confirm` | button, goes to group Confirm (name differs) |
 | `Confirm >>` | button, opens group Confirm as a pop-up instead of switching |
 | `Delete >> Confirm` | same, name differs |
 | `Title <` | back |
@@ -73,7 +73,7 @@ Title first, then markers: `Delete b >> Confirm`. Never `b Delete`.
 - `L` takes a direction option: down, across, or both (both = grid). `R` goes away. Spelling: later.
 - Scroll or fit is an option on every element. Spelling: later.
 - A choice is a list of toggles with the modifier `c` ("pick one"). `c` no longer is an input. Without `c`, pick many.
-- Order on the line matters: input letters after `L` pass down to the children, letters before (or without) `L` apply to the line itself. Modifiers are after `+` (A4f, A4m).
+- Order on the line matters: input letters after `L` pass down to the children, letters before (or without) `L` apply to the line itself. Modifiers are after `--` (A4f, A4m).
 
 ```
 ## Theme L x -- c
@@ -105,14 +105,13 @@ Auto-detect is to be tried and refined in use.
 ## A4e. Style on a letter [CONFIRMED by Gtex 2026-11-25]
 A style from the style sheet goes on the letter by its ID: `b12` (style 12) or `b_black` (style named black). The colon forms (`b:12`, `b:accent`) are dropped, but kept in Parked ideas in case R&D needs them.
 
-## A4f. Modifiers after a separator [CONFIRMED by Gtex 2026-11-25; separator is now `+`, see A4m]
+## A4f. Modifiers after a marker [CONFIRMED by Gtex 2026-11-25; the marker is `--`, see A4m]
 - Line shape: `title letters -- modifiers`. The modifiers apply to the whole line, not to one letter.
-- Several modifiers are separated by spaces: `-- m k`. A modifier can have more than one letter and can be a sub modifier of another: `pc` = panel, default closed. (Revised 2026-11-25: replaces "written together", `/ mc` (old).)
-- `:` is NOT used for modifiers any more. Gtex reserved `:` for a return type (meaning to be defined). Earlier drafts used `x:c` and then ` : m`; both superseded.
+- Several modifiers are separated by spaces: `-- m k`. A modifier can have more than one letter and can be a sub modifier of another: `ec` = expandable, default closed.
+- `:` is reserved for a return type (meaning to be defined), not for modifiers.
 - Modifier letters are lowercase. Each letter means one thing only.
 - The letter `m` for "move" (drag to reorder) is only PROPOSED. Gtex wants a meaningful letter; not yet confirmed.
 - The title can be data, so nothing is typed: `@BLOCKS L -- m` (see A4d).
-- Gtex's reply was a bare "/" to the options `+`, `|`, `/`; read as choosing `/`.
 
 ```
 ## @BLOCKS L -- m
@@ -164,7 +163,7 @@ A second line is just a text child. No new syntax. How it is drawn (smaller, qui
 ```
 
 ## A4k. Icon or image on a line [CONFIRMED by Gtex 2026-11-25]
-- Names always come first on the line. An icon or image is a modifier (after `+`), and its source is given with `@`. The format after `@` decides what it is: `@clear_cache` function, `@NAME` data, `@./file` file path.
+- Names always come first on the line. An icon or image is a modifier (after `--`), and its source is given with `@`. The format after `@` decides what it is: `@clear_cache` function, `@NAME` data, `@./file` file path.
 - The modifier letter `i` means "icon or image" ("Can be icon or image so I guess yeah"). Note it sits next to capital `I` (image structure); to be watched in use.
 
 ```
@@ -172,12 +171,10 @@ A second line is just a text child. No new syntax. How it is drawn (smaller, qui
 ### @NAME x :: @ON -- i@ICON
 ```
 
-## A4l. Panel and fold [CONFIRMED to try by Gtex 2026-11-25 ("I guess we can try that")] [SUPERSEDED 2026-11-25: p/pc -> e/ec, see A5m]
+## A4l. Fold and select [CONFIRMED by Gtex 2026-11-25]
 - Fold and select are modifiers, not new components.
-- A panel is closable by default and open as its default state.
-- `p` = panel modifier: `## Advanced L -- p`. Letter to be tried in use.
-- `k` = select mode ("pick many rows, then act") on a list, e.g. `@BLOCKS L -- m k`. Gtex: "Ok". `s` is taken by slider, so `k`.
-- `pc` = panel, default closed (sub modifier of `p`). [CONFIRMED by Gtex]
+- Fold: `e` (M3 expandable list item, open by default), `ec` starts closed. See A5m.
+- `k` = select mode ("pick many rows, then act") on a list, e.g. `@BLOCKS L -- m k`. `s` is taken by slider, so `k`.
 
 ## A5. Open items
 1. Meaning of "no hard coded common systems" (A1.3). Ask before relying on it.
@@ -191,8 +188,8 @@ A second line is just a text child. No new syntax. How it is drawn (smaller, qui
 9. Still missing from the PP list: toast, banner, drawer, the "?" and spotlight layers, badges, status dots, tags (B3).
 10. Prism's question list, B6: scope (every screen except chat and message bar?), plugins drawing their own sheets, tap with command and data, where it lives and how it is tested, and whether every element carries `id`, `help`, `shortcut`.
 
-## A4m. Modifier separator is `+` [CONFIRMED by Gtex 2026-11-25]
-Replaces `/` (it clashed with file paths like `i@./plugins`). One `+` per line, before all modifiers: `## Plugins > -- i@./plugins n@UPDATES`. The old `/` form is history only.
+## A4m. Modifier marker is `--` [CONFIRMED by Gtex 2026-11-30]
+One `--` per line part, before all its modifiers: `## Plugins > -- i@./plugins n@UPDATES`. A keyboard's — or – counts too, but only when everything after it is a modifier, so a dash in a title stays text.
 
 ## A4n. What `~` was meant for (Gtex 2026-11-25)
 The baseline text (C 11.2) reads `~name` as a hand-coded "custom element". Gtex's intent was different: `~` uses a group as a type or preset (a new copy built from it), instead of placing that group itself. Close to our reusable pieces (A4h). Gtex: maybe not needed; parked. Name match stays; bring `~Block` back if a name clash shows up in testing.
@@ -215,10 +212,10 @@ Sub modifiers of `c` (pick one): `ct` draws the choices as tabs, `cd` as a dropd
 ```
 `cc` draws the choices as chips (wrapped pills). `cd` is drawn like the wireframe: a card with the picked value, the caption under it and a chevron; tapping opens the choices. A badge whose data is a word (`Update`) shows as a pill.
 Wireframe screenshots for comparison: iske/wireframe-shots/.
-Open: "show only when" for other cases (Update all only with updates), top bar buttons, a row that is both a switch and a tap.
+Open: "show only when" for other cases (Update all only with updates), top bar buttons, a row that is both a toggle and a tap.
 
 ## A5g. Smart defaults, no fixed slots (Gtex 2026-11-25: slots only as a last resort) [in the playground for testing]
-- Parts of `A | B` size from their content: buttons and switches take what they need; text (T), fields (t s d) and lists fill the rest. A style's `grow` overrides.
+- Parts of `A | B` size from their content: buttons and toggles take what they need; text (T), fields (t s d) and lists fill the rest. A style's `grow` overrides.
 - A button whose title is one symbol (‹ ▷ ? ✕) with no second line draws as a round icon button, anywhere.
 - If a screen's first line has its own back button (`<`), the built-in top bar steps aside.
 - The built-in top bar is the same line a screen could write: `‹ < | Title T_bar` (no ‹ on the first screen), drawn by the same rules (Gtex 2026-11-25).
@@ -233,7 +230,7 @@ Open: "show only when" for other cases (Update all only with updates), top bar b
 - A colour block: `%primary` on its own line (no `#`, Gtex 2026-11-25) then `light #2457d6`. [CONFIRMED by Gtex 2026-11-25: colours are marked with `%`, not `@`, since `@` is data.] Used as `bg %primary` (or `bg primary`).
 - A style named after a letter (`# b`) styles every line with that letter; an ID (`b12`) adds to it for one line.
 - [CONFIRMED by Gtex 2026-11-25] Style props are full words (style file, not layout): background, color, radius, text-size (1-5), gap (0-4), margin (0-4), width (px or %), grow, align (start/center/end). Short names (bg fg round size w m weight) still read in the playground.
-- Letter styles: b button, t text field, x switch, s slider, d date, T text, I image, L list.
+- Letter styles: b button, t text field, x toggle, s slider, d date, T text, I image, L list.
 - Gtex 2026-11-25: one colour is enough. `%primary` alone builds every colour in both modes (Material Color Utilities, fidelity scheme); the main mode keeps it exact. Optional %secondary, %tertiary, %neutral, %neutral-variant, %error steer their own families (like Theme Builder core colours). Manual stays: writing any colour by name overrides it, and new names (`%brand`) can be added. Colour picker on the Style tab, testing only.
 - Open: heading form vs indented lines.
 
@@ -700,12 +697,12 @@ Things that were replaced are kept here, and full earlier copies of the kit are 
 - **Earlier copies.** `old/v0-page-G/` is the kit as first written (page, with `G`). `old/v0.1-panel/` is the version that renamed page to panel.
 
 ### A5h. Alignment modifier (CONFIRMED by Gtex 2026-11-25)
-`ac` centre, `as` start, `ae` end, after `+` like any modifier. On a line it aligns that line (`Update all b_prim -- ae`). On a `#` heading it goes on the title part and centres the bar title (M3's centre-aligned top bar): `# Plugins -- ac | ? @help | ✕ @close`.
+`ac` centre, `as` start, `ae` end, after `--` like any modifier. On a line it aligns that line (`Update all b_prim -- ae`). On a `#` heading it goes on the title part and centres the bar title (M3's centre-aligned top bar): `# Plugins -- ac | ? @help | ✕ @close`.
 Looks: M3 defaults (sizes from the Compose material3 token files), flat rows, Material Symbols icons, `scale` / `text-scale` and `text-weight` in the style file, colours from three seeds (%primary, %neutral, %neutral-variant).
 
-### A5i. Hide, switch plus tap, number box (Gtex 2026-11-25)
+### A5i. Hide, toggle plus tap, number box (Gtex 2026-11-25)
 - Hide `hd` and highlight `ht` (modifiers, CONFIRMED by Gtex 2026-11-25; replaces `-- -` and `@DATA-x`). `hd` alone always hides. `hd@DATA` hides while DATA has something. `hd@DATA-x` hides while DATA is x. `hd@DATA-` and `hd@DATA-0` hide while DATA is 0, no, empty or missing. `ht` takes the same conditions and highlights the row as an M3 selected item (secondary-container, full round). `#### Update all b_prim @update_all -- hd@UPDATE_COUNT-0`, `## Found @FOUND L -- hd@UI.QUERY-`, `### @NAME > Chat -- n@STATUS ht@CURRENT`
-- A switch line can also be tapped: several things on one line, no either/or. [CONFIRMED] `##### @URL x :: @ON @source_remove` (the switch toggles @ON, a tap on the row runs source_remove).
+- A toggle line can also be tapped: several things on one line, no either/or. [CONFIRMED] `##### @URL x :: @ON @source_remove` (the toggle flips @ON, a tap on the row runs source_remove).
 - Step is a modifier [CONFIRMED by Gtex; letter `st` PROPOSED]: `-- st` = steps of 1, `-- st5` = steps of 5. The range stays separate on the letter (`s 1,10`). A stepped slider draws as M3's discrete slider with tick marks. Replaces the number box (`nb` dropped). `## Pages at once s 1,10 :: @SITES.PAGES -- st`
 - A quoted help text may also sit after the modifiers.
 - Chips are a TYPE: `C` (M3's official name, chips) [CONFIRMED by Gtex]. Letters after C pass to the chips like after L. `C` = filter chips, several on by default [CONFIRMED]; `C -- c` = pick one; a chip line with `@fn` or `>` is a tap (assist chip). `cc` is gone. `#### Filter C :: @PLUGINS.FILTER -- c`
@@ -863,7 +860,7 @@ Reuses `ab` (keep at the bottom): on an `L` it means the list keeps to its newes
 - Site view (PP SPEC "Site view" + app siteview.js), opened from Site menu "Open the site page": header `# Site view -- hd | @SV.TITLE T | @SV.PILL C_pill >> Site menu`; page tabs `## @PAGES L x :: @SV.PAGE -- ct` with `### @NAME -- bd@STATE` (data tabs now take per-tab badges); address `t` + reload + new tab; "Linked to chat" + Open chat, or "Import this chat"; placeholder for the page hole. States: replying = busy, ready, idle (new word, %outline).
 - Gaps: close (✕) on a linked tab; "+" at the end of the tab row; tabs wrap long names (M3 scrollable tabs not built); captions can't mix text and @DATA ("AI page · @SITE" needs a full data string).
 
-## A7. Chat sheet sub-screens + look fixes [v81, Gtex "do both" 2026-11-28] **[TO REFINE LATER: not properly reviewed, rushed for the release (Gtex 2026-11-29)]**
+## A7. Chat sheet sub-screens and look fixes [v81, Gtex "do both" 2026-11-28] **[TO REFINE LATER: not properly reviewed, rushed for the release (Gtex 2026-11-29)]**
 - Chat sheet follows the wireframe: name row (opens Rename, sub "Rename"), Tags, Actions (Copy, Share or export…, Pin to top, Move to folder… with where it is, Sub-chats), Versions and branches, History ("Saved 02:21 · N messages").
 - New screens: Rename (M3 dialog: field, Cancel / Save), Move to (pick one + New folder…), Sub-chats, History (this chat's commits), Full text (what was sent, plain text, line breaks kept). PP app example now has no "no group named" warnings.
 - Looks (Mirror 2026-11-24 list): reply foot is ONE row (`#### ⋯ -- ec | arrows | @TIME T_hint`), opened it shows actions, the reply's tags, the chat's tags muted (C_muted), Add tag; Quick edit has one Edit pill in its title row (`Edit b_pill >> Edit profile`); drawer footer has a divider line; Find hint was already there. Globe icon: not in Iske (PP app's action row only).

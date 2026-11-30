@@ -32,7 +32,7 @@ end), `motion` (`enter` / `exit` animation names), `help` (its tooltip) and
 | `screen` | the page | `kids`, `empty` |
 | `drawer`, `panel` | pop-ups | `kids`, `bar` / `title`, `side`, `full`, `close` |
 | `note` | toast or banner | `kind`, `msg`, `extra`, `acts` |
-| `row` | button, switch, radio, plain row | `role`, `label`, `icon`, `subs`, `mark`, `variant` (icon, button), `chev`, `toggle`, `radio`, `hover`, `look` |
+| `row` | button, toggle, radio, plain row | `role`, `label`, `icon`, `subs`, `mark`, `variant` (icon, button), `chev`, `toggle`, `radio`, `hover`, `look` |
 | `text` | text or image | `text`, `format` (md-block, md-inline, plain, bold, image), `tuck` |
 | `field` | text, date, slider, grow box, search | `input`, `variant`, `value`, `change`, `range`, `step`, `ticks`, `maxLines` |
 | `group`, `expand` | a group; a folding group | `cap` / `label`, `kids`, `open`, `tools`, `toggle` |

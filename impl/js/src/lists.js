@@ -70,7 +70,7 @@ export function renderList(n, cx) {
   return { ...body, rows, head: { label: ex.label, iconOnly: ex.iconOnly, open: ex.open, tools: ex.tools, toggle: ex.toggle } };
 }
 
-/* ---- pick one: tabs (+ ct), chips (C + c) or a dropdown (+ cd) ---- */
+/* ---- pick one: tabs (-- ct), chips (C -- c) or a dropdown (-- cd) ---- */
 
 // The choices: the list's lines, or its data items (an item's NAME, else the item).
 // A line under data choices ("### @NAME + bd@STATE") dresses and fills each one.
@@ -122,7 +122,7 @@ function renderDropdown(n, cx, k) {
     body: pickedBody(choices.find(c => c.label === p.cur), cx, k) };
 }
 
-// M3 chips: C = filter chips, several on; C + c = pick one. A chip line with @fn or >
+// M3 chips: C = filter chips, several on; C -- c = pick one. A chip line with @fn or >
 // makes every chip a tap (assist chip: the site pill opens its menu).
 export function renderChips(n, cx) {
   const k = kOf(n, cx);
@@ -167,7 +167,7 @@ export function renderInput(n, cx) {
   return { t: 'u', k: kOf(n, cx), triggers: tr, label, act };
 }
 
-// Parts of "A | B" size from their content: buttons and switches take what they
+// Parts of "A | B" size from their content: buttons and toggles take what they
 // need; text, fields, sliders and lists fill the rest.
 function fills(p) {
   const row = p.nav && !p.input && !p.kind && !isIconButton(p, p.title || 'xx');

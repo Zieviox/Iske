@@ -21,7 +21,7 @@ function lintNode(n, groups, warn) {
     if (!groups[to]) warn(`line ${n.line}: no group named "${n.nav.to || n.title}"`);
   }
   const lower = n.refs.filter(r => /^@[a-z_]\w*$/.test(r));
-  // A switch can also run a function when its row is tapped.
+  // A toggle can also run a function when its row is tapped.
   if (lower.length && n.input && !['b', 'x'].includes(n.input)) {
     warn(`line ${n.line}: ${lower[0]} is lowercase, so it is a function. Data is CAPS, like ${lower[0].toUpperCase()}`);
   }

@@ -34,7 +34,7 @@ const SCHEME_KEYS = {
   'surface-container': 'surfaceContainer', 'surface-container-high': 'surfaceContainerHigh',
   'surface-container-highest': 'surfaceContainerHighest', 'outline-variant': 'outlineVariant',
   'surface-container-low': 'surfaceContainerLow',
-  'outline': 'outline', 'error': 'error', 'on-error': 'onError', 'switch-on': 'primary',
+  'outline': 'outline', 'error': 'error', 'on-error': 'onError', 'toggle-on': 'primary',
   'inverse-surface': 'inverseSurface', 'inverse-on-surface': 'inverseOnSurface', 'inverse-primary': 'inversePrimary',
 };
 

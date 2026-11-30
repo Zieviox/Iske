@@ -1,4 +1,4 @@
-// Rows, buttons, switches, fields, texts and groups as view-tree nodes.
+// Rows, buttons, toggles, fields, texts and groups as view-tree nodes.
 
 import { ICONS, NAMED_ICONS } from './grammar.js';
 import { modOf, tuckLines } from './data.js';
@@ -70,7 +70,7 @@ export function renderButton(n, cx, fn, iS) {
 // Where a control's value lives:
 //   no @     its own state         x @ON    shows ON, read only
 //   x : @ON  starts from ON, writes into it      x :: @ON shows ON and writes into it
-// In a pick-one list (L + c) each row is a radio for the list's value.
+// In a pick-one list (L -- c) each row is a radio for the list's value.
 export function valueModel(n, cx, label) {
   const r = dataRefOf(n, cx);
   const k = kOf(n, cx);
@@ -119,7 +119,7 @@ function renderField(n, cx, input, model) {
   return f;
 }
 
-// "t + ml": a box that grows with the text from one line up to "ml N" lines (4 by
+// "t -- ml": a box that grows with the text from one line up to "ml N" lines (4 by
 // default, as in Google's Jetchat), then scrolls. "t + sr": M3 search bar. The title
 // is the placeholder in both.
 function renderTextBox(n, cx, model, variant) {

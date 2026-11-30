@@ -32,7 +32,7 @@ function noteOf(a) {
   return m ? m[1] : null;
 }
 
-// "L + ab": a list seen for the first time goes to its end; new rows follow only when
+// "L -- ab": a list seen for the first time goes to its end; new rows follow only when
 // the reader was at the end, otherwise they count as unseen for the "N new" pill.
 function settle(store, before, after) {
   const follow = { ...store.state.follow };

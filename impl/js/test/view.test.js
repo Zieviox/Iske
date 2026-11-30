@@ -31,14 +31,14 @@ test('x :: @ON shows the data and writes into it', () => {
 });
 
 test('hd hides, ht lights, data lists repeat per item', () => {
-  const s = make('# Home\n## Gone + hd@A\n## @ITEMS L\n### @NAME T + ht@ON', { A: 1, ITEMS: [{ NAME: 'a', ON: true }, { NAME: 'b' }] });
+  const s = make('# Home\n## Gone -- hd@A\n## @ITEMS L\n### @NAME T -- ht@ON', { A: 1, ITEMS: [{ NAME: 'a', ON: true }, { NAME: 'b' }] });
   const kids = root(s).screen.kids.filter(k => k.t !== 'gone');
   assert.equal(kids.length, 1);
   assert.deepEqual(kids[0].rows.map(r => [r.kids[0].text, !!r.kids[0].lit]), [['a', true], ['b', false]]);
 });
 
 test('expandable rows fold, and play expand when shown', () => {
-  let s = make('# Home\n## Folder + e\n### Inside');
+  let s = make('# Home\n## Folder -- e\n### Inside');
   const ex = root(s).screen.kids[0];
   assert.equal(ex.open, true);
   assert.equal(ex.kids[0].motion.enter, 'expand');
@@ -47,7 +47,7 @@ test('expandable rows fold, and play expand when shown', () => {
 });
 
 test('a toast closes on its timer, a drawer on back', () => {
-  let s = make('# Home\n## Saved >\n## Menu >>\n\n# Saved + ts\n\n# Menu + d\n## One');
+  let s = make('# Home\n## Saved >\n## Menu >>\n\n# Saved -- ts\n\n# Menu -- d\n## One');
   const r = act(s.app, s.store, root(s).screen.kids[0].on.tap);
   assert.equal(r.store.state.toast, 'saved');
   assert.equal(r.effects[0].type, 'timer');
@@ -70,8 +70,8 @@ test('tooltip mode explains a tap, Do it then runs it', () => {
   assert.equal(r.store.state.tip, null);
 });
 
-test('L + ab follows new rows only from the bottom, else counts them', () => {
-  let s = make('# Home\n## @MSG L + ab', { MSG: ['a'] });
+test('L -- ab follows new rows only from the bottom, else counts them', () => {
+  let s = make('# Home\n## @MSG L -- ab', { MSG: ['a'] });
   let r = act(s.app, s.store, { t: 'init' });
   assert.deepEqual(r.effects, [{ type: 'scroll', k: 'home|2', to: 'end' }]);
   s = { ...s, store: act(s.app, r.store, { t: 'scroll', k: 'home|2', low: false }).store };
@@ -82,7 +82,7 @@ test('L + ab follows new rows only from the bottom, else counts them', () => {
 });
 
 test('a guide lights its line and blocks taps elsewhere', () => {
-  let s = make('# Home\n## Save @save\n## Other @other\n## Tour >\n\n# Tour + gd\n## Save > Home "Saves it"');
+  let s = make('# Home\n## Save @save\n## Other @other\n## Tour >\n\n# Tour -- gd\n## Save > Home "Saves it"');
   s = send(s, { t: 'guide', name: 'Tour' });
   const g = root(s).guide;
   assert.equal(g.text, 'Saves it');
@@ -98,7 +98,7 @@ test('@DATA words inside a title read their data', () => {
 });
 
 test('controlled: taps that go somewhere only tell the app; nav sets where it is; titles read data', () => {
-  const s = make('# Home\n## Settings >\n\n# Sheet + d\n## Hi T\n\n# Profile + hd | @P.NAME T\n## Body T', { P: { NAME: 'Story' } });
+  const s = make('# Home\n## Settings >\n\n# Sheet -- d\n## Hi T\n\n# Profile -- hd | @P.NAME T\n## Body T', { P: { NAME: 'Story' } });
   const env = { controlled: true };
   const btn = view(s.app, s.store, env).root.screen.kids[0];
   const r = act(s.app, s.store, { ...btn.on.tap, from: btn.k }, env);

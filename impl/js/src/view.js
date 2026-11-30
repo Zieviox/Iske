@@ -8,7 +8,7 @@ import { renderList, renderChips, useDef, renderInput, renderSplit } from './lis
 
 const ALIGN = { ac: 'center', as: 'start', ae: 'end' };
 const LOOKS = { pl: 'plain', bu: 'bubble', fl: 'fill' };
-// "L + ab" keeps to its newest end: it follows only when under 80 dp from the bottom,
+// "L -- ab" keeps to its newest end: it follows only when under 80 dp from the bottom,
 // and offers "Jump to latest" when over 60 dp up (PP chat).
 export const FOLLOW = { seenUnder: 80, showOver: 60 };
 

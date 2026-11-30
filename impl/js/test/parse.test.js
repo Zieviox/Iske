@@ -15,7 +15,7 @@ test('every PP example parses without warnings', () => {
 });
 
 test('a line: title, letter, style id, nav, modifiers after the nav', () => {
-  const [g] = parseLayout('# Chat\n## @SITE_PILL C_pill >> Site menu + bd@SITE_STATE bd@SITE_UPDATE');
+  const [g] = parseLayout('# Chat\n## @SITE_PILL C_pill >> Site menu -- bd@SITE_STATE bd@SITE_UPDATE');
   const n = g.children[0];
   assert.equal(n.kind, 'C');
   assert.equal(n.kS, 'pill');
@@ -25,7 +25,7 @@ test('a line: title, letter, style id, nav, modifiers after the nav', () => {
 
 test('modifiers before the nav swallow it (and warn)', () => {
   const w = [];
-  parseLayout('# A\n## X C + bd@S >> Menu', m => w.push(m));
+  parseLayout('# A\n## X C -- bd@S >> Menu', m => w.push(m));
   assert.ok(w.some(m => m.includes('unknown modifier ">>"')));
 });
 

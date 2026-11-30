@@ -87,7 +87,7 @@ export function styleOf(styles, id, line, letter, warn) {
   return { ...base, ...styles[id] };
 }
 
-// "T + ec" tucks a long text (over N + 2 lines or 600 characters; N = 6 or "ecN").
+// "T -- ec" tucks a long text (over N + 2 lines or 600 characters; N = 6 or "ecN").
 export function tuckLines(n, text) {
   const lines = (modOf(n, 'ec') || {}).num || 6;
   const t = String(text || '');

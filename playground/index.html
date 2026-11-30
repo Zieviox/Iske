@@ -125,7 +125,7 @@ button.item{cursor:pointer}
 .sw input{position:absolute;inset:0;z-index:1;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
 .sw i{position:absolute;inset:0;border-radius:calc(16px*var(--u));background:var(--m-surface-container-highest);border:calc(2px*var(--u)) solid var(--m-outline);transition:background .15s}
 .sw i::after{content:"";position:absolute;top:calc(6px*var(--u));left:calc(6px*var(--u));width:calc(16px*var(--u));height:calc(16px*var(--u));border-radius:50%;background:var(--m-outline);transition:all .15s}
-.sw input:checked+i{background:var(--m-switch-on);border-color:var(--m-switch-on)}
+.sw input:checked+i{background:var(--m-toggle-on);border-color:var(--m-toggle-on)}
 .sw input:checked+i::after{top:calc(2px*var(--u));left:calc(22px*var(--u));width:calc(24px*var(--u));height:calc(24px*var(--u));background:var(--m-on-primary)}
 .sw input:disabled{cursor:default}.sw input:disabled+i{opacity:.55}
 .rad{width:calc(20px*var(--u));height:calc(20px*var(--u));border-radius:50%;border:calc(2px*var(--u)) solid var(--m-outline);flex:none;display:flex;align-items:center;justify-content:center}
@@ -840,8 +840,8 @@ span.CodeMirror-selectedtext { background: none; }
     "surface-container-highest": ["#e3e2e6", "#35343a"],
     "surface-container-low": ["#f3f3fa", "#1b1b1f"],
     "outline-variant": ["#c4c6d0", "#44474f"],
-    "switch-on": ["#2457d6", "#4a72d6"],
-    "switch-knob": ["#ffffff", "#ffffff"],
+    "toggle-on": ["#2457d6", "#4a72d6"],
+    "toggle-knob": ["#ffffff", "#ffffff"],
     "inverse-surface": ["#303034", "#e3e2e6"],
     "inverse-on-surface": ["#f2f0f4", "#303034"],
     "inverse-primary": ["#aec6ff", "#2457d6"],
@@ -909,9 +909,8 @@ span.CodeMirror-selectedtext { background: none; }
     while (m = re.exec(s)) {
       if (m[1] !== void 0) out.push({ q: m[1] });
       else if (m[2] !== void 0) out.push({ q: m[2] });
-      else if (m[0] === "--") out.push({ t: "+" });
-      else if (/^--[^-]/.test(m[0])) out.push({ t: "+" }, { t: m[0].slice(2) });
-      else if (/^\+[^+]/.test(m[0])) out.push({ t: "+" }, { t: m[0].slice(1) });
+      else if (m[0] === "--") out.push({ t: "--" });
+      else if (/^--[^-]/.test(m[0])) out.push({ t: "--" }, { t: m[0].slice(2) });
       else out.push({ t: m[0] });
     }
     return out;
@@ -961,12 +960,8 @@ span.CodeMirror-selectedtext { background: none; }
   var isMod = (x) => x.q !== void 0 || isRef(x) || /^([a-z]+?)(?:@[\w./]+(-\S*)?|\d+(\.\d+)?)?$/.test(x.t || "");
   var dashAt = (tk) => tk.findIndex((x, i) => isTok(x, ["\u2014", "\u2013"]) && i < tk.length - 1 && tk.slice(i + 1).every(isMod));
   function takeMods(tk, n, warn2) {
-    let at = tk.findIndex((x) => isTok(x, ["+"]));
+    let at = tk.findIndex((x) => isTok(x, ["--"]));
     if (at < 0) at = dashAt(tk);
-    if (at < 0) {
-      at = tk.findIndex((x) => isTok(x, ["/"]));
-      if (at >= 0) warn2(`line ${n.line}: modifiers now start with -- (not /)`);
-    }
     if (at < 0) return tk;
     tk.slice(at + 1).forEach((x) => parseMod(x, n, warn2));
     return tk.slice(0, at);
@@ -1189,7 +1184,7 @@ span.CodeMirror-selectedtext { background: none; }
     "outline": "outline",
     "error": "error",
     "on-error": "onError",
-    "switch-on": "primary",
+    "toggle-on": "primary",
     "inverse-surface": "inverseSurface",
     "inverse-on-surface": "inverseOnSurface",
     "inverse-primary": "inversePrimary"
@@ -3310,17 +3305,17 @@ span.CodeMirror-selectedtext { background: none; }
   // playground/src/examples.js
   var DEF_LAY = `// A reusable piece. Its values come in as $name $on $help.
 # Block $name $on $help
-## $name x :: $on + $help i@./block
+## $name x :: $on -- $help i@./block
 
 # Quick edit
 ## @PROFILE.NAME T | Edit b_pill >> Edit profile
-## @BLOCKS L + m k
+## @BLOCKS L -- m k
 ### Block @NAME @ON @HELP
 ## Add to your message L
-### Text file @text_file "Puts a file's text in the box" + i@./file
+### Text file @text_file "Puts a file's text in the box" -- i@./file
 #### Put its text in the box T
-### Several text files @text_files + i@./files
-### Attach files @attach_files + i@./attach
+### Several text files @text_files -- i@./files
+### Attach files @attach_files -- i@./attach
 ### Settings b12 >
 
 # Edit profile
@@ -3329,11 +3324,11 @@ span.CodeMirror-selectedtext { background: none; }
 ## Cancel <
 
 # Settings
-## Theme L x + c
+## Theme L x -- c
 ### Light
 ### Dark
 ## Volume s :: @VOLUME
-## Advanced L + ec
+## Advanced L -- ec
 ### Show hidden blocks x
 ### Quiet mode x
 ## Back <
@@ -3353,47 +3348,47 @@ span.CodeMirror-selectedtext { background: none; }
 // Draft only. Every "??" comment is something Iske can't say yet.
 
 # Settings
-## Plugins > + i@./plugins n@UPDATES
+## Plugins > -- i@./plugins n@UPDATES
 ### Profile blocks and the plugin library T
-## Prompt Library > + i@./prompt
+## Prompt Library > -- i@./prompt
 ### System prompts you keep and link T
 ## -
-## Look > + i@./look
+## Look > -- i@./look
 ### Theme, accent, quick actions T
-## Sites > + i@./sites
+## Sites > -- i@./sites
 ### Pages at once, waiting for replies T
-## Chats and Storage > + i@./storage
+## Chats and Storage > -- i@./storage
 ### Chat folder, move chats, storage check T
-## Git > + i@./retry
+## Git > -- i@./retry
 ### History and backup T
 ## -
-## Credentials > + i@./char
+## Credentials > -- i@./char
 ### API keys, tokens, passwords T
-## Import and Export > + i@./impexp
+## Import and Export > -- i@./impexp
 ### Profiles, prompts, name clashes T
-## Local API > + i@./api
+## Local API > -- i@./api
 ### Address, token, folder T
 ## -
-## Advanced > + i@./adv
+## Advanced > -- i@./adv
 ### Reset, safe mode, logs T
-## Help > + i@./help
+## Help > -- i@./help
 ### Shortcuts, quick start T
 
 # Look
-## Light or dark L x :: @LOOK.MODE + c
+## Light or dark L x :: @LOOK.MODE -- c
 ### As the system
 ### Light
 ### Dark
-## Accent L x :: @LOOK.ACCENT + c
+## Accent L x :: @LOOK.ACCENT -- c
 ### Warm orange
 ### Blue
 ### Green
 ### Rose
 ### Violet
-## Theme @THEMES L x :: @LOOK.THEME + c
+## Theme @THEMES L x :: @LOOK.THEME -- c
 ## UI scale s 60,200 :: @LOOK.SCALE
 ## Text size s 12,24 :: @LOOK.TEXT
-## Quick actions under replies L x :: @LOOK.QUICK_ACTIONS + c
+## Quick actions under replies L x :: @LOOK.QUICK_ACTIONS -- c
 ### Newest reply only
 ### Every reply
 ### Collapsed
@@ -3403,7 +3398,7 @@ span.CodeMirror-selectedtext { background: none; }
 ## Back <
 
 # Sites
-## Pages at once s 1,10 :: @SITES.PAGES + st "How many chats can be answered at the same time. More than 5 uses a lot of memory and can look like a bot to the site."
+## Pages at once s 1,10 :: @SITES.PAGES -- st "How many chats can be answered at the same time. More than 5 uses a lot of memory and can look like a bot to the site."
 ## Give up after this long with no activity on the page s 0,60 :: @SITES.IDLE_MIN "In minutes. 0 = no limit."
 ## Give up after this long in total s 0,120 :: @SITES.TOTAL_MIN "In minutes. 0 = no limit."
 ## Back <
@@ -3431,7 +3426,7 @@ span.CodeMirror-selectedtext { background: none; }
 ## Back <
 
 # Import and Export
-## Importing a name you already have L x :: @IMPORT.CLASH + c
+## Importing a name you already have L x :: @IMPORT.CLASH -- c
 ### Ask each time
 ### Always keep both
 ### Always replace
@@ -3561,18 +3556,18 @@ span.CodeMirror-selectedtext { background: none; }
 ### $sub T
 
 # Plugins | \u25B7 @plugins_tour | ? @help | \u2715 @close
-## Tab L :: @PLUGINS.TAB + ct
+## Tab L :: @PLUGINS.TAB -- ct
 
-### Profile + n@PROFILE_DOT
-#### Editing the active profile \xB7 tap to change @PROFILES L :: @PROFILE.NAME + cd
-#### Sent top to bottom @PROFILE.BLOCKS L + m
+### Profile -- n@PROFILE_DOT
+#### Editing the active profile \xB7 tap to change @PROFILES L :: @PROFILE.NAME -- cd
+#### Sent top to bottom @PROFILE.BLOCKS L -- m
 ##### Block @NAME @ON @SUB
 
 #### Add a row > Add a block
 ##### System prompts and message plugins T
 
-### Library + n@UPDATE_COUNT
-#### Filter C :: @PLUGINS.FILTER + c
+### Library -- n@UPDATE_COUNT
+#### Filter C :: @PLUGINS.FILTER -- c
 
 ##### All
 ##### AI sites
@@ -3580,15 +3575,15 @@ span.CodeMirror-selectedtext { background: none; }
 ##### Themes
 ##### Tools
 
-#### Update all b_prim @update_all + hd@UPDATE_COUNT-0
+#### Update all b_prim @update_all -- hd@UPDATE_COUNT-0
 ##### @UPDATE_TEXT T
 
 #### @INSTALLED L
-##### @NAME > Plugin + n@UPDATE
+##### @NAME > Plugin -- n@UPDATE
 ###### @SUB T
 
 #### Get more @OFFERS L
-##### @NAME @install + i@./get
+##### @NAME @install -- i@./get
 ###### @SUB T
 
 #### @FAILED L
@@ -3607,13 +3602,13 @@ span.CodeMirror-selectedtext { background: none; }
 ##### A friend's plugin repository, with a signed catalogue T
 
 #### Install L
-##### Install from a file @plugin_file_install + i@./impexp
+##### Install from a file @plugin_file_install -- i@./impexp
 ###### A plugin's .zip T
 
-##### Install from a link or an AI's answer > Install + i@./plus
+##### Install from a link or an AI's answer > Install -- i@./plus
 
-#### Runtime plugins @RUNTIME L + ec
-##### @NAME > Plugin + n@UPDATE
+#### Runtime plugins @RUNTIME L -- ec
+##### @NAME > Plugin -- n@UPDATE
 ###### @SUB T
 
 # Plugin
@@ -3774,7 +3769,7 @@ ease emphasized-decelerate
 // Names: on-primary, secondary-container, on-secondary-container,
 //   surface, on-surface, on-surface-variant, surface-container,
 //   surface-container-high, surface-container-highest, outline, outline-variant,
-//   error, on-error, switch-on, switch-knob
+//   error, on-error, toggle-on, toggle-knob
 
 // Styles: "# name", then one prop per line. A blank line ends it.
 //   background, color   a %colour or #hex
@@ -3787,7 +3782,7 @@ ease emphasized-decelerate
 //   align               start, center or end
 //   ring                a %colour: a round outline (the wireframe's Find button)
 // A style named after a letter styles every line with that letter:
-//   b button, t text field, x switch, s slider, dt date,
+//   b button, t text field, x toggle, s slider, dt date,
 //   T text, I image, L list. An ID (b12, b_danger) adds to it.
 
 
@@ -3838,45 +3833,45 @@ color #ffffff
 ## Find U ctrl+k f3 >> Find
 ## The chat screen, not written yet T
 
-# Chats + dfs | \u2713 @select | ? @help | \u2715 <
+# Chats -- dfs | \u2713 @select | ? @help | \u2715 <
 
 ## New chat b_prim @chat_new | Folder b @folder_new
 
-## Search chats, #tag t :: @UI.QUERY + sr
+## Search chats, #tag t :: @UI.QUERY -- sr
 
-## @TAGS C :: @UI.QUERY + c
+## @TAGS C :: @UI.QUERY -- c
 
-## Picked + hd@UI.SELECTING-
+## Picked -- hd@UI.SELECTING-
 ### @SEL_TEXT T | Pin @pin_picked | Move >> Move to | Delete b_danger @delete_picked
 
-## Found @FOUND L + hd@UI.QUERY-
-### @NAME > Chat + n@STATUS
+## Found @FOUND L -- hd@UI.QUERY-
+### @NAME > Chat -- n@STATUS
 #### @TAGS_TEXT T
 
-## Pinned @PINNED L + e m1 hd@UI.QUERY
-### @NAME > Chat + n@STATUS ht@CURRENT
+## Pinned @PINNED L -- e m1 hd@UI.QUERY
+### @NAME > Chat -- n@STATUS ht@CURRENT
 #### @TAGS_TEXT T
 #### Unpin U hold @unpin
 #### \u{1F4CC} U hover @unpin
 
-## @FOLDERS L + m2 hd@UI.QUERY
+## @FOLDERS L -- m2 hd@UI.QUERY
 ### Folder @NAME @CHATS @FOLDERS
 
-## @LOOSE L + m1 hd@UI.QUERY
-### @NAME > Chat + n@STATUS
+## @LOOSE L -- m1 hd@UI.QUERY
+### @NAME > Chat -- n@STATUS
 #### @TAGS_TEXT T
 
 ## On the site\u2026 >> On the site
 
-## Settings > + i@./settings ab
+## Settings > -- i@./settings ab
 
 # Folder $name $chats $folders
 // A folder uses itself for its subfolders; it stops where FOLDERS is empty.
-## $name + e | \u270E >> Folder menu
-### $chats L + m1
-#### @NAME > Chat + n@STATUS
+## $name -- e | \u270E >> Folder menu
+### $chats L -- m1
+#### @NAME > Chat -- n@STATUS
 ##### @TAGS_TEXT T
-### $folders L + m2
+### $folders L -- m2
 #### Folder @NAME @CHATS @FOLDERS
 
 # Move to
@@ -3968,14 +3963,14 @@ color #ffffff
   var FND_LAY = `// TRY 1: PP Find in Iske, from the rewrite code (runtime-screen/lists.js find_render,
 // commands.js COMMANDS). The search itself is app code: the layout only shows FIND.
 
-# Find + dfu | \u2715 <
+# Find -- dfu | \u2715 <
 
-## Find chats and functions t :: @FIND.QUERY + sr
+## Find chats and functions t :: @FIND.QUERY -- sr
 
-## Recent @FIND.RECENT C + hd@FIND.QUERY
+## Recent @FIND.RECENT C -- hd@FIND.QUERY
 ### @NAME @find_run
 
-## Try C + hd@FIND.QUERY
+## Try C -- hd@FIND.QUERY
 ### model @find_try
 ### profile @find_try
 ### plugin @find_try
@@ -3983,20 +3978,20 @@ color #ffffff
 ### export @find_try
 ### folder @find_try
 
-## In messages too: quotes for a phrase, #tag, in:folder, is:you T_hint + hd@FIND.QUERY
+## In messages too: quotes for a phrase, #tag, in:folder, is:you T_hint -- hd@FIND.QUERY
 
-## Chats @FIND.CHATS L + hd@FIND.CHATS-
+## Chats @FIND.CHATS L -- hd@FIND.CHATS-
 ### @NAME > Chat
 
-## Functions @FIND.FUNCTIONS L + hd@FIND.FUNCTIONS-
-### @NAME @find_run | @KEY T_hint + ae
+## Functions @FIND.FUNCTIONS L -- hd@FIND.FUNCTIONS-
+### @NAME @find_run | @KEY T_hint -- ae
 #### @PLACE T
 
-## Settings @FIND.SETTINGS L + hd@FIND.SETTINGS-
+## Settings @FIND.SETTINGS L -- hd@FIND.SETTINGS-
 ### @NAME @find_run
 #### @PLACE T
 
-## Messages @FIND.MESSAGES L + hd@FIND.MESSAGES-
+## Messages @FIND.MESSAGES L -- hd@FIND.MESSAGES-
 ### @NAME > Chat
 #### @SNIPPET T
 `;
@@ -4016,20 +4011,20 @@ color #ffffff
 `;
   var PP_LAY = SET_LAY.replace("# Plugins\n## Not written yet T\n## Back <\n", PLG_LAY + "\n");
   var PP_DAT = JSON.stringify({ ...JSON.parse(SET_DAT), ...JSON.parse(PLG_DAT) }, null, 2);
-  var QE_LAY = DEF_LAY.replace("# Block $name", "# Quick row $name").replace("### Block @NAME", "### Quick row @NAME").replace("# Quick edit\n", "# Quick edit + d\n").replace(/\n# Settings\n[\s\S]*$/, "\n");
+  var QE_LAY = DEF_LAY.replace("# Block $name", "# Quick row $name").replace("### Block @NAME", "### Quick row @NAME").replace("# Quick edit\n", "# Quick edit -- d\n").replace(/\n# Settings\n[\s\S]*$/, "\n");
   var NOTE_LAY = `# Home
 ## Delete chat >> Chat deleted
 ## Save >> Saved
 ## Safe mode >> Safe mode
 
 // No number: 4 s, or until tapped when it has a button. ts2 = 2 seconds.
-# Chat deleted + ts
+# Chat deleted -- ts
 ## Undo @undo
 
-# Saved + ts2
+# Saved -- ts2
 
 // Banner: the heading is the title, text lines are the message, buttons go on the right.
-# Safe mode + bn
+# Safe mode -- bn
 ## Plugins are off. Turn them on to use site plugins again. T
 ## Turn on @safe_off
 `;
@@ -4046,7 +4041,7 @@ color #ffffff
 ## Enter sends x :: @UI.ENTER "Shift+Enter makes a new line"
 ## Text size s
 
-# Quick start + gd
+# Quick start -- gd
 ## Welcome "A short tour of the main parts."
 ## Site > Home
 ## Enter sends > Settings "Turn this on to send with the Enter key."
@@ -4057,44 +4052,44 @@ color #ffffff
 // Message bar, Long messages, Versions and branches). Chat looks (pl, bu, cp, ml) are TRY.
 // Every "??" comment is something Iske can't say yet.
 
-# Chat + hd | \u2630 > Chats + bd@UNREAD | @TITLE T >> Chat sheet | @SITE_PILL C_pill >> Site menu + bd@SITE_STATE bd@SITE_UPDATE | \u{1F50D} b_find > Find | ? @help
+# Chat -- hd | \u2630 > Chats -- bd@UNREAD | @TITLE T >> Chat sheet | @SITE_PILL C_pill >> Site menu -- bd@SITE_STATE bd@SITE_UPDATE | \u{1F50D} b_find > Find | ? @help
 ## Find U ctrl+k f3 >> Find
 
 // "ab" on a list: it follows new messages only when you are at the bottom;
 // scrolled up, a "Jump to latest" pill shows ("N new" when messages came in).
-## @MESSAGES L + pl ab
+## @MESSAGES L -- pl ab
 
 // Your message: a bubble on the right.
 // Long ones (over 8 lines / 600 chars) show 6 lines fading out + "Show more" (ec).
-### You + hd@ROLE-reply
-#### @TEXT T + bu ec
-#### \u25C2 @branch_prev + hd@BRANCH_TEXT- | @BRANCH_TEXT T | \u25B8 @branch_next + hd@BRANCH_TEXT-
+### You -- hd@ROLE-reply
+#### @TEXT T -- bu ec
+#### \u25C2 @branch_prev -- hd@BRANCH_TEXT- | @BRANCH_TEXT T | \u25B8 @branch_next -- hd@BRANCH_TEXT-
 #### Copy @copy | Edit @edit
 
 // A reply: plain full-width Markdown.
-### @SITE + hd@ROLE-user
+### @SITE -- hd@ROLE-user
 #### @TEXT T
-#### @FOOT_TEXT + ec
+#### @FOOT_TEXT -- ec
 ##### @THINKING T
 ##### Sent with @SENT_WITH C
 ##### Show the full text >> Full text
 // The foot is ONE row (wireframe): actions toggle, version arrows, time.
 // Opened: the actions, this reply's tags, then the chat's tags muted (C_muted).
-#### \u22EF + ec | \u25C2 @version_prev + hd@VERSION_TEXT- | @VERSION_TEXT T | \u25B8 @version_next + hd@VERSION_TEXT- | @TIME T_hint
+#### \u22EF -- ec | \u25C2 @version_prev -- hd@VERSION_TEXT- | @VERSION_TEXT T | \u25B8 @version_next -- hd@VERSION_TEXT- | @TIME T_hint
 ##### Copy @copy | Quote @quote | Send again @send_again | Select text @select_text
 ##### @OWN_TAGS C
 ##### @CHAT_TAGS C_muted "From the chat tags"
 ##### Add tag @tag_add
 
 // Message bar, stuck to the bottom: the box grows to 6 lines, its buttons sit under it.
-## Bar + ab cp
-### Message t :: @DRAFT + ml6
-### \u2295 > Quick edit | \u2922 @bigger | \u25B7 @send + hd@REPLYING | \u25A0 @stop + hd@REPLYING-
+## Bar -- ab cp
+### Message t :: @DRAFT -- ml6
+### \u2295 > Quick edit | \u2922 @bigger | \u25B7 @send -- hd@REPLYING | \u25A0 @stop -- hd@REPLYING-
 ### Bigger U ctrl+e @bigger
 ### Send U ctrl+enter @send
 
 // A reply finishing in another chat: a toast, tap to go there.
-# Reply ready + ts
+# Reply ready -- ts
 ## Open @open_ready
 
 # Chat sheet
@@ -4118,10 +4113,10 @@ color #ffffff
 
 # Rename
 ## Name t :: @CHAT.NAME_EDIT
-## Cancel < | Save @rename_save + ae
+## Cancel < | Save @rename_save -- ae
 
 # Move to
-## @MOVE_TO L x :: @CHAT.FOLDER + c
+## @MOVE_TO L x :: @CHAT.FOLDER -- c
 ## New folder\u2026 @folder_new
 
 # Sub-chats
@@ -4138,22 +4133,22 @@ color #ffffff
 
 // What was really sent for one reply (profile rows + your message).
 # Full text
-## @FULL_TEXT T + nm
+## @FULL_TEXT T -- nm
 ## Copy @copy_full | Close <
 
 # Site menu
-## @SITE_LIST L x :: @CHAT.SITE + c
+## @SITE_LIST L x :: @CHAT.SITE -- c
 ### @NAME
 ## Open the site page > Site view
 
 // Site view (PP SPEC "Site view" + app siteview.js): one tab per site page with its
 // state dot, the address bar, reload, and what the page is linked to.
-# Site view + hd | @SV.TITLE T | @SV.PILL C_pill >> Site menu
-## @PAGES L x :: @SV.PAGE + ct | \u2295 @new_tab
-### @NAME + bd@STATE | \u2715 @close_tab + hd@LINKED-
+# Site view -- hd | @SV.TITLE T | @SV.PILL C_pill >> Site menu
+## @PAGES L x :: @SV.PAGE -- ct | \u2295 @new_tab
+### @NAME -- bd@STATE | \u2715 @close_tab -- hd@LINKED-
 ## Address t :: @SV.URL | \u21BB @reload
-## @SV.LINK_TEXT T + hd@SV.LINKED- | Open chat b @open_chat + hd@SV.LINKED-
-## Import this chat b_prim @import_page + hd@SV.LINKED
+## @SV.LINK_TEXT T -- hd@SV.LINKED- | Open chat b @open_chat -- hd@SV.LINKED-
+## Import this chat b_prim @import_page -- hd@SV.LINKED
 ## The site page shows here. T_hint
 `;
   var CHAT_DAT = '{\n  "TITLE": "Harbour story",\n  "SITE_PILL": [\n    "DeepSeek \xB7 V3 \u2304"\n  ],\n  "SITE_STATE": "ready",\n  "SITE_UPDATE": true,\n  "UNREAD": true,\n  "DRAFT": "",\n  "REPLYING": false,\n  "CHAT": {\n    "PINNED": true,\n    "SITE": "DeepSeek",\n    "NAME_EDIT": "Harbour story",\n    "FOLDER": "Top level (no folder)",\n    "FOLDER_TEXT": "Top level",\n    "SAVED_TEXT": "Saved 02:21 \xB7 4 messages",\n    "SUBCHATS": [\n      {\n        "NAME": "Door lore",\n        "SUB": "3 messages"\n      }\n    ],\n    "COMMITS": [\n      {\n        "NAME": "reply: Frost held the ropes",\n        "TIME": "02:21"\n      },\n      {\n        "NAME": "you: Make it colder",\n        "TIME": "02:20"\n      },\n      {\n        "NAME": "seed Harbour story",\n        "TIME": "02:14"\n      }\n    ]\n  },\n  "TAGS": [\n    "#story",\n    "#draft"\n  ],\n  "SITE_LIST": [\n    {\n      "NAME": "DeepSeek"\n    },\n    {\n      "NAME": "Qwen"\n    }\n  ],\n  "MESSAGES": [\n    {\n      "ROLE": "user",\n      "TEXT": "Write the opening of a harbour story at dawn.",\n      "BRANCH_TEXT": ""\n    },\n    {\n      "ROLE": "reply",\n      "SITE": "DeepSeek",\n      "TEXT": "## Dawn\\nThe harbour woke **slowly**, gulls first, then the ropes.\\n\\n- fog on the water\\n- a bell, *twice*\\n\\n> Nobody sails before the bell.\\n\\nUse `ROPE_LEN` here:\\n```\\nrope = 40 m\\n```",\n      "FOOT_TEXT": "Thought for 4 s \xB7 sent with 3",\n      "THINKING": "Set the mood with sound before sight.",\n      "SENT_WITH": [\n        "Master prompt",\n        "Story & Prose",\n        "Your message"\n      ],\n      "VERSION_TEXT": "2/3",\n      "TIME": "02:16",\n      "OWN_TAGS": [\n        "#draft"\n      ],\n      "CHAT_TAGS": [\n        "#story",\n        "#rp"\n      ]\n    },\n    {\n      "ROLE": "user",\n      "TEXT": "Make it colder. Here are my notes for this part:\\n1. Frost on the ropes\\n2. Breath that hangs in the air\\n3. The bell sounds dull\\n4. Ice at the edge of the slipway\\n5. Gulls stay quiet\\n6. The harbourmaster wears two coats\\n7. Nets frozen stiff\\n8. A child counts the boats\\n9. Smoke from one chimney only\\n10. Keep it under 300 words",\n      "BRANCH_TEXT": "Branch 2/2"\n    },\n    {\n      "ROLE": "reply",\n      "SITE": "DeepSeek",\n      "TEXT": "Frost held the ropes stiff as iron.",\n      "FOOT_TEXT": "Thought for 2 s \xB7 sent with 3",\n      "THINKING": "Cold through touch.",\n      "SENT_WITH": [\n        "Master prompt",\n        "Your message"\n      ],\n      "VERSION_TEXT": "",\n      "TIME": "02:21",\n      "OWN_TAGS": [],\n      "CHAT_TAGS": [\n        "#story",\n        "#rp"\n      ]\n    }\n  ],\n  "PAGES": [\n    {\n      "NAME": "Harbour story",\n      "STATE": "busy",\n      "LINKED": true\n    },\n    {\n      "NAME": "Plot knots",\n      "STATE": "ready",\n      "LINKED": true\n    },\n    {\n      "NAME": "chat.deepseek.com",\n      "STATE": "idle",\n      "LINKED": false\n    }\n  ],\n  "SV": {\n    "PAGE": "Harbour story",\n    "URL": "https://chat.deepseek.com/a/chat/s/1f3c",\n    "LINKED": "Harbour story",\n    "TITLE": "AI page \xB7 DeepSeek",\n    "PILL": [\n      "Profile and site"\n    ],\n    "LINK_TEXT": "Linked to chat: Harbour story"\n  },\n  "MOVE_TO": [\n    "Top level (no folder)",\n    "Worlds",\n    "Drafts"\n  ],\n  "FULL_TEXT": "[Master prompt]\\nYou are a careful story editor.\\n\\n[Story & Prose]\\nWrite vivid, concrete prose. Keep the user\'s voice.\\n\\n[Your message]\\nWrite the opening of a harbour story at dawn."\n}\n';
@@ -4163,28 +4158,28 @@ color #ffffff
   var WELCOME_LAY = `// TRY 1: PP first launch, from ui-redesign/SPEC.md "Welcome and log in". Not tested, up for refinement.
 // Full screen. Log in happens inside the real site view; a card there says when PP sees you are in.
 
-# Welcome + hd
-## PromptPipe T + ac
-## Your prompts, your sites, one place. T_hint + ac
+# Welcome -- hd
+## PromptPipe T -- ac
+## Your prompts, your sites, one place. T_hint -- ac
 ## Use the AI chat sites you already have, with your own prompts and profiles. T
 ## Start b_prim > Pick a site
 
 # Pick a site
 ## Which chat site do you want to use? T
-## @SITES L x :: @PICKED + c
+## @SITES L x :: @PICKED -- c
 ### @NAME
-## Next b_prim > Log in + hd@PICKED-
+## Next b_prim > Log in -- hd@PICKED-
 ## Later @skip_login
 
 # Log in
-## @PICKED_TEXT T + bd@LOGIN_STATE
+## @PICKED_TEXT T -- bd@LOGIN_STATE
 ## PromptPipe has no AI of its own. It uses the chat site for you, like you would. T
 ## How it works
 ### 1. Tap Open site. T
 ### 2. Log in like normal. T
 ### 3. Come back here. T
 ## Open site b_prim @open_login > Site view
-## Good to know + ec
+## Good to know -- ec
 ### You log in on the site's own page, not in a PromptPipe form. T
 ### Use an account you can afford to lose. T
 ### Sites may limit automated use. T
@@ -4192,15 +4187,15 @@ color #ffffff
 ## Later @skip_login
 
 // The site's own page, with a card at the bottom while you log in.
-# Site view + hd | @SV.TITLE T
-## @PAGES L x :: @SV.PAGE + ct
-### @NAME + bd@STATE
+# Site view -- hd | @SV.TITLE T
+## @PAGES L x :: @SV.PAGE -- ct
+### @NAME -- bd@STATE
 ## Address t :: @SV.URL | \u21BB @reload
 ## The site page shows here. T_hint
-## Logging in + ab hd@LOGGED_IN
+## Logging in -- ab hd@LOGGED_IN
 ### Log in like normal. PromptPipe tells you when it sees you are in. T
 ### I am logged in @mark_logged_in
-## Logged in + ab hd@LOGGED_IN-
+## Logged in -- ab hd@LOGGED_IN-
 ### Logged in. I can see the chat box. T
 ### Done @done_login
 `;
