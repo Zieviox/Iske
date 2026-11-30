@@ -36,7 +36,7 @@ function listRow(n, cx, it, L, pos) {
   const cx2 = { ...cx, scope, key: L.k + '|' + it.i, part: null, inh: n.inh, headParts: null, pick: L.pick };
   return { k: cx2.key, card: L.selectable || L.movable, id: it.id,
     check: L.selecting ? { on: L.sel.includes(it.id), change: { t: 'sel', k: L.k, id: it.id } } : null,
-    move: L.movable ? { pos, buttons: L.selecting } : null,
+    move: L.movable ? { pos, buttons: L.selecting || !L.selectable, handle: !L.selecting } : null,
     kids: lines.map(c => render(c, cx2)).filter(Boolean) };
 }
 
@@ -133,7 +133,8 @@ export function renderChips(n, cx) {
   const items = pickChoices(n, cx).map((c, i) => {
     const tn = [c.node, n].find(x => x && (x.nav || fnName(x)));
     const act = tn ? tapAct(tn, c.label, fnName(tn), atOf(c.cx || cx)) : { t: 'chip', k, path: r && r.path ? r.path : null, label: c.label };
-    return { k: k + '#' + i, label: c.label, on: !tn && cur.includes(c.label), act, look };
+    const drop = act.t === 'go' && act.nav.type === '>>';
+    return { k: k + '#' + i, label: c.label, on: !tn && cur.includes(c.label), act, look, drop };
   });
   const cap = n.titleRef ? (n.title ? fillRefs(n.title, cx) : '') : labelOf(n, cx);
   return { t: 'chips', k, cap: cap || null, items };

@@ -47,5 +47,5 @@ export const ICONS = {
   '⋮': 'more_vert', '+': 'add', '📌': 'push_pin', '☰': 'menu', '✓': 'check', '⌕': 'search', '›': 'chevron_right',
   '▾': 'arrow_drop_down', '⌄': 'expand_more', '🔍': 'search', '⌃': 'expand_less', '▴': 'arrow_drop_up',
   '⋮⋮': 'drag_indicator', '✎': 'edit', '◂': 'chevron_left', '⊕': 'add_circle', '⤢': 'open_in_full', '■': 'stop',
-  '▸': 'chevron_right', '↻': 'refresh', '⋯': 'more_horiz',
+  '▸': 'chevron_right', '↻': 'refresh', '⋯': 'more_horiz', '↑': 'arrow_upward', '↓': 'arrow_downward',
 };

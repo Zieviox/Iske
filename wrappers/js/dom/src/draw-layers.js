@@ -3,11 +3,19 @@
 
 import { v, t } from './vdom.js';
 import { draw, register, send } from './draw.js';
-import { placeTitle, placeTip, placeGuide, placeJump } from './measure.js';
+import { placeTitle, placeTip, placeGuide, placeJump, placeMenu } from './measure.js';
+
+// A chip or icon button pressed in a top bar: a pop-up it opens draws as a menu under it.
+function noteOpener(D, e) {
+  const at = (e.composedPath && e.composedPath()[0]) || e.target;
+  const el = at.closest && at.closest('.chip, .iconbtn');
+  D.opener = el ? { rect: el.getBoundingClientRect(), at: Date.now() } : null;
+}
 
 function drawBar(node, D) {
   if (!node) return null;
-  return v('div', node.center ? 'topbar center' : 'topbar', [draw(node.row, D)], { key: node.k, after: placeTitle });
+  return v('div', node.center ? 'topbar center' : 'topbar', [draw(node.row, D)],
+    { key: node.k, after: placeTitle, on: { pointerdown: e => noteOpener(D, e) } });
 }
 
 function drawScreen(node, D, cls = 'screen') {
@@ -33,11 +41,29 @@ function focusIn(el) {
   if (first) first.focus({ preventScroll: true });
 }
 
+// A panel is an M3 dialog, or an M3 menu when a top-bar chip or icon button opened it:
+// no title, no dimming, placed under its opener (see placeMenu).
 function drawPanel(node, D) {
   const m = { enter: D.spec(node.motion.enter, false), exit: D.spec(node.motion.exit, true) };
-  const box = v('div', 'floatp', [node.title ? t('div', 'fhead', node.title) : null, drawScreen({ k: node.k + '|scr', kids: node.kids }, D, 'screen fbody')],
-    { attrs: { role: 'dialog', 'aria-modal': 'true' }, on: { click: e => e.stopPropagation() }, after: focusIn });
-  return v('div', 'scrim center', [box], { key: node.k, on: { click: send(D, node.close, node.k) }, motion: scrimMotion(m, D) });
+  const at = D.anchors[node.k];
+  const body = drawScreen({ k: node.k + '|scr', kids: node.kids }, D, 'screen fbody');
+  const box = at
+    ? v('div', 'floatp menu', [body], { attrs: { role: 'menu' }, on: { click: e => e.stopPropagation() }, after: el => placeMenu(el, at) })
+    : v('div', 'floatp', [node.title ? t('div', 'fhead', node.title) : null, body],
+      { attrs: { role: 'dialog', 'aria-modal': 'true' }, on: { click: e => e.stopPropagation() }, after: focusIn });
+  return v('div', at ? 'scrim menu' : 'scrim center', [box], { key: node.k, on: { click: send(D, node.close, node.k) }, motion: scrimMotion(m, D) });
+}
+
+// Each panel keeps the opener it had when it first showed; a press older than a second
+// (or a key) opened it some other way.
+function anchorPanels(pops, D) {
+  const was = D.anchors || {};
+  D.anchors = {};
+  pops.filter(p => p.t === 'panel').forEach(p => {
+    const fresh = D.opener && Date.now() - D.opener.at < 1000;
+    D.anchors[p.k] = p.k in was ? was[p.k] : fresh ? D.opener.rect : null;
+    if (!(p.k in was)) D.opener = null;
+  });
 }
 
 function drawNote(node, D) {
@@ -81,6 +107,7 @@ function follows(node, acc = []) {
 
 export function drawRoot(root, D) {
   D.follows = follows(root.screen);
+  anchorPanels(root.pops, D);
   const pops = root.pops.map(p => (p.t === 'drawer' ? drawDrawer : drawPanel)(p, D));
   const guide = root.guide ? drawGuide(root.guide, D) : [];
   return [drawBar(root.top, D), ...root.banners.map(b => drawNote(b, D)), drawScreen(root.screen, D), ...pops,

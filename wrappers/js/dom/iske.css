@@ -74,8 +74,10 @@ button.item{cursor:pointer}
 .fld.fill input[type=text],.fld.fill input[type=date]{padding:0 calc(16px*var(--u));border:0;border-radius:calc(16px*var(--u));background:var(--m-surface-container-high)}
 .fld.fill input[type=text]:focus,.fld.fill input[type=date]:focus{border:0;outline:calc(2px*var(--u)) solid var(--m-primary)}
 .fld input[type=range]{width:100%;min-height:calc(32px*var(--u));accent-color:var(--m-primary)}
-.mv{display:flex;gap:calc(2px*var(--u));flex:none}
-.mv button{border:0;background:var(--m-surface-container-high);color:var(--m-on-surface);border-radius:calc(8px*var(--u));width:calc(32px*var(--u));height:calc(32px*var(--u));font:inherit;line-height:1}
+/* Move arrows: M3 standard icon buttons, 48 touch target, on-surface-variant; dim (38%) at the ends. */
+.mv{display:flex;align-items:center;flex:none}
+.mv .item.iconbtn{color:var(--m-on-surface-variant);font-size:calc(24px*var(--u))}
+.mv .item.iconbtn:disabled{opacity:.38}
 .drag{cursor:grab;color:var(--m-on-surface-variant);padding:0 calc(2px*var(--u));font-size:calc(16px*var(--t));flex:none}
 .over{outline:calc(2px*var(--u)) solid var(--m-primary)}
 .chk{width:calc(22px*var(--u));height:calc(22px*var(--u));flex:none;accent-color:var(--m-primary)}
@@ -284,3 +286,11 @@ span.txt:not(.mdt){white-space:pre-line}
 
 .floatp .screen .item:not(.btn){padding-inline:calc(24px*var(--u))}
 .floatp .screen .cap,.floatp .screen .txt,.floatp .screen .item.btn,.floatp .screen .fld{margin-inline:calc(24px*var(--u))}
+
+/* M3 menu (MenuTokens): surface-container, CornerExtraSmall 4, elevation level 2, 112 to 280
+   wide, 8 above and below, items 48 high with 12 at the sides, LabelLarge. No dimming. */
+.scrim.menu{background:transparent;display:block}
+.floatp.menu{position:absolute;background:var(--m-surface-container);border-radius:calc(4px*var(--u));width:auto;min-width:calc(112px*var(--u));max-width:min(calc(100% - 16px*var(--u)),calc(280px*var(--u)));padding:calc(8px*var(--u)) 0;overflow-y:auto;box-shadow:0 1px 2px rgba(0,0,0,.3),0 2px 6px 2px rgba(0,0,0,.15)}
+.floatp.menu .screen .item:not(.btn){padding-inline:calc(12px*var(--u));min-height:calc(48px*var(--u));font-size:calc(14px*var(--t));font-weight:500;border-radius:0}
+/* M3 chip trailing icon (dropdown arrow): 18. */
+.chip>.chev{font-size:calc(18px*var(--u));margin-inline-start:calc(4px*var(--u))}

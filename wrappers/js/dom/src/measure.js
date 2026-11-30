@@ -104,3 +104,16 @@ export function fitTabs(bar) {
   if (!fits && on && !bar._seen) on.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   bar._seen = !fits;
 }
+
+// M3 menu (MenuTokens): under its opener, end-aligned with it when it sits past the middle,
+// else start-aligned; kept 8 inside the screen, scrolls when taller than the room below.
+export function placeMenu(menu, r) {
+  const ph = phoneOf(menu);
+  const p = ph.getBoundingClientRect();
+  const edge = 8 * unit(ph);
+  const w = menu.offsetWidth;
+  const left = r.left + r.width / 2 > p.left + p.width / 2 ? r.right - p.left - w : r.left - p.left;
+  const top = r.bottom - p.top;
+  Object.assign(menu.style, { left: Math.max(edge, Math.min(left, p.width - w - edge)) + 'px', top: top + 'px',
+    maxHeight: (p.height - top - edge) + 'px' });
+}

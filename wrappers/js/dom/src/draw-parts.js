@@ -73,14 +73,17 @@ function selectBar(node, D) {
     t('button', '', s.selecting ? 'Done' : 'Select', { on: { click: send(D, s.toggle, node.k) } })], { key: node.k + '|sel' });
 }
 
+// Arrows are the one-tap way to reorder (WCAG 2.5.7 Dragging Movements); the first row
+// can't go up nor the last down. The handle drags.
 function moveControls(row, list, D) {
   const m = row.move;
-  if (m.buttons) {
-    const btn = (label, title, to) => t('button', '', label, { attrs: { title }, on: { click: () => D.send({ t: 'move', k: list.k, from: m.pos, to }, row.k) } });
-    return v('div', 'mv', [btn('↑', 'Move up', m.pos - 1), btn('↓', 'Move down', m.pos + 1)]);
-  }
-  return v('span', 'handle', [glyph(D, '⋮⋮')], { attrs: { title: 'Drag to move' },
-    on: { pointerdown: e => D.drag(e, list.k, m.pos, row.k) } });
+  const last = list.rows.length - 1;
+  const btn = (label, title, to, off) => v('button', 'item iconbtn', [glyph(D, label)], { attrs: { title, 'aria-label': title },
+    props: { disabled: off }, on: { click: () => D.send({ t: 'move', k: list.k, from: m.pos, to }, row.k) } });
+  const handle = m.handle ? v('span', 'handle', [glyph(D, '⋮⋮')], { attrs: { title: 'Drag to move' },
+    on: { pointerdown: e => D.drag(e, list.k, m.pos, row.k) } }) : null;
+  if (!m.buttons) return handle;
+  return v('div', 'mv', [handle, btn('↑', 'Move up', m.pos - 1, m.pos <= 0), btn('↓', 'Move down', m.pos + 1, m.pos >= last)]);
 }
 
 function listRow(row, list, D) {
@@ -136,8 +139,8 @@ function drawDropdown(node, D) {
 }
 
 function drawChips(node, D) {
-  const chips = node.items.map(it => dress(v('button', it.on ? 'chip on' : 'chip', [t('span', 'tl', it.label)],
-    { key: it.k, on: { click: send(D, it.act, node.k) } }), it.look));
+  const chips = node.items.map(it => dress(v('button', it.on ? 'chip on' : 'chip', [t('span', 'tl', it.label), it.drop ? glyph(D, '▾', 'chev') : null],
+    { key: it.k, attrs: it.drop ? { 'aria-haspopup': 'menu' } : {}, on: { click: send(D, it.act, node.k) } }), it.look));
   return v('div', 'grp', [node.cap ? t('div', 'cap', node.cap) : null, v('div', 'chips', chips, { key: node.k + '|bar' })]);
 }
 

@@ -53,7 +53,8 @@
         ],
         "label": "#a"
        },
-       "look": null
+       "look": null,
+       "drop": false
       },
       {
        "k": "home|2#1",
@@ -67,7 +68,8 @@
         ],
         "label": "#b"
        },
-       "look": null
+       "look": null,
+       "drop": false
       }
      ]
     },
