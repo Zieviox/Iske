@@ -121,3 +121,10 @@ test('a move carries its start in pos; from stays the source row key', () => {
   s = send(s, { t: 'move', k, pos: 1, to: 3, from: 'row:1' });
   assert.deepEqual(s.store.data.ITEMS.map(x => x.NAME), ['d', 'b', 'c', 'a']);
 });
+
+test('a later group with the same name replaces it, -- ad adds its lines', () => {
+  const both = '# Home\n## One T\n\n# Home -- ad\n## Two T\n\n# Menu\n## A T\n\n# Menu\n## B T\n';
+  const app = createApp({ layout: both });
+  assert.deepEqual(app.groups.home.children.map(c => c.title), ['One', 'Two']);
+  assert.deepEqual(app.groups.menu.children.map(c => c.title), ['B']);
+});

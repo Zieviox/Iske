@@ -29,6 +29,14 @@ function lintNode(n, groups, warn) {
   [...(n.parts || []), ...(n.barParts || []), ...n.children].forEach(c => lintNode(c, groups, warn));
 }
 
+// A later group with the same name replaces the earlier one; with "-- ad" it adds its lines instead.
+function groupAdd(map, g) {
+  const key = g.title.toLowerCase();
+  const old = map[key];
+  const adds = g.mods.some(m => m.id === 'ad');
+  map[key] = adds && old ? { ...old, children: [...old.children, ...g.children] } : g;
+}
+
 // mcu: Material's colour library, or null to keep the default colours.
 export function createApp({ layout, style = '', mcu = null }) {
   const warnings = [];
@@ -37,7 +45,7 @@ export function createApp({ layout, style = '', mcu = null }) {
   const tree = parseLayout(layout, warn);
   const groups = {};
   const defs = {};
-  tree.forEach(g => { (g.isDef ? defs : groups)[g.title.toLowerCase()] = g; });
+  tree.forEach(g => groupAdd(g.isDef ? defs : groups, g));
   tree.forEach(n => lintNode(n, groups, warn));
   const sizing = { u: st.scale / 100, t: (st.scale / 100) * (st['text-scale'] / 100),
     grouped: st.lists === 'grouped', density: -(st.density || 0) * 4 };
