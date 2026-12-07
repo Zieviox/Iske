@@ -23,7 +23,7 @@ function renderNode(n, cx) {
   if (n.kind === 'T' || n.kind === 'I') return renderText(n, cx);
   const leaf = !n.children.length || n.input;
   const input = n.input || (leaf && cx.inh ? cx.inh.input : null);
-  const iS = n.input ? n.iS : (input ? cx.inh.iS : null);
+  const iS = n.input ? n.iS : (input ? cx.inh.iS : n.iS);
   const fn = fnName(n);
   if (input !== 'x' && (n.nav || (fn && !input) || input === 'b')) return renderButton(n, cx, fn, iS);
   if (input) return renderControl(n, cx, input, iS);

@@ -121,7 +121,8 @@ function takeLetters(tk) {
     const x = tk[tk.length - 1];
     const m = x.t && x.t.match(LETTER);
     if (!m) break;
-    found.unshift({ id: m[1], style: m[2] ? m[2].replace(/^_/, '') : null });
+    const id = m[2] || m[3];
+    found.unshift({ id: m[1] || null, style: id ? id.replace(/^_/, '') : null });
     tk.pop();
   }
   return found;
@@ -132,7 +133,8 @@ function takeLetters(tk) {
 function applyLetters(letters, n, warn) {
   let afterL = false;
   letters.forEach(l => {
-    if ('LTICU'.includes(l.id)) {
+    if (!l.id) n.iS = l.style;
+    else if ('LTICU'.includes(l.id)) {
       if (n.kind) warn(`line ${n.line}: two structure letters (${n.kind}, ${l.id})`);
       n.kind = l.id;
       n.kS = l.style;

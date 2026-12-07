@@ -3,6 +3,7 @@
 
 import { ROLES } from './grammar.js';
 import { seedRoles, fillModes } from './colours.js';
+import { tintRoles } from './tint.js';
 // A style on one line: "id prop:value ...", or a colour "%name #main #other".
 function parseStyleLine(t, i, out, warn) {
   const [id, ...rest] = t.split(/\s+/);
@@ -63,7 +64,10 @@ export function parseStyle(src, warn = () => {}, mcu = null) {
     else if (cur) blockLine(cur, t, i, warn);
     else parseStyleLine(t, i, out, warn);
   });
-  seedRoles(out, mcu);
+  if (mcu) seedRoles(out, mcu);
+  else tintRoles(out);
   Object.keys(out.given).forEach(name => fillModes(name, out, mcu));
+  // M3 switch: the selected track is the primary colour (SwitchTokens SelectedTrackColor).
+  if (!out.given['toggle-on']) out.roles['toggle-on'] = [...out.roles.primary];
   return out;
 }

@@ -128,3 +128,17 @@ test('a later group with the same name replaces it, -- ad adds its lines', () =>
   assert.deepEqual(app.groups.home.children.map(c => c.title), ['One', 'Two']);
   assert.deepEqual(app.groups.menu.children.map(c => c.title), ['B']);
 });
+
+test('a style ID alone styles a tap row (_error)', () => {
+  const app = createApp({ layout: '# Home\n## Delete _error @del\n', style: '# error\ncolor %error\n' });
+  const row = view(app, { state: initState(app), data: {} }).root.screen.kids[0];
+  assert.equal(row.look.fg, app.roles.error[0]);
+  assert.deepEqual(app.warnings, []);
+});
+
+test('without the colour library the switch follows primary and neutrals take its hue', () => {
+  const app = createApp({ layout: '# Home\n', style: 'main dark\n%primary #f0a068 #8d4e1e\n' });
+  assert.deepEqual(app.roles['toggle-on'], app.roles.primary);
+  const [r, , b] = [1, 3, 5].map(i => parseInt(app.roles.surface[0].slice(i, i + 2), 16));
+  assert.ok(r > b, `light surface is warm: ${app.roles.surface[0]}`);
+});

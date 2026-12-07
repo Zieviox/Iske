@@ -53,7 +53,9 @@ export function springSamples(scheme, name) {
   return { samples: pts.filter((_, i) => i % step === 0).concat(1), time: t * 1000 };
 }
 
-// Timing for one animation; closing swaps a decelerate curve for its accelerate twin.
+// Timing for one animation; closing swaps a decelerate curve for its accelerate twin and is at
+// most short4 (200 ms): M3 easing and duration, emphasized accelerate for exits at 200 ms, so a
+// leaving drawer is gone before what opened over it is read.
 function timing(motion, a, closing) {
   const e = String(a.ease || 'standard');
   const sp = e.match(/^spring\s+(\w+)$/);
@@ -64,8 +66,9 @@ function timing(motion, a, closing) {
   const four = e.split(/[\s,]+/).map(Number);
   let cubic = EASES[e] || (four.length === 4 && four.every(x => !isNaN(x)) ? four : EASES.standard);
   const twin = EASES[e.replace('decelerate', 'accelerate')];
-  if (closing && twin) cubic = twin;
-  return { time: TIMES[a.time] || +a.time || 300, ease: { cubic } };
+  const time = TIMES[a.time] || +a.time || 300;
+  if (closing && twin) return { time: Math.min(time, TIMES.short4), ease: { cubic: twin } };
+  return { time, ease: { cubic } };
 }
 
 // Everything a wrapper needs to play a named animation, or null for none.

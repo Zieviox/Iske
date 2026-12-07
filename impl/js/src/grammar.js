@@ -12,8 +12,8 @@ export const ROLES = {
   'error': ['#ba1a1a', '#ffb4ab'],
   'on-error': ['#ffffff', '#690005'],
   'surface-container': ['#edeef4', '#26262a'],
-  'surface-container-high': ['#e1e2e9', '#323236'],
-  'surface-container-highest': ['#e3e2e6', '#35343a'],
+  'surface-container-high': ['#e7e8ef', '#323236'],
+  'surface-container-highest': ['#e1e2e9', '#35343a'],
   'surface-container-low': ['#f3f3fa', '#1b1b1f'],
   'outline-variant': ['#c4c6d0', '#44474f'],
   'toggle-on': ['#2457d6', '#4a72d6'],
@@ -26,7 +26,9 @@ export const ROLES = {
   'warn': ['#9a6400', '#e8b04b'],
 };
 
-export const LETTER = /^([LTICU]|dt|[btxs])(\d+|_[\w-]+)?$/;
+// A letter with an optional style ID (b12, b_danger), or a style ID alone (_error) on a line
+// with no letter, like a tap row.
+export const LETTER = /^(?:([LTICU]|dt|[btxs])(\d+|_[\w-]+)?|(_[\w-]+))$/;
 export const MODS = ['c', 'ct', 'cd', 'm', 'k', 'e', 'ec', 'i', 'n', 'ac', 'as', 'ae', 'ab', 'at', 'hd', 'ht', 'st', 'sr', 'ts', 'bn', 'gd', 'nm', 'pl', 'bu', 'fl', 'ml', 'bd', 'ad'];
 // Drawer: d, then f (full) and one side: s start, e end, u up, b bottom (default). dfu = full, from the top.
 export const DRAWER = /^df?[seub]?$/;
