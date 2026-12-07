@@ -51,7 +51,13 @@ function seedFor(out, mode) {
   return [0, c / 8, h];
 }
 
-// Tints the defaults of the neutral roles you didn't write, in both modes.
+// The roles built from primary's hue, as [role, light tone, dark tone, chroma]: on-primary at
+// primary's own chroma; the secondary family at chroma 16 (M3 tonal spot secondary).
+const FROM_PRIMARY = [['on-primary', 100, 20, null], ['inverse-primary', 80, 40, null],
+  ['secondary-container', 90, 30, 16], ['on-secondary-container', 10, 90, 16]];
+
+// Tints the defaults of the neutral roles you didn't write, in both modes, and builds the
+// roles that follow primary's hue (on-primary, secondary container) from the primary you wrote.
 export function tintRoles(out) {
   [0, 1].forEach(mode => {
     const seed = seedFor(out, mode);
@@ -61,5 +67,15 @@ export function tintRoles(out) {
     });
     tint(NEUTRAL, Math.min(seed[1], 6));
     tint(VARIANT, Math.min(seed[1] * 2, 12));
+  });
+  if (out.given.primary) primaryRoles(out);
+}
+
+function primaryRoles(out) {
+  FROM_PRIMARY.filter(([n]) => !out.given[n]).forEach(([n, light, dark, chroma]) => {
+    [0, 1].forEach(mode => {
+      const [, c, h] = lch(out.roles.primary[mode]);
+      out.roles[n][mode] = hexOf(mode ? dark : light, chroma === null ? c : Math.min(c, chroma), h);
+    });
   });
 }

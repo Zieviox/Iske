@@ -142,3 +142,17 @@ test('without the colour library the switch follows primary and neutrals take it
   const [r, , b] = [1, 3, 5].map(i => parseInt(app.roles.surface[0].slice(i, i + 2), 16));
   assert.ok(r > b, `light surface is warm: ${app.roles.surface[0]}`);
 });
+
+test('a second line with ae is trailing text; m@DATA moves only while it holds; list-item expandables are tree items', () => {
+  const layout = '# Home\n## @CHATS L -- m1 m@SEL\n### @NAME @open\n#### @WHEN T -- ae\n## @FOLDERS L\n### @NAME -- e\n#### Inside T\n';
+  const app = createApp({ layout });
+  const data = { CHATS: [{ NAME: 'A', WHEN: 'Nov 21' }], FOLDERS: [{ NAME: 'F' }], SEL: false };
+  const kids = s => view(app, { state: initState(app), data: { ...data, ...s } }).root.screen.kids;
+  const [chats, folders] = kids({});
+  assert.equal(chats.rows[0].kids[0].trail, 'Nov 21');
+  assert.equal(chats.rows[0].kids[0].subs.length, 0);
+  assert.equal(chats.rows[0].move, null);
+  assert.ok(kids({ SEL: true })[0].rows[0].move);
+  assert.equal(folders.rows[0].kids[0].tree, true);
+  assert.deepEqual(app.warnings, []);
+});

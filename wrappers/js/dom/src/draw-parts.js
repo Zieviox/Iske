@@ -53,15 +53,17 @@ function drawGroup(node, D) {
 }
 
 // M3 expandable list item: header row (label, tools, chevron), then its rows when open.
+// A tree item (an expandable that is a list's item) has its arrow first: › closed, ⌄ open.
 function expHead(node, D) {
   const lbl = node.iconOnly ? glyph(D, node.label, 'lbl') : t('span', 'lbl', node.label);
-  return v('div', 'item exh', [rowIcon(node.icon, D), v('span', 'main', [lbl]),
+  const chev = node.tree ? glyph(D, node.open ? '⌄' : '›', 'chev') : glyph(D, node.open ? '⌃' : '⌄', 'chev');
+  return v('div', 'item exh', [node.tree ? chev : null, rowIcon(node.icon, D), v('span', 'main', [lbl]),
     v('span', 'exhtools', node.tools.map(k => draw(k, D)), { on: { click: e => e.stopPropagation() } }),
-    glyph(D, node.open ? '⌃' : '⌄', 'chev')],
+    node.tree ? null : chev],
   { key: node.k + '|head', attrs: { role: 'button', tabindex: 0, 'aria-expanded': String(node.open) }, on: { click: send(D, node.toggle, node.k) } });
 }
 
-const drawExpand = (node, D) => v('div', 'grp exp', [expHead(node, D), ...node.kids.map(k => draw(k, D))]);
+const drawExpand = (node, D) => v('div', node.tree ? 'grp exp tree' : 'grp exp', [expHead(node, D), ...node.kids.map(k => draw(k, D))]);
 
 function drawSplit(node, D) {
   return v('div', 'split', node.cells.map((c, i) => v('div', c.fill ? 'splitcell fill' : 'splitcell', [draw(c.node, D)],

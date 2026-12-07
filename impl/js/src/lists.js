@@ -1,6 +1,6 @@
 // Lists, pick-one (tabs, dropdown), chips, reusable pieces, U inputs and "A | B" splits.
 
-import { hasMod, modOf, badges, refGet } from './data.js';
+import { hasMod, modOf, badges, refGet, allHold } from './data.js';
 import { kOf, under, labelOf, fillRefs, fnName, tapAct, atOf, ref, get, warn, ctxOf, dataRefOf, lookOf, R } from './ctx.js';
 import { expandable, markOf, isIconButton } from './rows.js';
 import { newNode } from './parse.js';
@@ -30,6 +30,15 @@ function listOrder(n, k, items, cx) {
 // A data list with no children: each item is a row titled by the item.
 const itemLine = (n, item) => ({ ...newNode(n.line), title: String(item) });
 
+// An expandable that is itself a list's item (a folder in a list of folders) is a tree item,
+// not a section header: its own row, the arrow first, its rows indented under it.
+// (A composite's group of just that one line counts as the line.)
+function treeOf(node) {
+  if (node && node.t === 'expand') return { ...node, tree: true };
+  if (node && node.t === 'group' && !node.cap && node.kids.length === 1) return { ...node, kids: [treeOf(node.kids[0])] };
+  return node;
+}
+
 function listRow(n, cx, it, L, pos) {
   const scope = n.titleRef ? { params: cx.scope.params, itemPath: it.itemPath } : cx.scope;
   const lines = !n.titleRef ? [it.node] : n.children.length ? n.children : [itemLine(n, it.item)];
@@ -37,7 +46,7 @@ function listRow(n, cx, it, L, pos) {
   return { k: cx2.key, card: L.selectable || L.movable, id: it.id,
     check: L.selecting ? { on: L.sel.includes(it.id), change: { t: 'sel', k: L.k, id: it.id } } : null,
     move: L.movable ? { pos, buttons: L.selecting || L.arrows, handle: !L.selecting } : null,
-    kids: lines.map(c => render(c, cx2)).filter(Boolean) };
+    kids: lines.map(c => treeOf(render(c, cx2))).filter(Boolean) };
 }
 
 function listBody(n, cx, k) {
@@ -46,11 +55,13 @@ function listBody(n, cx, k) {
   const selectable = hasMod(n, 'k');
   const sel = (cx.state.sel[k] || []).filter(id => items.some(it => it.id === id));
   const pr = hasMod(n, 'c') && n.refs.length ? ref(cx, n.refs[n.refs.length - 1]) : null;
-  const L = { k, sel, selectable, selecting: selectable && !!cx.state.selMode[k], movable: hasMod(n, 'm'),
+  // "m@DATA" (as hd@DATA): it moves only while the data holds, like a select mode kept in data.
+  const movable = hasMod(n, 'm') && allHold(n, 'm', cx.scope, ctxOf(cx));
+  const L = { k, sel, selectable, selecting: selectable && !!cx.state.selMode[k], movable,
     pick: hasMod(n, 'c') ? { k, ref: pr, dir: n.dir } : null };
   // Plain m: arrows always (WCAG 2.5.7). k or a drag group (m1) has its own single-pointer way.
-  L.arrows = L.movable && !selectable && !(modOf(n, 'm') || {}).num;
-  const m = modOf(n, 'm');
+  L.arrows = L.movable && !selectable && !n.mods.some(x => x.id === 'm' && (x.num || x.src));
+  const m = n.mods.find(x => x.id === 'm' && x.num);
   const group = m && m.num && path ? String(m.num) : null;
   cx.out.lists[k] = { path, order, n: order.length, group };
   return { t: 'list', k, look: lookOf(cx, n.kS, n.line, 'L'), drop: group,

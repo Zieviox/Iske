@@ -65,8 +65,8 @@ export function parseStyle(src, warn = () => {}, mcu = null) {
     else parseStyleLine(t, i, out, warn);
   });
   if (mcu) seedRoles(out, mcu);
-  else tintRoles(out);
   Object.keys(out.given).forEach(name => fillModes(name, out, mcu));
+  if (!mcu) tintRoles(out);
   // M3 switch: the selected track is the primary colour (SwitchTokens SelectedTrackColor).
   if (!out.given['toggle-on']) out.roles['toggle-on'] = [...out.roles.primary];
   return out;

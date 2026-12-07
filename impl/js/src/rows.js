@@ -30,13 +30,17 @@ export function markOf(n, cx) {
 // U lines (hold, rclick, hover) attach to the row instead of showing.
 export function subLines(n, cx) {
   return n.children.map(c => (isPlainText(c)
-    ? { t: 'text', k: kOf(c, cx), text: labelOf(c, cx), format: 'bold', sub: true }
+    ? { t: 'text', k: kOf(c, cx), text: labelOf(c, cx), format: 'bold', sub: true, ...(hasMod(c, 'ae') ? { align: 'end' } : {}) }
     : render(c, cx))).filter(Boolean);
 }
 
+// A second line with "ae" goes to the row's end: M3 list item trailing supporting text
+// (ListTokens TrailingSupportingTextFont LabelSmall), like a chat's time.
 function liftInputs(row) {
+  const trail = row.subs.find(s => s.t === 'text' && s.align === 'end');
+  if (trail) row.trail = trail.text;
   const us = row.subs.filter(s => s.t === 'u');
-  row.subs = row.subs.filter(s => s.t !== 'u');
+  row.subs = row.subs.filter(s => s.t !== 'u' && s !== trail);
   us.forEach(u => {
     if (u.triggers.includes('hold')) row.on.hold = u.act;
     if (u.triggers.includes('rclick')) row.on.menu = u.act;

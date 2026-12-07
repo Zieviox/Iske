@@ -140,7 +140,7 @@ function rowMain(node, D, iconOnly) {
 
 function rowEnd(node, D) {
   const m = node.mark;
-  const end = [m ? (m.dot ? t('span', 'dot', '') : t('span', 'badge', m.text)) : null];
+  const end = [node.trail ? t('span', 'trail', node.trail) : null, m ? (m.dot ? t('span', 'dot', '') : t('span', 'badge', m.text)) : null];
   if (node.chev) end.push(glyph(D, '›', 'chev'));
   if (node.radio) end.push(t('span', 'rad' + (node.radio.on ? ' on' : ''), ''));
   if (node.toggle) end.push(toggle(node, D));
