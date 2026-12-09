@@ -38,12 +38,12 @@ function textBox(node, D) {
   // The box is as tall as its text and the wrapper around it scrolls: Android hides a selection
   // handle scrolled out of a scrolling container, not one scrolled out of a text box that
   // scrolls itself (it was drawn over the screen above; PP bug, fixed before in 09be986).
-  const style = { 'max-height': `calc(${node.maxLines} * 24px * var(--t) + 16px * var(--u))` };
+  const style = node.fill ? {} : { 'max-height': `calc(${node.maxLines} * 24px * var(--t) + 16px * var(--u))` };
   const on = inputOn(node, D);
   const input = e => { fitBox(e.target); on.input(e); };
   const area = { tag: 'textarea', attrs: { rows: 1, ...attrs }, props, on: { ...on, input }, after: fitBox };
   const label = node.label ? t('span', 'lbl', node.label) : null;
-  return v('label', 'fld grow', [label, v('div', 'boxscroll', [area], { style }), helpSpan(node)]);
+  return v('label', node.fill ? 'fld grow fillh' : 'fld grow', [label, v('div', 'boxscroll', [area], { style }), helpSpan(node)]);
 }
 
 const drawField = (node, D) => dress(node.variant ? textBox(node, D) : plainField(node, D), node.look);

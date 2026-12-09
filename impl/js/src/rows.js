@@ -128,9 +128,12 @@ function renderField(n, cx, input, model) {
 // is the placeholder in both.
 // With "fl" a growing box is a form field: the title is its label above a filled container.
 function renderTextBox(n, cx, model, variant) {
-  const lines = variant === 'grow' ? modOf(n, 'ml').num || 4 : 1;
+  // "ml" with no number: the box fills the screen's free height and scrolls inside past that
+  // (M3 full-screen dialog body, an editor page); "ml6" grows to 6 lines.
+  const fill = variant === 'grow' && !modOf(n, 'ml').num;
+  const lines = variant === 'grow' ? modOf(n, 'ml').num || null : 1;
   const label = variant === 'grow' && hasMod(n, 'fl') ? labelOf(n, cx) : null;
-  return { t: 'field', k: kOf(n, cx), input: 'text', variant, maxLines: lines, label, placeholder: label ? null : labelOf(n, cx),
+  return { t: 'field', k: kOf(n, cx), input: 'text', variant, maxLines: lines, ...(fill ? { fill: true } : {}), label, placeholder: label ? null : labelOf(n, cx),
     value: model.value ?? '', readOnly: model.readOnly, help: helpOf(n, cx), change: model.change };
 }
 

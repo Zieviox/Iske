@@ -174,3 +174,11 @@ test('a captioned list keeps its | parts in the caption row', () => {
   assert.equal(list.cap, 'Blocks');
   assert.equal(list.capTools[0].label, 'Reorder');
 });
+
+test('ml with no number fills; ml6 grows to 6 lines', () => {
+  const app = createApp({ layout: '# Home\n## A t -- ml\n## B t -- ml6\n' });
+  const [a, b] = view(app, { state: initState(app), data: {} }).root.screen.kids;
+  assert.equal(a.fill, true);
+  assert.equal(b.maxLines, 6);
+  assert.equal(b.fill, undefined);
+});
