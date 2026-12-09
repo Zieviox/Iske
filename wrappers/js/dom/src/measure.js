@@ -53,7 +53,7 @@ export function placeGuide(card) {
   if (!card._scrolled) el.scrollIntoView({ block: 'nearest' });
   card._scrolled = true;
   place();
-  ph.querySelectorAll('.screen').forEach(s => { if (!s._guide) s.addEventListener('scroll', () => s._guideFn && s._guideFn()); s._guide = 1; s._guideFn = place; });
+  ph.querySelectorAll('.screen, .scroll').forEach(s => { if (!s._guide) s.addEventListener('scroll', () => s._guideFn && s._guideFn()); s._guide = 1; s._guideFn = place; });
 }
 
 const fromBottom = s => s.scrollHeight - s.scrollTop - s.clientHeight;
@@ -63,14 +63,14 @@ const fromBottom = s => s.scrollHeight - s.scrollTop - s.clientHeight;
 export function placeJump(pill, f, D) {
   const ph = phoneOf(pill);
   const list = byKey(ph, f.k);
-  const scr = list && list.closest('.screen');
+  const scr = list && (list.closest('.scroll') || list.closest('.screen'));
   if (!scr) return (pill.hidden = true);
   const show = () => {
     const fb = fromBottom(scr);
     const low = fb < f.seenUnder;
     if (scr._low !== low) { scr._low = low; D.send({ ...f.report, low }, f.k); }
     pill.hidden = !(f.unseen > 0 || fb > f.showOver);
-    const bar = scr.querySelector('.stick-b');
+    const bar = scr.parentElement && scr.parentElement.querySelector(':scope>.botbar');
     const edge = (bar || scr).getBoundingClientRect()[bar ? 'top' : 'bottom'];
     pill.style.bottom = (ph.getBoundingClientRect().bottom - edge + 12) + 'px';
   };
@@ -84,7 +84,7 @@ export function placeJump(pill, f, D) {
 // A scroll effect from the impl: a list's screen to its end, or a row to the top.
 export function scrollTo(root, e) {
   const list = byKey(root, e.k);
-  const scr = list && list.closest('.screen');
+  const scr = list && (list.closest('.scroll') || list.closest('.screen'));
   if (!scr) return;
   const row = e.row != null ? list.querySelectorAll('.row')[e.row] : null;
   if (row) row.scrollIntoView({ behavior: 'smooth', block: 'start' });

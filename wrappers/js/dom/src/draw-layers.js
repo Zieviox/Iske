@@ -18,10 +18,16 @@ function drawBar(node, D) {
     { key: node.k, after: placeTitle, on: { pointerdown: e => noteOpener(D, e) } });
 }
 
+// A screen: its lines scroll; lines with "ab" are a bar under them, outside the scroll
+// (M3 bottom app bar / the reference apps' message bar), so the bar is at the bottom however
+// short the content is.
 function drawScreen(node, D, cls = 'screen') {
-  const kids = node.kids.map(k => draw(k, D));
+  const low = node.kids.filter(k => k && k.stick === 'bottom');
+  const kids = node.kids.filter(k => !low.includes(k)).map(k => draw(k, D));
   if (node.empty) kids.push(t('div', 'sub2', node.empty));
-  return v('div', cls, kids, { key: node.k });
+  if (!low.length) return v('div', cls, kids, { key: node.k });
+  const scroll = v('div', 'scroll', kids, { key: node.k + '|scroll' });
+  return v('div', cls, [scroll, v('div', 'botbar', low.map(k => draw(k, D)), { key: node.k + '|bar' })], { key: node.k });
 }
 
 const scrimMotion = (box, D) => ({ enter: box.enter && { ...box.enter, scrim: true }, exit: box.exit && { ...box.exit, scrim: true } });
