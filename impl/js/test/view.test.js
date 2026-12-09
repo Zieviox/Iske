@@ -166,3 +166,11 @@ test('e@DATA starts open while DATA holds; a style ID on an expandable header ma
   assert.equal(a.compact, true);
   assert.deepEqual(app.warnings, []);
 });
+
+test('a captioned list keeps its | parts in the caption row', () => {
+  const app = createApp({ layout: '# Home\n## Blocks @ROWS L | Reorder @r\n### @NAME T\n' });
+  const list = view(app, { state: initState(app), data: { ROWS: [{ NAME: 'a' }] } }).root.screen.kids[0];
+  assert.equal(list.t, 'list');
+  assert.equal(list.cap, 'Blocks');
+  assert.equal(list.capTools[0].label, 'Reorder');
+});

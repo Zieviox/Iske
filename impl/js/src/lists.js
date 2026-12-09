@@ -75,7 +75,11 @@ export function renderList(n, cx) {
   if (hasMod(n, 'cd')) return renderDropdown(n, cx, k);
   const cap = n.titleRef ? fillRefs(n.title, cx) : labelOf(n, cx);
   const cx2 = { ...cx, headParts: null };
-  if (!hasMod(n, 'e') && !hasMod(n, 'ec')) return { ...listBody(n, cx2, k), cap: cap || null };
+  if (!hasMod(n, 'e') && !hasMod(n, 'ec')) {
+    // A caption's "|" parts sit at the end of the caption row (M3 list subheader + trailing action).
+    const tools = (cx.headParts || []).map((p, i) => render(p, { ...cx, headParts: null, part: i + 1 })).filter(Boolean);
+    return { ...listBody(n, cx2, k), cap: cap || null, ...(tools.length ? { capTools: tools } : {}) };
+  }
   // An expandable list: its header row folds the rows; they play "expand" as they show.
   const ex = expandable(n, cx, cap, () => []);
   const body = ex.open ? listBody(n, cx2, k) : { t: 'list', k, look: null, drop: null, select: null, rows: [] };
@@ -191,7 +195,8 @@ function fills(p) {
 export function renderSplit(n, cx) {
   const first = n.parts[0];
   const tabs = hasMod(first, 'ct') || (first.kind === 'C' && hasMod(first, 'c'));
-  if (tabs || hasMod(first, 'e') || hasMod(first, 'ec')) return render(first, { ...cx, headParts: n.parts.slice(1) });
+  const captioned = first.kind === 'L' && !!first.title && !hasMod(first, 'cd') && !n.parts.slice(1).some(p => p.kind === 'L');
+  if (tabs || captioned || hasMod(first, 'e') || hasMod(first, 'ec')) return render(first, { ...cx, headParts: n.parts.slice(1) });
   const cells = n.parts.map((p, i) => {
     // A text after a part that already fills (a shortcut, a count) sizes to its content.
     const fill = fills(p) && !(p.kind === 'T' && n.parts.slice(0, i).some(fills));

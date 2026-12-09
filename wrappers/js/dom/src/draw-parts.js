@@ -115,7 +115,9 @@ function drawList(node, D) {
     const exp = v('div', 'grp exp', [expHead({ ...node.head, k: node.k }, D), ...rows], { key: node.k + '|exp', attrs: mg });
     return dress(v('div', 'grp', [exp], { attrs: fk }), node.look);
   }
-  return dress(v('div', 'grp', [node.cap ? t('div', 'cap', node.cap) : null, ...rows], { attrs: { ...fk, ...mg } }), node.look);
+  const cap = node.capTools ? v('div', 'caprow', [t('div', 'cap', node.cap || ''), ...node.capTools.map(k => draw(k, D))], { key: node.k + '|cap' })
+    : node.cap ? t('div', 'cap', node.cap) : null;
+  return dress(v('div', 'grp', [cap, ...rows], { attrs: { ...fk, ...mg } }), node.look);
 }
 
 const stopThen = f => e => { e.stopPropagation(); if (f) f(e); };
