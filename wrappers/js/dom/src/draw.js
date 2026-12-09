@@ -164,7 +164,17 @@ function drawRow(node, D) {
   const attrs = { ...described(node), ...(tap ? { role: 'button', tabindex: 0 } : {}) };
   const icon = rowIcon(node.icon, D);
   const vn = v(tag, cls, [icon, rowMain(node, D, iconOnly), ...rowEnd(node, D)], { attrs, on: hooks(node, D) });
-  return dress(vn, node.look);
+  return iconOnly && node.look && node.look.bg ? filledIcon(vn, node.look) : dress(vn, node.look);
+}
+
+// An icon button with a background is M3's filled icon button: a 40x40 round container
+// (FilledIconButtonTokens ContainerSize 40, CornerFull) inside the 48 target; its size is fixed.
+function filledIcon(vn, look) {
+  const { bg, width, radius, ...rest } = look;
+  const out = dress(vn, rest);
+  out.cls += ' filled';
+  out.style = { ...out.style, '--fill': bg };
+  return out;
 }
 
 // A row's leading icon: its Material Symbol when it has one and the font is on, else a letter tile.

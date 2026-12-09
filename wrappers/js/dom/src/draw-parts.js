@@ -57,10 +57,19 @@ function drawGroup(node, D) {
 function expHead(node, D) {
   const lbl = node.iconOnly ? glyph(D, node.label, 'lbl') : t('span', 'lbl', node.label);
   const chev = node.tree ? glyph(D, node.open ? '⌄' : '›', 'chev') : glyph(D, node.open ? '⌃' : '⌄', 'chev');
+  if (node.compact) return compactHead(node, D, lbl, chev);
   return v('div', 'item exh', [node.tree ? chev : null, rowIcon(node.icon, D), v('span', 'main', [lbl]),
     v('span', 'exhtools', node.tools.map(k => draw(k, D)), { on: { click: e => e.stopPropagation() } }),
     node.tree ? null : chev],
   { key: node.k + '|head', attrs: { role: 'button', tabindex: 0, 'aria-expanded': String(node.open) }, on: { click: send(D, node.toggle, node.k) } });
+}
+
+// A compact header: the label, the chevron right after it, then its tools; as wide as it needs.
+function compactHead(node, D, lbl, chev) {
+  const head = v('div', 'item exh compact', [lbl, chev], { key: node.k + '|head',
+    attrs: { role: 'button', tabindex: 0, 'aria-expanded': String(node.open) }, on: { click: send(D, node.toggle, node.k) } });
+  const tools = node.tools.map(k => draw(k, D));
+  return v('div', 'exhc', [dress(head, node.look), ...tools], { key: node.k + '|line' });
 }
 
 const drawExpand = (node, D) => v('div', node.tree ? 'grp exp tree' : 'grp exp', [expHead(node, D), ...node.kids.map(k => draw(k, D))]);

@@ -156,3 +156,13 @@ test('a second line with ae is trailing text; m@DATA moves only while it holds; 
   assert.equal(folders.rows[0].kids[0].tree, true);
   assert.deepEqual(app.warnings, []);
 });
+
+test('e@DATA starts open while DATA holds; a style ID on an expandable header makes it compact', () => {
+  const app = createApp({ layout: '# Home\n## @ROWS L\n### More _hint -- e@NEW\n#### Inside T\n', style: '# hint\ncolor %on-surface-variant\n' });
+  const rows = view(app, { state: initState(app), data: { ROWS: [{ NEW: true }, { NEW: false }] } }).root.screen.kids[0].rows;
+  const [a, b] = rows.map(r => r.kids[0]);
+  assert.equal(a.open, true);
+  assert.equal(b.open, false);
+  assert.equal(a.compact, true);
+  assert.deepEqual(app.warnings, []);
+});

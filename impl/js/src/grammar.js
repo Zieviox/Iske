@@ -50,4 +50,5 @@ export const ICONS = {
   '▾': 'arrow_drop_down', '⌄': 'expand_more', '🔍': 'search', '⌃': 'expand_less', '▴': 'arrow_drop_up',
   '⋮⋮': 'drag_indicator', '✎': 'edit', '◂': 'chevron_left', '⊕': 'add_circle', '⤢': 'open_in_full', '■': 'stop',
   '▸': 'chevron_right', '↻': 'refresh', '⋯': 'more_horiz', '↑': 'arrow_upward', '↓': 'arrow_downward',
+  '⧉': 'content_copy', '❝': 'format_quote', '↗': 'open_in_new',
 };

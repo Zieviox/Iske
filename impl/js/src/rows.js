@@ -1,8 +1,8 @@
 // Rows, buttons, toggles, fields, texts and groups as view-tree nodes.
 
 import { ICONS, NAMED_ICONS } from './grammar.js';
-import { modOf, tuckLines } from './data.js';
-import { kOf, under, labelOf, helpOf, fnName, tapAct, atOf, read, get, dataRefOf, isPlainText, lookOf, hasMod, R } from './ctx.js';
+import { modOf, tuckLines, allHold } from './data.js';
+import { kOf, under, labelOf, helpOf, fnName, tapAct, atOf, read, get, dataRefOf, isPlainText, lookOf, hasMod, ctxOf, R } from './ctx.js';
 
 const render = (n, cx) => R.render(n, cx);
 
@@ -172,11 +172,15 @@ export function renderGroup(n, cx) {
 
 // "+ e": M3 expandable list item; "+ ec" starts closed. Parts after "|" on the header
 // line sit in the header row. Rows play "expand" as they show and backwards as they go.
+// "e@DATA" starts open while DATA holds (as hd@DATA). A style ID alone on the header
+// (@LABEL _hint -- ec) makes it compact: the label and a small chevron inline, not a full row.
 export function expandable(n, cx, label, makeKids) {
   const k = kOf(n, cx);
-  const open = k in cx.state.open ? cx.state.open[k] : !hasMod(n, 'ec');
+  const cond = n.mods.some(m => m.id === 'e' && m.src);
+  const start = cond ? allHold(n, 'e', cx.scope, ctxOf(cx)) : !hasMod(n, 'ec');
+  const open = k in cx.state.open ? cx.state.open[k] : start;
   const tools = (cx.headParts || []).map((p, i) => render(p, { ...cx, headParts: null, part: i + 1 })).filter(Boolean);
   const shown = open ? makeKids().filter(Boolean).map(c => ({ ...c, motion: { enter: 'expand', exit: 'expand', ...c.motion } })) : [];
   return { t: 'expand', k, label, icon: iconOf(n, cx), iconOnly: !!ICONS[label], open, tools, kids: shown,
-    toggle: { t: 'open', k, was: open } };
+    toggle: { t: 'open', k, was: open }, ...(n.iS ? { compact: true, look: lookOf(cx, n.iS, n.line) } : {}) };
 }
