@@ -2813,9 +2813,10 @@ button.item{cursor:pointer}
 /* Move arrows: M3 standard icon buttons, 48 touch target, on-surface-variant; dim (38%) at the ends. */
 .mv{display:flex;align-items:center;flex:none}
 .mv .item.iconbtn{color:var(--m-on-surface-variant);font-size:calc(24px*var(--u))}
-/* Off (M3 disabled, "-- of"; also the move arrows at the ends): content 38%, no state layer,
-   same size. */
-.off,.item:disabled{opacity:.38;cursor:default}
+/* Off (M3 disabled, "-- of"; also the move arrows at the ends): content 38% (the container stays, as M3 list items),
+   no state layer, same size. */
+.off,.item:disabled{cursor:default}
+.off>*,.item:disabled>*{opacity:.38}
 :is(.off,.item:disabled):active::before{opacity:0}
 .drag{cursor:grab;color:var(--m-on-surface-variant);padding:0 calc(2px*var(--u));font-size:calc(16px*var(--t));flex:none}
 .over{outline:calc(2px*var(--u)) solid var(--m-primary)}
@@ -2971,6 +2972,8 @@ span.txt:not(.mdt){white-space:pre-line}
 /* chat looks (TRY) */
 :is(.seg,.phone)>.screen .plain :is(.item:not(.btn),.row){margin-inline:0;background:transparent;border-radius:0}
 :is(.seg,.phone)>.screen .plain :is(.item:not(.btn),.row)+:is(.item:not(.btn),.row){margin-top:calc(16px*var(--u))}
+/* ...and so do the top-level groups inside one item (a turn drawn as one item: your message, then the reply). */
+:is(.seg,.phone)>.screen .plain .row>.cell>.grp+.grp{margin-top:calc(16px*var(--u))}
 .plain{padding-inline:calc(16px*var(--u))}
 .screen .plain :is(.cap,.txt,.split,.fld,.chips,.item.btn){margin-inline:0}
 .plain .cap{padding:0 0 calc(4px*var(--u));font-size:calc(12px*var(--t));line-height:calc(16px*var(--t));color:var(--m-on-surface-variant)}
