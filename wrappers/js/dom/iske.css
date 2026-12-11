@@ -86,7 +86,11 @@ button.item{cursor:pointer}
 /* Move arrows: M3 standard icon buttons, 48 touch target, on-surface-variant; dim (38%) at the ends. */
 .mv{display:flex;align-items:center;flex:none}
 .mv .item.iconbtn{color:var(--m-on-surface-variant);font-size:calc(24px*var(--u))}
-.mv .item.iconbtn:disabled{opacity:.38}
+/* Off (M3 disabled, "-- of"; also the move arrows at the ends): content 38% (the container stays, as M3 list items),
+   no state layer, same size. */
+.off,.item:disabled{cursor:default}
+.off>*,.item:disabled>*{opacity:.38}
+:is(.off,.item:disabled):active::before{opacity:0}
 .drag{cursor:grab;color:var(--m-on-surface-variant);padding:0 calc(2px*var(--u));font-size:calc(16px*var(--t));flex:none}
 .over{outline:calc(2px*var(--u)) solid var(--m-primary)}
 .chk{width:calc(22px*var(--u));height:calc(22px*var(--u));flex:none;accent-color:var(--m-primary)}

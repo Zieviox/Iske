@@ -61,10 +61,18 @@ function addBadges(vn, list) {
 const STICK = { bottom: ' stick-b', top: ' stick-t' };
 const JUSTIFY = { center: 'center', start: 'flex-start', end: 'flex-end' };
 
+// An off line: M3 disabled (no taps, no state layer), same size.
+function turnOff(vn) {
+  vn.cls += ' off';
+  vn.attrs['aria-disabled'] = 'true';
+  if (vn.tag === 'button') vn.props = { ...(vn.props || {}), disabled: true };
+}
+
 function deco(vn, node, D) {
   vn.key = node.k;
   vn.attrs = { ...(vn.attrs || {}), 'data-k': node.k };
   if (node.lit) vn.cls += ' hl';
+  if (node.off) turnOff(vn);
   if (node.badges) addBadges(vn, node.badges);
   if (node.shape) (node.tuck ? vn.kids[0] : vn).cls += ' ' + node.shape;
   if (node.follow) vn.cls += ' follow';

@@ -1,0 +1,176 @@
+{
+ "root": {
+  "t": "app",
+  "k": "app",
+  "tipMode": false,
+  "top": {
+   "t": "bar",
+   "k": "bar:home",
+   "center": false,
+   "row": {
+    "t": "split",
+    "k": "bar:home|0|split",
+    "cells": [
+     {
+      "fill": true,
+      "node": {
+       "t": "text",
+       "k": "bar:home|0.0",
+       "text": "Home",
+       "format": "md-inline",
+       "look": {
+        "font": {
+         "size": 16,
+         "line": 24
+        },
+        "weight": 600
+       },
+       "help": null,
+       "on": {}
+      }
+     }
+    ]
+   }
+  },
+  "screen": {
+   "t": "screen",
+   "k": "screen:home",
+   "kids": [
+    {
+     "t": "row",
+     "k": "home|2",
+     "role": "button",
+     "label": "Send again",
+     "icon": null,
+     "subs": [],
+     "help": null,
+     "mark": null,
+     "on": {},
+     "variant": null,
+     "chev": false,
+     "look": null,
+     "off": true
+    },
+    {
+     "t": "row",
+     "k": "home|3",
+     "role": "button",
+     "label": "More ⋮",
+     "icon": null,
+     "subs": [],
+     "help": null,
+     "mark": null,
+     "on": {},
+     "variant": null,
+     "chev": false,
+     "look": null,
+     "off": true
+    },
+    {
+     "t": "row",
+     "k": "home|4",
+     "role": "button",
+     "label": "Add tag",
+     "icon": null,
+     "subs": [],
+     "help": null,
+     "mark": null,
+     "on": {},
+     "variant": null,
+     "chev": false,
+     "look": null,
+     "off": true
+    },
+    {
+     "t": "row",
+     "k": "home|5",
+     "role": "button",
+     "label": "Ready",
+     "icon": null,
+     "subs": [],
+     "help": null,
+     "mark": null,
+     "on": {
+      "tap": {
+       "t": "run",
+       "fn": "ready",
+       "label": "Ready"
+      }
+     },
+     "variant": null,
+     "chev": false,
+     "look": null
+    },
+    {
+     "t": "row",
+     "k": "home|6",
+     "role": "label",
+     "label": "Pin",
+     "icon": null,
+     "subs": [],
+     "help": null,
+     "mark": null,
+     "on": {},
+     "toggle": {
+      "on": true,
+      "readOnly": true,
+      "change": null
+     },
+     "look": null,
+     "off": true
+    },
+    {
+     "t": "field",
+     "k": "home|7",
+     "input": "text",
+     "label": "Name",
+     "value": "x",
+     "readOnly": true,
+     "range": null,
+     "step": null,
+     "ticks": 0,
+     "subs": [],
+     "help": null,
+     "look": null,
+     "off": true
+    },
+    {
+     "t": "row",
+     "k": "home|8",
+     "role": "button",
+     "label": "Always off",
+     "icon": null,
+     "subs": [],
+     "help": null,
+     "mark": null,
+     "on": {},
+     "variant": null,
+     "chev": false,
+     "look": null,
+     "off": true
+    }
+   ],
+   "empty": null
+  },
+  "banners": [],
+  "pops": [],
+  "toast": null,
+  "guide": null,
+  "tip": null
+ },
+ "warnings": [],
+ "effects": [
+  {
+   "type": "log",
+   "text": "off: the line is turned off"
+  },
+  {
+   "type": "run",
+   "fn": "ready"
+  },
+  {
+   "type": "log",
+   "text": "ran ready()"
+  }
+ ]
+}

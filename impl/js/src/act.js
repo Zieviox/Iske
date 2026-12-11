@@ -14,6 +14,9 @@ function blockedByGuide(before, a) {
   return !keysUnder(before.byKey[g.lit]).has(a.from);
 }
 
+// A tap from an off line ("-- of") does nothing, whoever sends it.
+const isOff = (before, a) => !!(a.from && before.byKey[a.from] && before.byKey[a.from].off);
+
 // In tooltip mode a tap shows the line's rich tooltip; "Do it" then runs what was tapped.
 function intercept(store, a, before) {
   if (store.state.tipMode && TAPS.includes(a.t) && a.from && !a.pass) {
@@ -50,6 +53,7 @@ function settle(store, before, after) {
 export function act(app, store, action, env = {}) {
   const before = view(app, store, env);
   const a = intercept(store, action, before);
+  if (a && TAPS.includes(a.t) && isOff(before, a)) return { store, effects: [{ type: 'log', text: 'off: the line is turned off' }] };
   if (!a) return { store, effects: [{ type: 'log', text: 'blocked: the guide lights another line' }] };
   let r = reduce(app, store, a, env);
   if (a.then) r = { ...reduce(app, r, { t: a.then }, env), effects: r.effects };

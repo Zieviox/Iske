@@ -29,7 +29,7 @@ export const ROLES = {
 // A letter with an optional style ID (b12, b_danger), or a style ID alone (_error) on a line
 // with no letter, like a tap row.
 export const LETTER = /^(?:([LTICU]|dt|[btxs])(\d+|_[\w-]+)?|(_[\w-]+))$/;
-export const MODS = ['c', 'ct', 'cd', 'm', 'k', 'e', 'ec', 'i', 'n', 'ac', 'as', 'ae', 'ab', 'at', 'hd', 'ht', 'st', 'sr', 'ts', 'bn', 'gd', 'nm', 'pl', 'bu', 'fl', 'ml', 'bd', 'ad'];
+export const MODS = ['c', 'ct', 'cd', 'm', 'k', 'e', 'ec', 'i', 'n', 'ac', 'as', 'ae', 'ab', 'at', 'hd', 'ht', 'of', 'st', 'sr', 'ts', 'bn', 'gd', 'nm', 'pl', 'bu', 'fl', 'ml', 'bd', 'ad'];
 // Drawer: d, then f (full) and one side: s start, e end, u up, b bottom (default). dfu = full, from the top.
 export const DRAWER = /^df?[seub]?$/;
 export const drawerOf = g => g && g.mods.find(m => DRAWER.test(m.id));

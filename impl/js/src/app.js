@@ -6,7 +6,7 @@ import { motionOf } from './motion.js';
 
 // Warns (never stops) when two conditions can't both hold: same data, different values.
 function lintConds(n, warn) {
-  ['hd', 'ht'].forEach(id => {
+  ['hd', 'ht', 'of'].forEach(id => {
     const ms = n.mods.filter(x => x.id === id && x.src && x.val !== undefined);
     const norm = v => (v === '' ? '0' : v);
     const clash = ms.some(a => ms.some(b => a.src === b.src && norm(a.val) !== norm(b.val)));

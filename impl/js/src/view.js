@@ -31,9 +31,22 @@ function renderNode(n, cx) {
   return renderText(n, cx);
 }
 
+// "-- of" (as hd): the line or part is shown but off, M3 disabled (38% content, no state
+// layer, not tappable) at the same size, so nothing moves when it turns on. Its taps and
+// changes go; a tooltip may stay.
+function turnOff(node) {
+  node.off = true;
+  if (node.on) node.on = { hover: node.on.hover, leave: node.on.leave };
+  delete node.change;
+  if ('readOnly' in node) node.readOnly = true;
+  if (node.toggle) node.toggle = { ...node.toggle, readOnly: true, change: null };
+  return node;
+}
+
 // What every line can carry: highlight, badges, a look, sticking, alignment, motion.
 function decorate(node, n, cx) {
   if (allHold(n, 'ht', cx.scope, ctxOf(cx))) node.lit = true;
+  if (allHold(n, 'of', cx.scope, ctxOf(cx))) turnOff(node);
   const bd = badges(n, cx.scope, ctxOf(cx));
   if (bd.length) node.badges = bd;
   const look = Object.keys(LOOKS).find(k => hasMod(n, k));
