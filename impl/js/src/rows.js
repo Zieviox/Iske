@@ -29,24 +29,33 @@ export function markOf(n, cx) {
 // The second lines of a row: plain words stay small text, anything else is drawn.
 // U lines (hold, rclick, hover) attach to the row instead of showing.
 export function subLines(n, cx) {
-  return n.children.map(c => (isPlainText(c)
-    ? { t: 'text', k: kOf(c, cx), text: labelOf(c, cx), format: 'bold', sub: true, ...(hasMod(c, 'ae') ? { align: 'end' } : {}) }
-    : render(c, cx))).filter(Boolean);
+  return n.children.map(c => (!isPlainText(c) ? render(c, cx)
+    : allHold(c, 'hd', cx.scope, ctxOf(cx)) ? null
+      : { t: 'text', k: kOf(c, cx), text: labelOf(c, cx), format: 'bold', sub: true, ...(hasMod(c, 'ae') ? { align: 'end' } : {}) }))
+    .filter(Boolean);
+}
+
+// U lines (hold, rclick, hover) put their action on the line they sit under.
+function attachInputs(node, us) {
+  us.forEach(u => {
+    if (u.triggers.includes('hold')) node.on.hold = u.act;
+    if (u.triggers.includes('rclick')) node.on.menu = u.act;
+    if (u.triggers.includes('hover')) node.hover = [...(node.hover || []), { k: u.k, label: u.label, act: u.act }];
+  });
+  return node;
 }
 
 // A second line with "ae" goes to the row's end: M3 list item trailing supporting text
-// (ListTokens TrailingSupportingTextFont LabelSmall), like a chat's time.
+// (ListTokens TrailingSupportingTextFont LabelSmall), like a chat's time; an icon button
+// with "ae" is the row's trailing control (M3 list item trailing icon, one per row).
 function liftInputs(row) {
   const trail = row.subs.find(s => s.t === 'text' && s.align === 'end');
   if (trail) row.trail = trail.text;
+  const tool = row.subs.find(s => s.t === 'row' && s.variant === 'icon' && s.align === 'end');
+  if (tool) row.tool = tool;
   const us = row.subs.filter(s => s.t === 'u');
-  row.subs = row.subs.filter(s => s.t !== 'u' && s !== trail);
-  us.forEach(u => {
-    if (u.triggers.includes('hold')) row.on.hold = u.act;
-    if (u.triggers.includes('rclick')) row.on.menu = u.act;
-    if (u.triggers.includes('hover')) row.hover = [...(row.hover || []), { k: u.k, label: u.label, act: u.act }];
-  });
-  return row;
+  row.subs = row.subs.filter(s => s.t !== 'u' && s !== trail && s !== tool && s.t !== 'gone');
+  return attachInputs(row, us);
 }
 
 export function itemShell(n, cx, role) {
@@ -183,7 +192,9 @@ export function expandable(n, cx, label, makeKids) {
   const start = cond ? allHold(n, 'e', cx.scope, ctxOf(cx)) : !hasMod(n, 'ec');
   const open = k in cx.state.open ? cx.state.open[k] : start;
   const tools = (cx.headParts || []).map((p, i) => render(p, { ...cx, headParts: null, part: i + 1 })).filter(Boolean);
-  const shown = open ? makeKids().filter(Boolean).map(c => ({ ...c, motion: { enter: 'expand', exit: 'expand', ...c.motion } })) : [];
-  return { t: 'expand', k, label, icon: iconOf(n, cx), iconOnly: !!ICONS[label], open, tools, kids: shown,
-    toggle: { t: 'open', k, was: open }, ...(n.iS ? { compact: true, look: lookOf(cx, n.iS, n.line) } : {}) };
+  const kids = open ? makeKids().filter(Boolean) : [];
+  const us = open ? kids.filter(c => c.t === 'u') : n.children.filter(c => c.kind === 'U').map(c => render(c, cx)).filter(Boolean);
+  const shown = kids.filter(c => c.t !== 'u').map(c => ({ ...c, motion: { enter: 'expand', exit: 'expand', ...c.motion } }));
+  return attachInputs({ t: 'expand', k, label, icon: iconOf(n, cx), iconOnly: !!ICONS[label], open, tools, kids: shown, on: {},
+    toggle: { t: 'open', k, was: open }, ...(n.iS ? { compact: true, look: lookOf(cx, n.iS, n.line) } : {}) }, us);
 }

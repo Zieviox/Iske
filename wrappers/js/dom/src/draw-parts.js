@@ -1,7 +1,7 @@
 // Fields, groups, expandables, splits, lists, tabs, dropdowns and chips.
 
 import { v, t } from './vdom.js';
-import { draw, register, dress, send, glyph, helpSpan, described, rowIcon } from './draw.js';
+import { draw, register, dress, send, glyph, helpSpan, described, rowIcon, hooks } from './draw.js';
 import { fitTabs } from './measure.js';
 
 const inputOn = (node, D) => ({ input: e => D.send({ ...node.change, value: e.target.value }, node.k) });
@@ -61,13 +61,14 @@ function expHead(node, D) {
   return v('div', 'item exh', [node.tree ? chev : null, rowIcon(node.icon, D), v('span', 'main', [lbl]),
     v('span', 'exhtools', node.tools.map(k => draw(k, D)), { on: { click: e => e.stopPropagation() } }),
     node.tree ? null : chev],
-  { key: node.k + '|head', attrs: { role: 'button', tabindex: 0, 'aria-expanded': String(node.open) }, on: { click: send(D, node.toggle, node.k) } });
+  { key: node.k + '|head', attrs: { role: 'button', tabindex: 0, 'aria-expanded': String(node.open) },
+    on: { ...hooks(node, D), click: send(D, node.toggle, node.k) } });
 }
 
 // A compact header: the label, the chevron right after it, then its tools; as wide as it needs.
 function compactHead(node, D, lbl, chev) {
   const head = v('div', 'item exh compact', [lbl, chev], { key: node.k + '|head',
-    attrs: { role: 'button', tabindex: 0, 'aria-expanded': String(node.open) }, on: { click: send(D, node.toggle, node.k) } });
+    attrs: { role: 'button', tabindex: 0, 'aria-expanded': String(node.open) }, on: { ...hooks(node, D), click: send(D, node.toggle, node.k) } });
   const tools = node.tools.map(k => draw(k, D));
   return v('div', 'exhc', [dress(head, node.look), ...tools], { key: node.k + '|line' });
 }

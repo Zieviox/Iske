@@ -196,3 +196,21 @@ test('ml with no number fills; ml6 grows to 6 lines', () => {
   assert.equal(b.maxLines, 6);
   assert.equal(b.fill, undefined);
 });
+
+test('e headers take U hold and ht; an ae icon button is a row\'s trailing control; hd hides plain second lines', () => {
+  const layout = '# Home\n## @CHATS L -- m1\n### @NAME @open\n#### @WHEN T -- ae hd@PICKED\n#### ✎ @chat_edit -- ae hd@PICKED-\n## @FOLDERS L -- m2\n### Drafts -- e ht@PICKED | ✎ @folder_edit\n#### Pick U hold @folder_pick\n#### Inside T\n';
+  const app = createApp({ layout });
+  const data = { CHATS: [{ NAME: 'A', WHEN: 'Nov 21', PICKED: true }, { NAME: 'B', WHEN: 'Nov 22' }], FOLDERS: [{ PICKED: true }] };
+  const [chats, folders] = view(app, { state: initState(app), data }).root.screen.kids;
+  const [a, b] = chats.rows.map(r => r.kids[0]);
+  assert.equal(a.trail, undefined);
+  assert.equal(a.tool.on.tap.fn, 'chat_edit');
+  assert.equal(b.trail, 'Nov 22');
+  assert.equal(b.tool, undefined);
+  assert.deepEqual([a.subs.length, b.subs.length], [0, 0]);
+  const f = folders.rows[0];
+  assert.equal(f.kids[0].lit, true);
+  assert.equal(f.lift.hold.fn, 'folder_pick');
+  assert.deepEqual(f.kids[0].kids.map(k => k.t), ['text']);
+  assert.deepEqual(app.warnings, []);
+});

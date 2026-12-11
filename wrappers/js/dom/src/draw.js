@@ -61,6 +61,13 @@ function addBadges(vn, list) {
 const STICK = { bottom: ' stick-b', top: ' stick-t' };
 const JUSTIFY = { center: 'center', start: 'flex-start', end: 'flex-end' };
 
+// What a highlight marks: the line, or an expandable's header (not its open rows).
+function litOf(vn, node) {
+  if (node.t !== 'expand') return vn;
+  const head = vn.kids[0];
+  return head.cls === 'exhc' ? head.kids[0] : head;
+}
+
 // An off line: M3 disabled (no taps, no state layer), same size.
 function turnOff(vn) {
   vn.cls += ' off';
@@ -71,7 +78,7 @@ function turnOff(vn) {
 function deco(vn, node, D) {
   vn.key = node.k;
   vn.attrs = { ...(vn.attrs || {}), 'data-k': node.k };
-  if (node.lit) vn.cls += ' hl';
+  if (node.lit) litOf(vn, node).cls += ' hl';
   if (node.off) turnOff(vn);
   if (node.badges) addBadges(vn, node.badges);
   if (node.shape) (node.tuck ? vn.kids[0] : vn).cls += ' ' + node.shape;
@@ -152,6 +159,7 @@ function rowEnd(node, D) {
   if (node.chev) end.push(glyph(D, '›', 'chev'));
   if (node.radio) end.push(t('span', 'rad' + (node.radio.on ? ' on' : ''), ''));
   if (node.toggle) end.push(toggle(node, D));
+  if (node.tool) end.push(v('span', 'rtool', [draw(node.tool, D)], { on: { click: e => e.stopPropagation() } }));
   (node.hover || []).forEach(h => end.push(v('button', 'iconbtn onhover', [glyph(D, h.label)],
     { key: h.k, attrs: { title: h.label }, on: { click: e => { e.stopPropagation(); D.send(h.act, h.k); } } })));
   return end;

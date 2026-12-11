@@ -215,8 +215,13 @@ span.txt:not(.mdt){white-space:pre-line}
 .drawer .screen .row .row{margin-inline:0}
 .drawer .screen .item:not(.exh) .chev{display:none}
 
-.drawer .screen .row:has(>.cell>.item.hl,>.cell>.grp>.item.hl){background:var(--m-secondary-container);color:var(--m-on-secondary-container)}
+.drawer .screen .row:has(>.cell>.item.hl:not(.exh),>.cell>.grp>.item.hl:not(.exh)){background:var(--m-secondary-container);color:var(--m-on-secondary-container)}
 .drawer .screen .row .item.hl{background:transparent}
+/* A picked folder: its header alone is marked (ht on an e header), not its open rows. */
+.drawer .screen .row .exp>.item.exh.hl{background:var(--m-secondary-container);color:var(--m-on-secondary-container);border-radius:calc(28px*var(--u))}
+/* A row's trailing control (an "ae" icon button under it): above the row's own target. */
+.item .rtool{position:relative;z-index:1;flex:none;margin-inline-end:calc(-12px*var(--u))}
+.item .rtool .iconbtn{color:var(--m-on-surface-variant)}
 .drawer .screen .item .sub2{font-weight:400}
 .drawer .screen .row:has(>.cell .exp){position:relative}
 .drawer .screen .row:has(>.cell .exp)>.handle{position:absolute;top:0;right:0}
@@ -285,7 +290,7 @@ span.txt:not(.mdt){white-space:pre-line}
 .fld.grow textarea{display:block;width:100%;resize:none;border:0;outline:none;background:transparent;color:var(--m-on-surface);font:inherit;font-size:calc(16px*var(--t));line-height:calc(24px*var(--t));padding:calc(8px*var(--u)) 0;overflow:hidden;field-sizing:content}
 .fld.grow textarea::placeholder{color:var(--m-on-surface-variant)}
 .exp>.exh~*{margin-left:calc(16px*var(--u))}
-.exhtools{display:flex;align-items:center;flex:none}
+.exhtools{display:flex;align-items:center;flex:none;position:relative;z-index:1}
 .exhtools:empty{display:none}
 .exh{cursor:pointer}
 .stick-t{position:sticky;z-index:1;background:var(--m-surface)}
