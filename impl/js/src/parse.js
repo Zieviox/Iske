@@ -41,13 +41,14 @@ function parseMod(x, n, warn) {
     n.helpRef = x.t;
     return;
   }
-  const m = (x.t || '').match(/^([a-z]+?)(?:@([\w./]+)(-[^\s]*)?|(\d+(?:\.\d+)?))?$/);
+  // Its source is data (hd@DATA) or, inside a reusable piece, a passed-in value (hd$picked).
+  const m = (x.t || '').match(/^([a-z]+?)(?:([@$])([\w./]+)(-[^\s]*)?|(\d+(?:\.\d+)?))?$/);
   if (!m || !(MODS.includes(m[1]) || DRAWER.test(m[1]))) {
     warn(`line ${n.line}: unknown modifier "${text(x)}"`);
     return;
   }
-  const val = m[3] === undefined ? undefined : m[3].slice(1);
-  n.mods.push({ id: m[1], src: m[2] ? '@' + m[2] : null, val, num: m[4] ? +m[4] : null });
+  const val = m[4] === undefined ? undefined : m[4].slice(1);
+  n.mods.push({ id: m[1], src: m[3] ? m[2] + m[3] : null, val, num: m[5] ? +m[5] : null });
 }
 
 const isMod = x => x.q !== undefined || isRef(x) || /^([a-z]+?)(?:@[\w./]+(-\S*)?|\d+(\.\d+)?)?$/.test(x.t || '');

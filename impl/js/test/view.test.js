@@ -214,3 +214,13 @@ test('e headers take U hold and ht; an ae icon button is a row\'s trailing contr
   assert.deepEqual(f.kids[0].kids.map(k => k.t), ['text']);
   assert.deepEqual(app.warnings, []);
 });
+
+test('a passed-in value works as a modifier source inside a reusable piece (ht$picked, hd$picked-)', () => {
+  const layout = '# Home\n## @FOLDERS L\n### Folder @NAME @PICKED\n# Folder $name $picked\n## $name -- e ht$picked | ✎ @edit -- hd$picked-\n### Inside T\n';
+  const app = createApp({ layout });
+  const data = { FOLDERS: [{ NAME: 'A', PICKED: true }, { NAME: 'B', PICKED: false }], PICKED: false };
+  const rows = view(app, { state: initState(app), data }).root.screen.kids[0].rows;
+  const heads = rows.map(r => JSON.stringify(r.kids)).map(s => [s.includes('"lit":true'), s.includes('"fn":"edit"')]);
+  assert.deepEqual(heads, [[true, true], [false, false]]);
+  assert.deepEqual(app.warnings, []);
+});

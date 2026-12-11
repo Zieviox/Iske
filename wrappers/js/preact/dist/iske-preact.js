@@ -178,13 +178,13 @@
       n.helpRef = x.t;
       return;
     }
-    const m = (x.t || "").match(/^([a-z]+?)(?:@([\w./]+)(-[^\s]*)?|(\d+(?:\.\d+)?))?$/);
+    const m = (x.t || "").match(/^([a-z]+?)(?:([@$])([\w./]+)(-[^\s]*)?|(\d+(?:\.\d+)?))?$/);
     if (!m || !(MODS.includes(m[1]) || DRAWER.test(m[1]))) {
       warn2(`line ${n.line}: unknown modifier "${text(x)}"`);
       return;
     }
-    const val = m[3] === void 0 ? void 0 : m[3].slice(1);
-    n.mods.push({ id: m[1], src: m[2] ? "@" + m[2] : null, val, num: m[4] ? +m[4] : null });
+    const val = m[4] === void 0 ? void 0 : m[4].slice(1);
+    n.mods.push({ id: m[1], src: m[3] ? m[2] + m[3] : null, val, num: m[5] ? +m[5] : null });
   }
   var isMod = (x) => x.q !== void 0 || isRef(x) || /^([a-z]+?)(?:@[\w./]+(-\S*)?|\d+(\.\d+)?)?$/.test(x.t || "");
   var dashAt = (tk) => tk.findIndex((x, i) => isTok(x, ["\u2014", "\u2013"]) && i < tk.length - 1 && tk.slice(i + 1).every(isMod));
