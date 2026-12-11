@@ -101,8 +101,10 @@ function moveControls(row, list, D) {
 function listRow(row, list, D) {
   const check = row.check ? { tag: 'input', cls: 'chk', attrs: { type: 'checkbox' }, props: { checked: row.check.on },
     on: { change: send(D, row.check.change, row.k) } } : null;
-  return v('div', row.card ? 'row card' : 'row', [check, v('div', 'grp cell', row.kids.map(k => draw(k, D))),
-    row.move ? moveControls(row, list, D) : null], { key: row.k, attrs: { 'data-k': row.k },
+  const lift = row.lift ? { pointerdown: e => D.lift(e, list.k, row.lift, row.k), contextmenu: e => e.preventDefault() } : undefined;
+  const cls = (row.card ? 'row card' : 'row') + (row.lift ? ' lift' : '');
+  return v('div', cls, [check, v('div', 'grp cell', row.kids.map(k => draw(k, D))),
+    row.move ? moveControls(row, list, D) : null], { key: row.k, attrs: { 'data-k': row.k }, on: lift,
     motion: row.motion && { enter: D.spec(row.motion.enter, false), exit: D.spec(row.motion.exit, true) } });
 }
 

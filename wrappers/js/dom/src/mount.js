@@ -4,7 +4,7 @@
 import { view, act, playSpec, ICONS } from '../../../../impl/js/index.js';
 import { patch } from './vdom.js';
 import { drawRoot } from './draw-layers.js';
-import { holdGesture, dragGesture, keyCombo, play } from './input.js';
+import { holdGesture, dragGesture, liftGesture, keyCombo, play } from './input.js';
 import { scrollTo } from './measure.js';
 import './draw-parts.js';
 
@@ -27,6 +27,7 @@ function makeD(m) {
     spec: (name, closing, side) => (name ? playSpec(m.app.motion, name, closing, side) : null),
     hold: (e, a, from) => { if (!m.last.root.tipMode) holdGesture(e, m.app.gestures.hold, () => m.dispatch({ ...a, from })); },
     drag: (e, k, pos, from) => { if (!m.last.root.tipMode) dragGesture(e, k, pos, a => m.dispatch({ ...a, from })); },
+    lift: (e, k, lift, from) => { if (!m.last.root.tipMode) liftGesture(e, m.app.gestures.hold, k, lift, a => m.dispatch({ from, ...a })); },
   };
 }
 

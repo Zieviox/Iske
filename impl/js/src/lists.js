@@ -46,7 +46,19 @@ function listRow(n, cx, it, L, pos) {
   return { k: cx2.key, card: L.selectable || L.movable, id: it.id,
     check: L.selecting ? { on: L.sel.includes(it.id), change: { t: 'sel', k: L.k, id: it.id } } : null,
     move: L.movable ? { pos, buttons: L.selecting || L.arrows, handle: !L.selecting } : null,
-    kids: lines.map(c => treeOf(render(c, cx2))).filter(Boolean) };
+    ...liftOf(L, pos, lines.map(c => treeOf(render(c, cx2))).filter(Boolean)) };
+}
+
+// Any "m" list drags on press and hold, handle or not, whatever m@DATA says (that governs
+// only the handles and arrows). The row's own hold action (U hold, or its tooltip) moves to
+// the row: it runs when the hold lets go without moving.
+function liftOf(L, pos, kids) {
+  if (!L.lift) return { kids };
+  const first = kids[0];
+  const hold = first && first.on && first.on.hold;
+  if (!hold) return { kids, lift: { pos } };
+  const { hold: _, ...on } = first.on;
+  return { kids: [{ ...first, on }, ...kids.slice(1)], lift: { pos, hold, from: first.k } };
 }
 
 function listBody(n, cx, k) {
@@ -57,7 +69,7 @@ function listBody(n, cx, k) {
   const pr = hasMod(n, 'c') && n.refs.length ? ref(cx, n.refs[n.refs.length - 1]) : null;
   // "m@DATA" (as hd@DATA): it moves only while the data holds, like a select mode kept in data.
   const movable = hasMod(n, 'm') && allHold(n, 'm', cx.scope, ctxOf(cx));
-  const L = { k, sel, selectable, selecting: selectable && !!cx.state.selMode[k], movable,
+  const L = { k, sel, selectable, selecting: selectable && !!cx.state.selMode[k], movable, lift: hasMod(n, 'm'),
     pick: hasMod(n, 'c') ? { k, ref: pr, dir: n.dir } : null };
   // Plain m: arrows always (WCAG 2.5.7). k or a drag group (m1) has its own single-pointer way.
   L.arrows = L.movable && !selectable && !n.mods.some(x => x.id === 'm' && (x.num || x.src));

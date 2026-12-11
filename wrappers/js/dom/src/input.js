@@ -34,14 +34,10 @@ function dropAction(ev, row, listK, pos, mids) {
   return { t: 'move', k: listK, pos, to: mids.filter((m, i) => i !== pos && m < ev.clientY).length };
 }
 
-// Drag by the handle (mouse and touch). The row follows the pointer; on release the
-// impl gets one move action.
-export function dragGesture(e, listK, pos, send) {
-  e.preventDefault();
-  const row = e.currentTarget.closest('.row');
+// The row follows the pointer from y0; on release the impl gets one move action.
+function startDrag(row, y0, listK, pos, send) {
   const rows = [...row.parentElement.children].filter(x => x.classList.contains('row'));
   const mids = rows.map(r => r.getBoundingClientRect()).map(b => b.top + b.height / 2);
-  const y0 = e.clientY;
   row.classList.add('dragging');
   row.style.pointerEvents = 'none';
   const onMove = ev => { row.style.transform = `translateY(${ev.clientY - y0}px)`; };
@@ -54,6 +50,57 @@ export function dragGesture(e, listK, pos, send) {
   };
   window.addEventListener('pointermove', onMove);
   window.addEventListener('pointerup', onUp);
+}
+
+// Drag by the handle (mouse and touch).
+export function dragGesture(e, listK, pos, send) {
+  e.preventDefault();
+  e.stopPropagation();
+  startDrag(e.currentTarget.closest('.row'), e.clientY, listK, pos, send);
+}
+
+// Press and hold a row of an "m" list (no handle needed): after ms it lifts (a haptic tick
+// where the device has one); moving then drags it. Letting go without moving runs the row's
+// own hold action. Moving more than 8 px before the lift is a scroll, not a drag.
+const SLOP = 8;
+const SKIP = '.iconbtn, input, textarea, .handle, .mv';
+
+export function liftGesture(e, ms, listK, lift, send) {
+  if (e.button > 0 || e.target.closest(SKIP)) return;
+  const row = e.currentTarget, x0 = e.clientX, y0 = e.clientY;
+  let armed = false;
+  const off = () => ['pointermove', 'pointerup', 'pointercancel'].forEach(t => window.removeEventListener(t, on[t]));
+  const quit = () => { clearTimeout(timer); off(); row.classList.remove('lifted'); window.removeEventListener('touchmove', hush); };
+  const hush = ev => { if (armed) ev.preventDefault(); };
+  const on = {
+    pointermove: ev => {
+      const far = Math.hypot(ev.clientX - x0, ev.clientY - y0) > SLOP;
+      if (!far) return;
+      if (!armed) return quit();
+      quit();
+      startDrag(row, y0, listK, lift.pos, send);
+      row.style.transform = `translateY(${ev.clientY - y0}px)`;
+    },
+    pointerup: () => {
+      const was = armed;
+      quit();
+      if (!was) return;
+      swallowClick(row);
+      if (lift.hold) send({ ...lift.hold, from: lift.from });
+    },
+    pointercancel: quit,
+  };
+  const timer = setTimeout(() => { armed = true; row.classList.add('lifted'); if (navigator.vibrate) navigator.vibrate(10); }, ms);
+  off();
+  ['pointermove', 'pointerup', 'pointercancel'].forEach(t => window.addEventListener(t, on[t]));
+  window.addEventListener('touchmove', hush, { passive: false });
+}
+
+// The click that ends a hold or a drag is not a tap.
+function swallowClick(el) {
+  const eat = ev => { ev.stopImmediatePropagation(); ev.preventDefault(); };
+  el.addEventListener('click', eat, { capture: true, once: true });
+  setTimeout(() => el.removeEventListener('click', eat, { capture: true }), 400);
 }
 
 export function keyCombo(e) {

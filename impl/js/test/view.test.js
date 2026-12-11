@@ -157,6 +157,20 @@ test('a second line with ae is trailing text; m@DATA moves only while it holds; 
   assert.deepEqual(app.warnings, []);
 });
 
+test('any m list lifts on hold (m@DATA aside); the row takes its first line\'s hold action', () => {
+  const layout = '# Home\n## @CHATS L -- m@SEL\n### @NAME @open "Opens it"\n## @PLAIN L\n### @NAME\n';
+  const app = createApp({ layout });
+  const data = { CHATS: [{ NAME: 'A' }], PLAIN: [{ NAME: 'B' }], SEL: false };
+  const [chats, plain] = view(app, { state: initState(app), data }).root.screen.kids;
+  const row = chats.rows[0];
+  assert.equal(row.move, null);
+  assert.equal(row.lift.pos, 0);
+  assert.equal(row.lift.hold.t, 'tip');
+  assert.equal(row.lift.from, row.kids[0].k);
+  assert.equal(row.kids[0].on.hold, undefined);
+  assert.equal(plain.rows[0].lift, undefined);
+});
+
 test('e@DATA starts open while DATA holds; a style ID on an expandable header makes it compact', () => {
   const app = createApp({ layout: '# Home\n## @ROWS L\n### More _hint -- e@NEW\n#### Inside T\n', style: '# hint\ncolor %on-surface-variant\n' });
   const rows = view(app, { state: initState(app), data: { ROWS: [{ NEW: true }, { NEW: false }] } }).root.screen.kids[0].rows;
