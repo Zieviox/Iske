@@ -1,0 +1,183 @@
+{
+ "root": {
+  "t": "app",
+  "k": "app",
+  "tipMode": false,
+  "top": {
+   "t": "bar",
+   "k": "bar:home",
+   "center": false,
+   "row": {
+    "t": "split",
+    "k": "bar:home|0|split",
+    "cells": [
+     {
+      "fill": true,
+      "node": {
+       "t": "text",
+       "k": "bar:home|0.0",
+       "text": "Home",
+       "format": "md-inline",
+       "look": {
+        "font": {
+         "size": 16,
+         "line": 24
+        },
+        "weight": 600
+       },
+       "help": null,
+       "on": {}
+      }
+     }
+    ]
+   }
+  },
+  "screen": {
+   "t": "screen",
+   "k": "screen:home",
+   "kids": [
+    {
+     "t": "row",
+     "k": "home|2",
+     "role": "button",
+     "label": "DeepSeek",
+     "icon": null,
+     "subs": [],
+     "help": null,
+     "mark": null,
+     "on": {
+      "tap": {
+       "t": "run",
+       "fn": "a",
+       "label": "DeepSeek"
+      }
+     },
+     "variant": null,
+     "chev": false,
+     "look": null
+    },
+    {
+     "t": "row",
+     "k": "home|3",
+     "role": "button",
+     "label": "Ilse",
+     "icon": {
+      "letter": "I",
+      "src": "@LETTER",
+      "sym": null
+     },
+     "subs": [],
+     "help": null,
+     "mark": null,
+     "on": {
+      "tap": {
+       "t": "run",
+       "fn": "b",
+       "label": "Ilse"
+      }
+     },
+     "variant": null,
+     "chev": false,
+     "look": null
+    },
+    {
+     "t": "row",
+     "k": "home|4",
+     "role": "button",
+     "label": "Card",
+     "icon": {
+      "letter": "C",
+      "src": "@PIC",
+      "sym": null,
+      "img": "data:image/png;base64,AAAA"
+     },
+     "subs": [],
+     "help": null,
+     "mark": null,
+     "on": {
+      "tap": {
+       "t": "run",
+       "fn": "c",
+       "label": "Card"
+      }
+     },
+     "variant": null,
+     "chev": false,
+     "look": null
+    },
+    {
+     "t": "row",
+     "k": "home|5",
+     "role": "button",
+     "label": "Folder",
+     "icon": {
+      "letter": "F",
+      "src": "@./folder",
+      "sym": "folder"
+     },
+     "subs": [],
+     "help": null,
+     "mark": null,
+     "on": {
+      "tap": {
+       "t": "run",
+       "fn": "d",
+       "label": "Folder"
+      }
+     },
+     "variant": null,
+     "chev": false,
+     "look": null
+    },
+    {
+     "t": "row",
+     "k": "home|6",
+     "role": "button",
+     "label": "Nothing",
+     "icon": null,
+     "subs": [],
+     "help": null,
+     "mark": null,
+     "on": {
+      "tap": {
+       "t": "run",
+       "fn": "e",
+       "label": "Nothing"
+      }
+     },
+     "variant": null,
+     "chev": false,
+     "look": null
+    },
+    {
+     "t": "row",
+     "k": "home|7",
+     "role": "button",
+     "label": "Off",
+     "icon": null,
+     "subs": [],
+     "help": null,
+     "mark": null,
+     "on": {
+      "tap": {
+       "t": "run",
+       "fn": "f",
+       "label": "Off"
+      }
+     },
+     "variant": null,
+     "chev": false,
+     "look": null
+    }
+   ],
+   "empty": null
+  },
+  "banners": [],
+  "pops": [],
+  "toast": null,
+  "guide": null,
+  "tip": null
+ },
+ "warnings": [],
+ "effects": []
+}

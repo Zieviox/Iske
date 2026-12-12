@@ -238,7 +238,7 @@ test('pictures: i@DATA with a picture address gives img (letter kept), on rows, 
   const PIC = 'data:image/png;base64,AAAA';
   const [a, b, cap, btn, big] = view(app, { state: initState(app), data: { NAME: 'Ilse', PIC, NOPIC: '' } }).root.screen.kids;
   assert.deepEqual([a.icon.img, a.icon.letter], [PIC, 'I']);
-  assert.equal(b.icon.img, undefined);
+  assert.equal(b.icon, null);
   assert.equal(cap.icon.img, PIC);
   assert.equal(btn.icon.img, PIC);
   assert.equal(big.src, PIC);

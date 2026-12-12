@@ -889,6 +889,7 @@
     let name = "";
     if (m.src && m.src.startsWith("@./")) name = m.src.slice(3);
     else if (m.src) name = read(cx, m.src) || "";
+    if (m.src && !m.src.startsWith("@./") && !name) return null;
     const pic = isPicture(name);
     return {
       letter: String(!pic && name || labelOf(n, cx) || "?").slice(0, 1).toUpperCase(),

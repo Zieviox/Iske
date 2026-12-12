@@ -11,13 +11,15 @@ export const isPicture = v => typeof v === 'string' && /^(data:image\/|https?:\/
 
 // "+ i@./name", "+ i@DATA" or "+ i$value": a named Material icon, a picture (M3 avatar,
 // round) when the value is a picture's address, else the first letter in a tile; the
-// letter also stands in when the picture fails to load.
+// letter also stands in when the picture fails to load. Empty data draws no icon.
 export function iconOf(n, cx) {
   const m = modOf(n, 'i');
   if (!m) return null;
   let name = '';
   if (m.src && m.src.startsWith('@./')) name = m.src.slice(3);
   else if (m.src) name = read(cx, m.src) || '';
+  // Data with nothing in it (empty, null, false): no icon at all, not a letter.
+  if (m.src && !m.src.startsWith('@./') && !name) return null;
   const pic = isPicture(name);
   return { letter: String((!pic && name) || labelOf(n, cx) || '?').slice(0, 1).toUpperCase(), src: m.src || null,
     sym: NAMED_ICONS[name] || null, ...(pic ? { img: name } : {}) };
