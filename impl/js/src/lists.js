@@ -108,12 +108,14 @@ export function renderList(n, cx) {
 // The choices: the list's lines, or its data items (an item's NAME, else the item).
 // A line under data choices ("### @NAME + bd@STATE") dresses and fills each one.
 // A choice line with "|" parts ("### @NAME | ✕ @close_tab"): the parts sit inside each tab.
-function pickChoices(n, cx) {
-  return listItems(n, cx).items.map(it => {
+// skip: lines that are not choices (a dropdown's menu actions).
+function pickChoices(n, cx, skip = () => false) {
+  const tpl = n.children.find(c => !skip(c)) || null;
+  return listItems(n, cx).items.filter(it => !(it.node && skip(it.node))).map(it => {
     if (it.node) return { label: labelOf(it.node.parts ? it.node.parts[0] : it.node, cx), ...ownLine(it.node), cx };
     const v = it.item;
     const cxi = { ...cx, scope: { params: cx.scope.params, itemPath: it.itemPath } };
-    return { label: String(v && typeof v === 'object' ? v.NAME ?? '' : v), ...ownLine(n.children[0] || null), cx: cxi };
+    return { label: String(v && typeof v === 'object' ? v.NAME ?? '' : v), ...ownLine(tpl), cx: cxi };
   });
 }
 
@@ -144,16 +146,26 @@ export function renderTabs(n, cx, k, variant) {
   return { t: 'tabs', k, variant, items, end, body: pickedBody(choices.find(c => c.label === p.cur), cx, k) };
 }
 
+// "-- cd": M3 exposed dropdown menu. Open, its choices show in a menu under the field
+// (the picked one marked) and a pick closes it. Lines under it with their own tap
+// (### New profile @profile_new) are menu actions, after a divider at the menu's end.
+const isAction = c => !!(c.nav || fnName(c));
+
 function renderDropdown(n, cx, k) {
-  const choices = pickChoices(n, cx);
+  const choices = pickChoices(n, cx, isAction);
   const p = picked(n, cx, k, choices.map(c => c.label));
   const open = !!cx.state.open[k];
-  const shown = open ? choices : [];
+  const toggle = { t: 'open', k, was: open };
+  const cx2 = { ...cx, key: k, part: null, inh: null, headParts: null };
+  const actions = open ? n.children.filter(isAction).map(c => render(c, cx2)).filter(Boolean).map(a => closing(a, k)) : [];
   return { t: 'dropdown', k, value: p.cur || '', cap: (n.titleRef ? fillRefs(n.title, cx) : labelOf(n, cx)) || null, open,
-    toggle: { t: 'open', k, was: open },
-    choices: shown.map((c, i) => ({ k: k + '#' + i, label: c.label, on: c.label === p.cur, act: { ...p.set(c.label), close: k } })),
+    toggle, close: open ? toggle : null, actions,
+    choices: (open ? choices : []).map((c, i) => ({ k: k + '#' + i, label: c.label, on: c.label === p.cur, act: { ...p.set(c.label), close: k } })),
     body: pickedBody(choices.find(c => c.label === p.cur), cx, k) };
 }
+
+// A menu action also closes the menu.
+const closing = (a, k) => (a.on && a.on.tap ? { ...a, on: { ...a.on, tap: { ...a.on.tap, close: k } } } : a);
 
 // M3 chips: C = filter chips, several on; C -- c = pick one. A chip line with @fn or >
 // makes every chip a tap (assist chip: the site pill opens its menu).

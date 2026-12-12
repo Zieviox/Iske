@@ -59,7 +59,9 @@ export function act(app, store, action, env = {}) {
   if (a.then) r = { ...reduce(app, r, { t: a.then }, env), effects: r.effects };
   const note = noteOf(a);
   if (note) r = { ...reduce(app, r, { t: 'closeNote', p: note }, env), effects: r.effects };
-  const next = { state: r.state, data: r.data };
+  // A tap that carries close (a dropdown's menu action) also folds that menu.
+  const state = a.close && r.state.open[a.close] ? { ...r.state, open: { ...r.state.open, [a.close]: false } } : r.state;
+  const next = { state, data: r.data };
   const s = settle(next, before, view(app, next, env));
   return { store: s.store, effects: [...r.effects, ...s.effects] };
 }

@@ -174,6 +174,15 @@ span.txt:not(.mdt){white-space:pre-line}
 .chip.on{display:inline-flex;align-items:center;gap:calc(8px*var(--u));flex-direction:row-reverse}
 .dd .chev{transition:transform .15s}
 .dd.open .chev{transform:rotate(180deg)}
+/* The open dropdown's menu (M3 exposed dropdown menu, MenuTokens): as wide as its field,
+   under it, surface-container, corner 4, elevation 2 shadow, 8 top and bottom, items 48
+   high with 12 at the sides; the picked one on secondary-container. */
+.ddw{position:relative;display:flex;flex-direction:column}
+.ddscrim{position:fixed;inset:0;z-index:20}
+.ddmenu{position:absolute;left:0;right:0;top:100%;z-index:21;margin-top:calc(2px*var(--u));background:var(--m-surface-container);border-radius:calc(4px*var(--u));padding:calc(8px*var(--u)) 0;max-height:calc(320px*var(--u));overflow-y:auto;box-shadow:0 1px 2px rgba(0,0,0,.3),0 2px 6px 2px rgba(0,0,0,.15)}
+.screen .ddmenu .item,.seg>.screen .ddmenu .item:not(.btn):not(.exh){margin:0;width:100%;background:transparent;border-radius:0;padding:0 calc(12px*var(--u));min-height:max(var(--tgt,48px),calc(48px*var(--u)));font-size:calc(14px*var(--t));font-weight:500;color:var(--m-on-surface)}
+.screen .ddmenu .item.on,.seg>.screen .ddmenu .item.on:not(.btn):not(.exh){background:var(--m-secondary-container);color:var(--m-on-secondary-container)}
+.ddmenu .divider,.seg>.screen .ddmenu .divider{margin:calc(8px*var(--u)) 0;border-color:var(--m-outline-variant)}
 .divider{border:0;border-top:calc(1px*var(--u)) solid var(--m-outline-variant);margin:calc(8px*var(--u)) 0;width:100%}
 .row.card{background:transparent;border-radius:0;padding:0 calc(4px*var(--u)) 0 0}
 .screen .row .split,.screen .panel .split{margin-inline:0}
@@ -208,13 +217,18 @@ span.txt:not(.mdt){white-space:pre-line}
 .ico.img.pic{width:calc(100% - 32px*var(--u));margin-inline:calc(16px*var(--u));height:auto;aspect-ratio:1;border-radius:calc(28px*var(--u));background:var(--m-surface-container-high)}
 .warn{font-size:calc(12px*var(--t));color:var(--m-error);padding:calc(2px*var(--u))}
 /* M3 segmented list (ListTokens: gap 2, outer CornerLarge 16, inner CornerExtraSmall 4; sample fill surfaceContainer). Main screen only. */
-.seg>.screen :is(.item:not(.btn),.row){margin-inline:calc(16px*var(--u));width:auto;background:var(--m-surface-container);border-radius:calc(4px*var(--u))}
-.seg>.screen :is(.item:not(.btn),.row)+:is(.item:not(.btn),.row){margin-top:calc(2px*var(--u))}
-.seg>.screen :is(.item:not(.btn),.row):not(:is(.item:not(.btn),.row)+*){border-top-left-radius:calc(16px*var(--u));border-top-right-radius:calc(16px*var(--u))}
-.seg>.screen :is(.item:not(.btn),.row):not(:has(+:is(.item:not(.btn),.row))){border-bottom-left-radius:calc(16px*var(--u));border-bottom-right-radius:calc(16px*var(--u))}
+.seg>.screen :is(.item:not(.btn):where(:not(.exh)),.row){margin-inline:calc(16px*var(--u));width:auto;background:var(--m-surface-container);border-radius:calc(4px*var(--u))}
+.seg>.screen :is(.item:not(.btn):where(:not(.exh)),.row)+:is(.item:not(.btn):where(:not(.exh)),.row){margin-top:calc(2px*var(--u))}
+.seg>.screen :is(.item:not(.btn):where(:not(.exh)),.row):not(:is(.item:not(.btn):where(:not(.exh)),.row)+*){border-top-left-radius:calc(16px*var(--u));border-top-right-radius:calc(16px*var(--u))}
+.seg>.screen :is(.item:not(.btn):where(:not(.exh)),.row):not(:has(+:is(.item:not(.btn):where(:not(.exh)),.row))){border-bottom-left-radius:calc(16px*var(--u));border-bottom-right-radius:calc(16px*var(--u))}
 .seg>.screen :is(.row,.panel,.split) .item{margin:0;background:transparent;border-radius:0}
 .seg>.screen .item.hl,.seg>.screen .row.dragging{border-radius:calc(16px*var(--u))}
 .seg>.screen .divider{border-color:transparent}
+/* An expandable's header is an M3 list subheader in every context, never an item block
+   (no container; the 48 target and the chevron stay). The open dropdown menu sits under its field. */
+.screen .item.exh:not(.compact),.seg>.screen .item.exh{background:transparent;border-radius:0}
+.screen .ddw>.ddlayer>.ddmenu{left:calc(16px*var(--u));right:calc(16px*var(--u))}
+.seg>.screen .ddw>.ddlayer>.ddmenu{left:calc(16px*var(--u));right:calc(16px*var(--u))}
 /* Icon buttons keep their 48 square on the main screen too (the segmented-list rule above widths items to auto). */
 .seg>.screen .item.iconbtn{width:max(var(--tgt,48px),calc(48px*var(--u)));background:transparent;flex:none}
 /* Drawer content, M3 NavigationDrawerTokens: items 56 high, full round, 12 from the sides,

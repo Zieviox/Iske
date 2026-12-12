@@ -1,0 +1,76 @@
+{
+ "root": {
+  "t": "app",
+  "k": "app",
+  "tipMode": false,
+  "top": {
+   "t": "bar",
+   "k": "bar:home",
+   "center": false,
+   "row": {
+    "t": "split",
+    "k": "bar:home|0|split",
+    "cells": [
+     {
+      "fill": true,
+      "node": {
+       "t": "text",
+       "k": "bar:home|0.0",
+       "text": "Home",
+       "format": "md-inline",
+       "look": {
+        "font": {
+         "size": 16,
+         "line": 24
+        },
+        "weight": 600
+       },
+       "help": null,
+       "on": {}
+      }
+     }
+    ]
+   }
+  },
+  "screen": {
+   "t": "screen",
+   "k": "screen:home",
+   "kids": [
+    {
+     "t": "dropdown",
+     "k": "home|2",
+     "value": "Roleplay",
+     "cap": "Profile",
+     "open": false,
+     "toggle": {
+      "t": "open",
+      "k": "home|2",
+      "was": false
+     },
+     "close": null,
+     "actions": [],
+     "choices": [],
+     "body": []
+    }
+   ],
+   "empty": null
+  },
+  "banners": [],
+  "pops": [],
+  "toast": null,
+  "guide": null,
+  "tip": null
+ },
+ "warnings": [],
+ "effects": [
+  {
+   "type": "run",
+   "fn": "profile_new",
+   "label": "New profile"
+  },
+  {
+   "type": "log",
+   "text": "ran profile_new()"
+  }
+ ]
+}

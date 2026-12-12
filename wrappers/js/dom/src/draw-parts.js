@@ -148,12 +148,23 @@ function drawTabs(node, D) {
   return v('div', 'grp', [bar, ...node.body.map(k => draw(k, D))]);
 }
 
+// M3 exposed dropdown menu: the field, and when open a menu under it (MenuTokens:
+// surface-container, corner 4, elevation 2, items 48) over a clear layer that closes it.
 function drawDropdown(node, D) {
   const card = v('button', 'item dd' + (node.open ? ' open' : ''), [v('span', 'main', [t('span', 'lbl', node.value),
-    node.cap ? t('span', 'sub2', node.cap) : null]), glyph(D, '▾', 'chev')], { key: node.k + '|card', on: { click: send(D, node.toggle, node.k) } });
-  const choices = node.choices.map(c => v('button', 'item', [t('span', 'main', c.label), t('span', 'rad' + (c.on ? ' on' : ''), '')],
-    { key: c.k, on: { click: send(D, c.act, node.k) } }));
-  return v('div', 'grp', [card, ...choices, ...node.body.map(k => draw(k, D))]);
+    node.cap ? t('span', 'sub2', node.cap) : null]), glyph(D, '▾', 'chev')],
+  { key: node.k + '|card', attrs: { 'aria-haspopup': 'listbox', 'aria-expanded': String(node.open) }, on: { click: send(D, node.toggle, node.k) } });
+  const field = v('div', 'ddw', [card, node.open ? ddMenu(node, D) : null], { key: node.k + '|w' });
+  return v('div', 'grp', [field, ...node.body.map(k => draw(k, D))]);
+}
+
+function ddMenu(node, D) {
+  const choices = node.choices.map(c => v('button', c.on ? 'item on' : 'item', [t('span', 'main', c.label)],
+    { key: c.k, attrs: { role: 'option', 'aria-selected': String(c.on) }, on: { click: send(D, c.act, node.k) } }));
+  const acts = node.actions.map(a => draw(a, D));
+  const menu = v('div', 'ddmenu', [...choices, acts.length ? t('hr', 'divider', '') : null, ...acts],
+    { key: node.k + '|menu', attrs: { role: 'listbox' } });
+  return v('div', 'ddlayer', [v('div', 'ddscrim', [], { on: { click: send(D, node.close, node.k) } }), menu], { key: node.k + '|layer' });
 }
 
 function drawChips(node, D) {
