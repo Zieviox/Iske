@@ -52,13 +52,17 @@ function listRow(n, cx, it, L, pos) {
 // Any "m" list drags on press and hold, handle or not, whatever m@DATA says (that governs
 // only the handles and arrows). The row's own hold action (U hold, or its tooltip) moves to
 // the row: it runs when the hold lets go without moving.
+// (A reusable piece's group of one line counts as that line, as for tree items.)
 function liftOf(L, pos, kids) {
   if (!L.lift) return { kids };
-  const first = kids[0];
+  const lone = kids[0] && kids[0].t === 'group' && !kids[0].cap && kids[0].kids.length === 1;
+  const first = lone ? kids[0].kids[0] : kids[0];
   const hold = first && first.on && first.on.hold;
   if (!hold) return { kids, lift: { pos } };
   const { hold: _, ...on } = first.on;
-  return { kids: [{ ...first, on }, ...kids.slice(1)], lift: { pos, hold, from: first.k } };
+  const bare = { ...first, on };
+  const top = lone ? { ...kids[0], kids: [bare] } : bare;
+  return { kids: [top, ...kids.slice(1)], lift: { pos, hold, from: first.k } };
 }
 
 function listBody(n, cx, k) {

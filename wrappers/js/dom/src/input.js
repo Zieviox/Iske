@@ -1,14 +1,17 @@
 // Pointer gestures (press and hold, drag to move), keys, and playing motion specs.
 
-// Press and hold runs the action after ms; the tap that ends the hold is swallowed.
+// Press and hold runs the action after ms; the click that ends the hold (if the device
+// sends one: a mouse does, a long touch may not) is swallowed, and only that one.
 export function holdGesture(e, ms, fire) {
   const el = e.currentTarget;
   let done = false;
   const timer = setTimeout(() => { done = true; fire(); }, ms);
-  const stop = () => { clearTimeout(timer); el.removeEventListener('pointerup', stop); el.removeEventListener('pointerleave', stop); };
-  el.addEventListener('pointerup', stop);
-  el.addEventListener('pointerleave', stop);
-  el.addEventListener('click', ev => { if (done) ev.stopImmediatePropagation(); }, { capture: true, once: true });
+  const stop = ev => {
+    clearTimeout(timer);
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(t => el.removeEventListener(t, stop));
+    if (done && ev.type === 'pointerup') swallowClick(el);
+  };
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(t => el.addEventListener(t, stop));
 }
 
 // The list of the same group under the pointer. A folder's header counts as its list.
@@ -96,11 +99,19 @@ export function liftGesture(e, ms, listK, lift, send) {
   window.addEventListener('touchmove', hush, { passive: false });
 }
 
-// The click that ends a hold or a drag is not a tap.
+// The click that ends a hold or a drag is not a tap. Only that click: the eater goes at the
+// next press (a new tap) or after 400 ms, whichever comes first, since a long touch may
+// send no click at all.
 function swallowClick(el) {
-  const eat = ev => { ev.stopImmediatePropagation(); ev.preventDefault(); };
-  el.addEventListener('click', eat, { capture: true, once: true });
-  setTimeout(() => el.removeEventListener('click', eat, { capture: true }), 400);
+  const eat = ev => { ev.stopImmediatePropagation(); ev.preventDefault(); done(); };
+  const done = () => {
+    clearTimeout(timer);
+    el.removeEventListener('click', eat, { capture: true });
+    window.removeEventListener('pointerdown', done, { capture: true });
+  };
+  const timer = setTimeout(done, 400);
+  el.addEventListener('click', eat, { capture: true });
+  window.addEventListener('pointerdown', done, { capture: true });
 }
 
 export function keyCombo(e) {

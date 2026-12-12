@@ -7,4 +7,5 @@ is the tree the JS implementation gives (`root`, `warnings`, `effects`). Every o
 implementation (Compose, Odin ...) must give the same JSON.
 
 - Check: `node test/run.mjs` (also part of `npm test` in `impl/js`).
+- DOM wrapper touch checks (Playwright, real Chromium): `node test/dom/touch.mjs`.
 - After a deliberate change: `node test/run.mjs --update`, then read the diff.
