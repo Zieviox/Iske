@@ -118,7 +118,10 @@ function renderToggle(n, cx, model) {
     row.on.tap = model.change;
     return row;
   }
-  row.toggle = { on: !!model.value, readOnly: model.readOnly, change: model.change };
+  // A read-only toggle with a tap (x @ON @fn): the switch is live and runs the tap; the
+  // function makes the change (data with no write path, as a plugin's).
+  if (tap && model.readOnly) row.toggle = { on: !!model.value, readOnly: false, change: null, tap: row.on.tap };
+  else row.toggle = { on: !!model.value, readOnly: model.readOnly, change: model.change };
   return row;
 }
 

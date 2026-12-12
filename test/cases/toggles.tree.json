@@ -1,0 +1,132 @@
+{
+ "root": {
+  "t": "app",
+  "k": "app",
+  "tipMode": false,
+  "top": {
+   "t": "bar",
+   "k": "bar:home",
+   "center": false,
+   "row": {
+    "t": "split",
+    "k": "bar:home|0|split",
+    "cells": [
+     {
+      "fill": true,
+      "node": {
+       "t": "text",
+       "k": "bar:home|0.0",
+       "text": "Home",
+       "format": "md-inline",
+       "look": {
+        "font": {
+         "size": 16,
+         "line": 24
+        },
+        "weight": 600
+       },
+       "help": null,
+       "on": {}
+      }
+     }
+    ]
+   }
+  },
+  "screen": {
+   "t": "screen",
+   "k": "screen:home",
+   "kids": [
+    {
+     "t": "row",
+     "k": "home|2",
+     "role": "label",
+     "label": "Plain",
+     "icon": null,
+     "subs": [],
+     "help": null,
+     "mark": null,
+     "on": {},
+     "toggle": {
+      "on": true,
+      "readOnly": true,
+      "change": {
+       "t": "set",
+       "k": "home|2",
+       "path": null
+      }
+     },
+     "look": null
+    },
+    {
+     "t": "row",
+     "k": "home|3",
+     "role": "label",
+     "label": "Both",
+     "icon": null,
+     "subs": [],
+     "help": null,
+     "mark": null,
+     "on": {},
+     "toggle": {
+      "on": true,
+      "readOnly": false,
+      "change": {
+       "t": "set",
+       "k": "home|3",
+       "path": [
+        "ON"
+       ]
+      }
+     },
+     "look": null
+    },
+    {
+     "t": "row",
+     "k": "home|4",
+     "role": "item",
+     "label": "Run",
+     "icon": null,
+     "subs": [],
+     "help": null,
+     "mark": null,
+     "on": {
+      "tap": {
+       "t": "run",
+       "fn": "flip",
+       "label": "Run"
+      }
+     },
+     "toggle": {
+      "on": true,
+      "readOnly": false,
+      "change": null,
+      "tap": {
+       "t": "run",
+       "fn": "flip",
+       "label": "Run"
+      }
+     },
+     "look": null
+    }
+   ],
+   "empty": null
+  },
+  "banners": [],
+  "pops": [],
+  "toast": null,
+  "guide": null,
+  "tip": null
+ },
+ "warnings": [],
+ "effects": [
+  {
+   "type": "run",
+   "fn": "flip",
+   "label": "Run"
+  },
+  {
+   "type": "log",
+   "text": "ran flip()"
+  }
+ ]
+}

@@ -168,8 +168,10 @@ function rowEnd(node, D) {
 
 function toggle(node, D) {
   const tg = node.toggle;
-  const box = { tag: 'input', props: { type: 'checkbox', checked: tg.on, disabled: !!tg.readOnly },
-    on: { change: e => D.send({ ...tg.change, value: e.target.checked }, node.k) } };
+  // A switch whose row has a tap runs that tap; it doesn't flip itself, the data does.
+  const on = tg.tap ? { click: e => { e.preventDefault(); D.send(tg.tap, node.k); } }
+    : { change: e => D.send({ ...tg.change, value: e.target.checked }, node.k) };
+  const box = { tag: 'input', props: { type: 'checkbox', checked: tg.on, disabled: !!tg.readOnly }, on };
   return v('span', 'sw', [box, t('i', '', '')], { on: { click: e => e.stopPropagation() } });
 }
 
