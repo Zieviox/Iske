@@ -211,7 +211,7 @@ export function rowIcon(icon, D) {
   if (!icon) return null;
   if (icon.img) return picture(icon, 'ico pic');
   if (icon.sym && D.msym) return t('span', 'ico sym msym', icon.sym, { attrs: { 'aria-hidden': 'true' } });
-  return t('span', 'ico', icon.letter, { attrs: { title: icon.src || 'icon' } });
+  return t('span', 'ico', icon.letter, { attrs: { 'aria-hidden': 'true' } });
 }
 
 register({ text: drawText, row: drawRow, divider: n => t('hr', 'divider', '') });
