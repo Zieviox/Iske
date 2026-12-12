@@ -123,7 +123,8 @@ function drawText(node, D) {
   const attrs = { ...described(node), ...(tap ? { role: 'button', tabindex: 0 } : {}) };
   const on = hooks(node, D);
   let vn;
-  if (node.format === 'image') vn = t('div', 'ico img', node.text, { attrs, on });
+  if (node.format === 'image' && node.src) vn = v('div', 'ico img pic', [{ tag: 'img', attrs: { src: node.src, alt: node.help || '' } }], { attrs, on });
+  else if (node.format === 'image') vn = t('div', 'ico img', node.text, { attrs, on });
   else if (node.format === 'plain') vn = v('span', 'txt', [t('span', '', node.text), helpSpan(node)], { attrs, on });
   else {
     const plainMark = node.format === 'bold' || !D.md;
@@ -178,8 +179,11 @@ function drawRow(node, D) {
   const cls = 'item' + (iconOnly ? ' iconbtn' : node.variant === 'button' ? ' btn' : '');
   const tap = node.on && node.on.tap && tag === 'div';
   const attrs = { ...described(node), ...(tap ? { role: 'button', tabindex: 0 } : {}) };
-  const icon = rowIcon(node.icon, D);
-  const vn = v(tag, cls, [icon, rowMain(node, D, iconOnly), ...rowEnd(node, D)], { attrs, on: hooks(node, D) });
+  // An icon button shows its picture in place of its symbol (24, round); else just the symbol.
+  const pic = iconOnly && node.icon && node.icon.img;
+  const icon = iconOnly ? null : rowIcon(node.icon, D);
+  const main = pic ? v('span', 'main', [picture(node.icon, 'ico pic small'), helpSpan(node)]) : rowMain(node, D, iconOnly);
+  const vn = v(tag, cls, [icon, main, ...rowEnd(node, D)], { attrs, on: hooks(node, D) });
   return iconOnly && node.look && node.look.bg ? filledIcon(vn, node.look) : dress(vn, node.look);
 }
 
@@ -194,8 +198,16 @@ function filledIcon(vn, look) {
 }
 
 // A row's leading icon: its Material Symbol when it has one and the font is on, else a letter tile.
+// A picture, round (M3 avatar); its letter shows if it fails to load.
+function picture(icon, cls) {
+  const img = { tag: 'img', attrs: { src: icon.img, alt: '', loading: 'lazy', decoding: 'async' },
+    on: { error: e => { e.target.style.display = 'none'; } } };
+  return v('span', cls, [t('span', 'pl', icon.letter), img], { attrs: { 'aria-hidden': 'true' } });
+}
+
 export function rowIcon(icon, D) {
   if (!icon) return null;
+  if (icon.img) return picture(icon, 'ico pic');
   if (icon.sym && D.msym) return t('span', 'ico sym msym', icon.sym, { attrs: { 'aria-hidden': 'true' } });
   return t('span', 'ico', icon.letter, { attrs: { title: icon.src || 'icon' } });
 }

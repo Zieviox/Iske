@@ -6,15 +6,21 @@ import { kOf, under, labelOf, helpOf, fnName, tapAct, atOf, read, get, dataRefOf
 
 const render = (n, cx) => R.render(n, cx);
 
-// "+ i@./file" or "+ i@DATA": an icon, drawn as its first letter until real icons come.
-function iconOf(n, cx) {
+// A picture's address: a data: image, a web address, or a file the app serves.
+export const isPicture = v => typeof v === 'string' && /^(data:image\/|https?:\/\/|file:|content:|blob:)/.test(v);
+
+// "+ i@./name", "+ i@DATA" or "+ i$value": a named Material icon, a picture (M3 avatar,
+// round) when the value is a picture's address, else the first letter in a tile; the
+// letter also stands in when the picture fails to load.
+export function iconOf(n, cx) {
   const m = modOf(n, 'i');
   if (!m) return null;
   let name = '';
   if (m.src && m.src.startsWith('@./')) name = m.src.slice(3);
   else if (m.src) name = read(cx, m.src) || '';
-  return { letter: String(name || labelOf(n, cx) || '?').slice(0, 1).toUpperCase(), src: m.src || null,
-    sym: NAMED_ICONS[name] || null };
+  const pic = isPicture(name);
+  return { letter: String((!pic && name) || labelOf(n, cx) || '?').slice(0, 1).toUpperCase(), src: m.src || null,
+    sym: NAMED_ICONS[name] || null, ...(pic ? { img: name } : {}) };
 }
 
 // "+ n@DATA": a count or dot at the row's end.
@@ -166,6 +172,7 @@ export function renderText(n, cx) {
   if (n.kind !== 'I' && n.children.length) return itemShell(n, cx, 'item');
   const text = labelOf(n, cx);
   const node = { t: 'text', k: kOf(n, cx), text, format: n.kind === 'I' ? 'image' : textFormat(n, text),
+    ...(n.kind === 'I' && isPicture(text) ? { src: text } : {}),
     look: lookOf(cx, n.kS, n.line, n.kind), help: helpOf(n, cx), on: {} };
   // A text with > or @fn is a tap (a chat title that opens its sheet).
   if (n.nav || fnName(n)) node.on.tap = tapAct(n, text, fnName(n), atOf(cx));
@@ -178,8 +185,9 @@ export function renderGroup(n, cx) {
   const cx2 = under(n, cx);
   const label = labelOf(n, cx);
   if (hasMod(n, 'e') || hasMod(n, 'ec')) return expandable(n, cx, label, () => n.children.map(c => render(c, cx2)));
+  const icon = label ? iconOf(n, cx) : null;
   return { t: 'group', k: kOf(n, cx), cap: label || null, kids: n.children.map(c => render(c, cx2)).filter(Boolean),
-    look: lookOf(cx, n.kS, n.line) };
+    look: lookOf(cx, n.kS, n.line), ...(icon ? { icon } : {}) };
 }
 
 // "+ e": M3 expandable list item; "+ ec" starts closed. Parts after "|" on the header

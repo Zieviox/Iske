@@ -224,3 +224,24 @@ test('a passed-in value works as a modifier source inside a reusable piece (ht$p
   assert.deepEqual(heads, [[true, true], [false, false]]);
   assert.deepEqual(app.warnings, []);
 });
+
+test('-- ad<n> adds a group\'s lines before line n (ad1 = at the start); bare ad at the end', () => {
+  const layout = '# Home\n## A T\n## B T\n# Home -- ad1\n## First T\n# Home -- ad\n## Last T\n# Home -- ad3\n## Third T\n';
+  const app = createApp({ layout });
+  const kids = view(app, { state: initState(app), data: {} }).root.screen.kids;
+  assert.deepEqual(kids.map(k => k.text), ['First', 'A', 'Third', 'B', 'Last']);
+});
+
+test('pictures: i@DATA with a picture address gives img (letter kept), on rows, captions and icon buttons; I with one gives src', () => {
+  const layout = '# Home\n## @NAME @open -- i@PIC\n## @NAME @open -- i@NOPIC\n## Site -- i@PIC\n### Hello T\n## ⊕ @quick -- i@PIC\n## @PIC I\n';
+  const app = createApp({ layout });
+  const PIC = 'data:image/png;base64,AAAA';
+  const [a, b, cap, btn, big] = view(app, { state: initState(app), data: { NAME: 'Ilse', PIC, NOPIC: '' } }).root.screen.kids;
+  assert.deepEqual([a.icon.img, a.icon.letter], [PIC, 'I']);
+  assert.equal(b.icon.img, undefined);
+  assert.equal(cap.icon.img, PIC);
+  assert.equal(btn.icon.img, PIC);
+  assert.equal(big.src, PIC);
+  const bad = createApp({ layout: '# Home\n## X @go -- i@U\n' });
+  assert.equal(view(bad, { state: initState(bad), data: { U: 'javascript:alert(1)' } }).root.screen.kids[0].icon.img, undefined);
+});

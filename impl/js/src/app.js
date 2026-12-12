@@ -29,12 +29,15 @@ function lintNode(n, groups, warn) {
   [...(n.parts || []), ...(n.barParts || []), ...n.children].forEach(c => lintNode(c, groups, warn));
 }
 
-// A later group with the same name replaces the earlier one; with "-- ad" it adds its lines instead.
+// A later group with the same name replaces the earlier one; with "-- ad" it adds its lines
+// instead, at the end; "-- ad<n>" puts them before the group's line n (ad1: at the start).
 function groupAdd(map, g) {
   const key = g.title.toLowerCase();
   const old = map[key];
-  const adds = g.mods.some(m => m.id === 'ad');
-  map[key] = adds && old ? { ...old, children: [...old.children, ...g.children] } : g;
+  const m = g.mods.find(x => x.id === 'ad');
+  if (!m || !old) return void (map[key] = g);
+  const at = m.num ? Math.min(Math.max(m.num - 1, 0), old.children.length) : old.children.length;
+  map[key] = { ...old, children: [...old.children.slice(0, at), ...g.children, ...old.children.slice(at)] };
 }
 
 // mcu: Material's colour library, or null to keep the default colours.

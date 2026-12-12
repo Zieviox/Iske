@@ -49,7 +49,8 @@ function textBox(node, D) {
 const drawField = (node, D) => dress(node.variant ? textBox(node, D) : plainField(node, D), node.look);
 
 function drawGroup(node, D) {
-  return dress(v('div', 'grp', [node.cap ? t('div', 'cap', node.cap) : null, ...node.kids.map(k => draw(k, D))]), node.look);
+  const cap = node.cap && (node.icon ? v('div', 'cap', [rowIcon(node.icon, D), t('span', '', node.cap)]) : t('div', 'cap', node.cap));
+  return dress(v('div', 'grp', [cap || null, ...node.kids.map(k => draw(k, D))]), node.look);
 }
 
 // M3 expandable list item: header row (label, tools, chevron), then its rows when open.
