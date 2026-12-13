@@ -66,12 +66,13 @@ function liftOf(L, pos, kids) {
 }
 
 // Which way a list's rows go (SPEC A4b; s = scroll, Gtex 2026-12-13): "-- sv" down, the
-// default; "-- sh" across, one row that scrolls sideways; "-- gr" a grid, as many columns of
-// at least 160 as fit, "-- gr2" two columns. Across and grid rows are M3 filled cards.
+// default; "-- sh" across, one row that scrolls sideways; both ("-- sh sv") a grid, as many
+// columns of at least 160 as the width fits (Gtex: "auto from the dimensions count").
+// Across and grid rows are M3 filled cards.
 function flowOf(n) {
-  const g = modOf(n, 'gr');
-  if (g) return { flow: 'grid', cols: g.num || null };
-  return hasMod(n, 'sh') ? { flow: 'across' } : {};
+  const h = hasMod(n, 'sh');
+  if (h && hasMod(n, 'sv')) return { flow: 'grid' };
+  return h ? { flow: 'across' } : {};
 }
 
 function listBody(n, cx, k) {

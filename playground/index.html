@@ -532,12 +532,11 @@ span.txt:not(.mdt){white-space:pre-line}
 .fullp>.screen{flex:1;min-height:0;display:flex;flex-direction:column}
 .fullp .fld.grow.fillh{margin:calc(8px*var(--u)) calc(16px*var(--u)) calc(16px*var(--u))}
 
-/* Lists across ("-- sh", scroll horizontal) and grids ("-- gr", "-- gr2"). Rows are M3 filled cards
+/* Lists across ("-- sh", scroll horizontal) and grids ("-- sh sv", both ways). Rows are M3 filled cards
    (CardTokens FilledContainerColor surface-container-highest, shape 12); 8 between them;
    grid cells at least 160 wide; an across row scrolls sideways and snaps to cards. */
 .screen .grid,.screen .across{margin-inline:calc(16px*var(--u));gap:calc(8px*var(--u))}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(160px*var(--u)),1fr))}
-.grid[style*="--cols"]{grid-template-columns:repeat(var(--cols),minmax(0,1fr))}
 .across{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:calc(4px*var(--u))}
 .across>.row{flex:0 0 auto;width:calc(160px*var(--u));scroll-snap-align:start}
 :is(.grid,.across)>.row,.seg>.screen :is(.grid,.across)>.row{margin:0;width:auto;background:var(--m-surface-container-highest);border-radius:calc(12px*var(--u));align-items:stretch}
@@ -1036,7 +1035,7 @@ span.CodeMirror-selectedtext { background: none; }
     "warn": ["#9a6400", "#e8b04b"]
   };
   var LETTER = /^(?:([LTICU]|dt|[btx])(\d+|_[\w-]+)?|(_[\w-]+))$/;
-  var MODS = ["c", "ct", "cd", "m", "k", "e", "ec", "i", "n", "ac", "as", "ae", "ab", "at", "hd", "ht", "of", "st", "sr", "ts", "bn", "gd", "nm", "pl", "bu", "fl", "ml", "bd", "ad", "sh", "sv", "gr"];
+  var MODS = ["c", "ct", "cd", "m", "k", "e", "ec", "i", "n", "ac", "as", "ae", "ab", "at", "hd", "ht", "of", "st", "sr", "ts", "bn", "gd", "nm", "pl", "bu", "fl", "ml", "bd", "ad", "sh", "sv"];
   var DRAWER = /^df?[seub]?$/;
   var drawerOf = (g) => g && g.mods.find((m) => DRAWER.test(m.id));
   var SIZES = [0, 12, 14, 16, 22, 24];
@@ -2108,9 +2107,9 @@ span.CodeMirror-selectedtext { background: none; }
     return { kids: [top, ...kids2.slice(1)], lift: { pos, hold, from: first.k } };
   }
   function flowOf(n) {
-    const g = modOf(n, "gr");
-    if (g) return { flow: "grid", cols: g.num || null };
-    return hasMod(n, "sh") ? { flow: "across" } : {};
+    const h2 = hasMod(n, "sh");
+    if (h2 && hasMod(n, "sv")) return { flow: "grid" };
+    return h2 ? { flow: "across" } : {};
   }
   function listBody(n, cx, k) {
     const { items, path } = listItems(n, cx);
@@ -3664,7 +3663,7 @@ span.CodeMirror-selectedtext { background: none; }
     const fk = { "data-fk": node.k, "data-n": node.rows.length };
     const mg = node.drop ? { "data-mg": node.drop, "data-fk": node.k } : {};
     const drawn = node.rows.map((r) => listRow2(r, node, D));
-    const flow = node.flow ? [v("div", node.flow, drawn, { key: node.k + "|flow", style: node.cols ? { "--cols": node.cols } : {} })] : drawn;
+    const flow = node.flow ? [v("div", node.flow, drawn, { key: node.k + "|flow" })] : drawn;
     const rows = [node.select ? selectBar(node, D) : null, ...flow];
     if (node.head) {
       const exp = v("div", "grp exp", [expHead({ ...node.head, k: node.k }, D), ...rows], { key: node.k + "|exp", attrs: mg });

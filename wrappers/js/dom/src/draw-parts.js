@@ -118,7 +118,7 @@ function drawList(node, D) {
   const fk = { 'data-fk': node.k, 'data-n': node.rows.length };
   const mg = node.drop ? { 'data-mg': node.drop, 'data-fk': node.k } : {};
   const drawn = node.rows.map(r => listRow(r, node, D));
-  const flow = node.flow ? [v('div', node.flow, drawn, { key: node.k + '|flow', style: node.cols ? { '--cols': node.cols } : {} })] : drawn;
+  const flow = node.flow ? [v('div', node.flow, drawn, { key: node.k + '|flow' })] : drawn;
   const rows = [node.select ? selectBar(node, D) : null, ...flow];
   if (node.head) {
     const exp = v('div', 'grp exp', [expHead({ ...node.head, k: node.k }, D), ...rows], { key: node.k + '|exp', attrs: mg });
