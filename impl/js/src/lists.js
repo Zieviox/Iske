@@ -65,14 +65,15 @@ function liftOf(L, pos, kids) {
   return { kids: [top, ...kids.slice(1)], lift: { pos, hold, from: first.k } };
 }
 
-// Which way a list's rows go (SPEC A4b; s = scroll, Gtex 2026-12-13): "-- sv" down, the
-// default; "-- sh" across, one row that scrolls sideways; both ("-- sh sv") a grid, as many
-// columns of at least 160 as the width fits (Gtex: "auto from the dimensions count").
+// Which way a list scrolls (SPEC A4b; s = scroll, Gtex 2026-12-13; scroll is the default):
+// "-- sv" down (as with nothing); "-- sh" across, one row that scrolls sideways; a grid scrolls
+// both ways, as many columns of at least 160 as the width fits, and the letter order is the
+// fill order: "-- shv" fills across first (row by row), "-- svh" down first (column by column).
 // Across and grid rows are M3 filled cards.
 function flowOf(n) {
-  const h = hasMod(n, 'sh');
-  if (h && hasMod(n, 'sv')) return { flow: 'grid' };
-  return h ? { flow: 'across' } : {};
+  if (hasMod(n, 'shv')) return { flow: 'grid' };
+  if (hasMod(n, 'svh')) return { flow: 'grid down' };
+  return hasMod(n, 'sh') ? { flow: 'across' } : {};
 }
 
 function listBody(n, cx, k) {
