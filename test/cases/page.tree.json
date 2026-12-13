@@ -1,0 +1,343 @@
+{
+ "root": {
+  "t": "app",
+  "k": "app",
+  "tipMode": false,
+  "top": {
+   "t": "bar",
+   "k": "bar:home",
+   "center": false,
+   "row": {
+    "t": "split",
+    "k": "bar:home|0|split",
+    "cells": [
+     {
+      "fill": true,
+      "node": {
+       "t": "text",
+       "k": "bar:home|0.0",
+       "text": "Home",
+       "format": "md-inline",
+       "look": {
+        "font": {
+         "size": 16,
+         "line": 24
+        },
+        "weight": 600
+       },
+       "help": null,
+       "on": {}
+      }
+     }
+    ]
+   }
+  },
+  "screen": {
+   "t": "screen",
+   "k": "screen:home",
+   "busy": true,
+   "kids": [
+    {
+     "t": "field",
+     "k": "home|2",
+     "input": "text",
+     "variant": "grow",
+     "maxLines": 8,
+     "form": true,
+     "full": {
+      "t": "full",
+      "k": "home|2"
+     },
+     "label": "Description",
+     "placeholder": null,
+     "value": "Calm",
+     "readOnly": false,
+     "help": null,
+     "change": {
+      "t": "set",
+      "k": "home|2",
+      "path": [
+       "DESC"
+      ]
+     },
+     "subs": [],
+     "look": null
+    },
+    {
+     "t": "list",
+     "k": "home|3",
+     "look": null,
+     "drop": null,
+     "flow": "grid",
+     "cols": null,
+     "select": null,
+     "rows": [
+      {
+       "k": "home|3|0",
+       "card": false,
+       "id": "{\"NAME\":\"Ilse\"}",
+       "check": null,
+       "move": null,
+       "kids": [
+        {
+         "t": "row",
+         "k": "home|3|0|4",
+         "role": "button",
+         "label": "Ilse",
+         "icon": null,
+         "subs": [],
+         "help": null,
+         "mark": null,
+         "on": {
+          "tap": {
+           "t": "run",
+           "fn": "open",
+           "label": "Ilse",
+           "at": [
+            "CARDS",
+            0
+           ]
+          }
+         },
+         "variant": null,
+         "chev": false,
+         "look": null
+        }
+       ]
+      },
+      {
+       "k": "home|3|1",
+       "card": false,
+       "id": "{\"NAME\":\"Mara\"}",
+       "check": null,
+       "move": null,
+       "kids": [
+        {
+         "t": "row",
+         "k": "home|3|1|4",
+         "role": "button",
+         "label": "Mara",
+         "icon": null,
+         "subs": [],
+         "help": null,
+         "mark": null,
+         "on": {
+          "tap": {
+           "t": "run",
+           "fn": "open",
+           "label": "Mara",
+           "at": [
+            "CARDS",
+            1
+           ]
+          }
+         },
+         "variant": null,
+         "chev": false,
+         "look": null
+        }
+       ]
+      }
+     ],
+     "cap": "Cards"
+    },
+    {
+     "t": "list",
+     "k": "home|5",
+     "look": null,
+     "drop": null,
+     "flow": "across",
+     "select": null,
+     "rows": [
+      {
+       "k": "home|5|0",
+       "card": false,
+       "id": "{\"NAME\":\"Ilse\"}",
+       "check": null,
+       "move": null,
+       "kids": [
+        {
+         "t": "row",
+         "k": "home|5|0|6",
+         "role": "button",
+         "label": "Ilse",
+         "icon": null,
+         "subs": [],
+         "help": null,
+         "mark": null,
+         "on": {
+          "tap": {
+           "t": "run",
+           "fn": "open",
+           "label": "Ilse",
+           "at": [
+            "CARDS",
+            0
+           ]
+          }
+         },
+         "variant": null,
+         "chev": false,
+         "look": null
+        }
+       ]
+      },
+      {
+       "k": "home|5|1",
+       "card": false,
+       "id": "{\"NAME\":\"Mara\"}",
+       "check": null,
+       "move": null,
+       "kids": [
+        {
+         "t": "row",
+         "k": "home|5|1|6",
+         "role": "button",
+         "label": "Mara",
+         "icon": null,
+         "subs": [],
+         "help": null,
+         "mark": null,
+         "on": {
+          "tap": {
+           "t": "run",
+           "fn": "open",
+           "label": "Mara",
+           "at": [
+            "CARDS",
+            1
+           ]
+          }
+         },
+         "variant": null,
+         "chev": false,
+         "look": null
+        }
+       ]
+      }
+     ],
+     "cap": "Strip"
+    },
+    {
+     "t": "list",
+     "k": "home|7",
+     "look": null,
+     "drop": null,
+     "flow": "grid",
+     "cols": 2,
+     "select": null,
+     "rows": [
+      {
+       "k": "home|7|0",
+       "card": false,
+       "id": "{\"NAME\":\"Ilse\"}",
+       "check": null,
+       "move": null,
+       "kids": [
+        {
+         "t": "row",
+         "k": "home|7|0|8",
+         "role": "button",
+         "label": "Ilse",
+         "icon": null,
+         "subs": [],
+         "help": null,
+         "mark": null,
+         "on": {
+          "tap": {
+           "t": "run",
+           "fn": "open",
+           "label": "Ilse",
+           "at": [
+            "CARDS",
+            0
+           ]
+          }
+         },
+         "variant": null,
+         "chev": false,
+         "look": null
+        }
+       ]
+      },
+      {
+       "k": "home|7|1",
+       "card": false,
+       "id": "{\"NAME\":\"Mara\"}",
+       "check": null,
+       "move": null,
+       "kids": [
+        {
+         "t": "row",
+         "k": "home|7|1|8",
+         "role": "button",
+         "label": "Mara",
+         "icon": null,
+         "subs": [],
+         "help": null,
+         "mark": null,
+         "on": {
+          "tap": {
+           "t": "run",
+           "fn": "open",
+           "label": "Mara",
+           "at": [
+            "CARDS",
+            1
+           ]
+          }
+         },
+         "variant": null,
+         "chev": false,
+         "look": null
+        }
+       ]
+      }
+     ],
+     "cap": "Pair"
+    }
+   ],
+   "empty": null
+  },
+  "banners": [],
+  "pops": [],
+  "toast": null,
+  "guide": null,
+  "tip": null,
+  "full": {
+   "t": "full",
+   "k": "full:home|2",
+   "title": "Description",
+   "close": {
+    "t": "full",
+    "k": null
+   },
+   "field": {
+    "t": "field",
+    "k": "home|2",
+    "input": "text",
+    "variant": "grow",
+    "maxLines": 8,
+    "form": false,
+    "full": null,
+    "label": null,
+    "placeholder": "Description",
+    "value": "Calm",
+    "readOnly": false,
+    "help": null,
+    "change": {
+     "t": "set",
+     "k": "home|2",
+     "path": [
+      "DESC"
+     ]
+    },
+    "subs": [],
+    "look": null,
+    "fill": true
+   }
+  }
+ },
+ "warnings": [],
+ "effects": []
+}

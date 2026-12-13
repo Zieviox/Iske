@@ -29,6 +29,25 @@
 .mdt pre{margin:0 0 calc(8px*var(--u));padding:calc(12px*var(--u));background:var(--m-surface-container-highest);border-radius:calc(8px*var(--u));overflow-x:auto}
 .mdt pre code{padding:0;background:none}
 .mdt a{color:var(--m-primary)}
+/* Markdown blocks. Code: monospace, scrolls across, a bar with its language and Copy (a text
+   button, M3 label large, primary). Tables: M3 data table look (header row 56 -> 48 here,
+   rows 52 -> 40 here for text in a chat, outline-variant lines), scroll across in a box.
+   Quotes, rules, task lists, strikethrough. */
+.mdt .code{margin:0 0 calc(8px*var(--u));background:var(--m-surface-container-highest);border-radius:calc(8px*var(--u));overflow:hidden}
+.mdt .code>pre{margin:0;border-radius:0;background:none;padding:calc(4px*var(--u)) calc(12px*var(--u)) calc(12px*var(--u));white-space:pre}
+.mdt pre,.mdt code{font-family:ui-monospace,"Roboto Mono",Menlo,monospace}
+.mdt .cbar{display:flex;align-items:center;justify-content:space-between;padding:0 0 0 calc(12px*var(--u));font-size:calc(12px*var(--t));color:var(--m-on-surface-variant)}
+.mdt .ccopy{border:0;background:none;color:var(--m-primary);font:inherit;font-weight:500;font-size:calc(14px*var(--t));min-height:max(var(--tgt,48px),calc(40px*var(--u)));padding:0 calc(12px*var(--u));cursor:pointer}
+.mdt .tblw{margin:0 0 calc(8px*var(--u));overflow-x:auto;border:calc(1px*var(--u)) solid var(--m-outline-variant);border-radius:calc(8px*var(--u))}
+.mdt table{border-collapse:collapse;min-width:100%;font-size:calc(14px*var(--t))}
+.mdt th,.mdt td{padding:calc(10px*var(--u)) calc(16px*var(--u));text-align:left;vertical-align:top;border-bottom:calc(1px*var(--u)) solid var(--m-outline-variant);white-space:nowrap}
+.mdt td{white-space:normal;min-width:calc(96px*var(--u))}
+.mdt th{font-weight:500;color:var(--m-on-surface-variant);background:var(--m-surface-container)}
+.mdt tr:last-child td{border-bottom:0}
+.mdt hr{border:0;border-top:calc(1px*var(--u)) solid var(--m-outline-variant);margin:calc(12px*var(--u)) 0}
+.mdt del,.mdt s{color:var(--m-on-surface-variant)}
+.mdt li:has(>input[type=checkbox]){list-style:none;margin-left:calc(-24px*var(--u))}
+.mdt li>input[type=checkbox]{margin:0 calc(8px*var(--u)) 0 0;accent-color:var(--m-primary);vertical-align:middle}
 .sub2{font-size:calc(14px*var(--t));line-height:calc(20px*var(--t));color:var(--m-on-surface-variant)}
 .item{display:flex;align-items:center;gap:calc(16px*var(--u));padding:calc(max(2px, 10px - var(--dn,0px) / 2)*var(--u)) calc(16px*var(--u));border-radius:0;background:transparent;color:var(--m-on-surface);border:0;font:inherit;text-align:left;width:100%;min-height:max(var(--tgt,48px),calc((56px - var(--dn,0px))*var(--u)));position:relative;flex-shrink:0}
 button.item{cursor:pointer}
@@ -77,10 +96,10 @@ button.item{cursor:pointer}
    SurfaceContainerHighest container, ExtraSmallTop corners (4), a 1 on-surface-variant active
    indicator, 2 primary when focused, at least 56 high; the label inside, BodySmall 12/16 in
    on-surface-variant (primary when focused); the text BodyLarge 16/24. */
-.fld:not(.sbar):has(>input[type=text],>input[type=date]),.fld.grow.fill{justify-content:center;gap:0;padding:calc(8px*var(--u)) calc(16px*var(--u)) 0;min-height:calc((56px - var(--dn,0px))*var(--u));box-sizing:border-box;background:var(--m-surface-container-highest);border-radius:calc(4px*var(--u)) calc(4px*var(--u)) 0 0;box-shadow:inset 0 calc(-1px*var(--u)) 0 var(--m-on-surface-variant)}
-.fld:not(.sbar):has(>input[type=text],>input[type=date]):focus-within,.fld.grow.fill:focus-within{box-shadow:inset 0 calc(-2px*var(--u)) 0 var(--m-primary)}
-.fld:not(.sbar):has(>input[type=text],>input[type=date])>.lbl,.fld.grow.fill>.lbl{font-size:calc(12px*var(--t));line-height:calc(16px*var(--t));color:var(--m-on-surface-variant)}
-.fld:not(.sbar):has(>input[type=text],>input[type=date]):focus-within>.lbl,.fld.grow.fill:focus-within>.lbl{color:var(--m-primary)}
+.fld:not(.sbar):has(>input[type=text],>input[type=date]),.fld.grow.fill,.fld.grow.form{justify-content:center;gap:0;padding:calc(8px*var(--u)) calc(16px*var(--u)) 0;min-height:calc((56px - var(--dn,0px))*var(--u));box-sizing:border-box;background:var(--m-surface-container-highest);border-radius:calc(4px*var(--u)) calc(4px*var(--u)) 0 0;box-shadow:inset 0 calc(-1px*var(--u)) 0 var(--m-on-surface-variant)}
+.fld:not(.sbar):has(>input[type=text],>input[type=date]):focus-within,.fld.grow.fill:focus-within,.fld.grow.form:focus-within{box-shadow:inset 0 calc(-2px*var(--u)) 0 var(--m-primary)}
+.fld:not(.sbar):has(>input[type=text],>input[type=date])>.lbl,.fld.grow.fill>.lbl,.fld.grow.form>.lbl{font-size:calc(12px*var(--t));line-height:calc(16px*var(--t));color:var(--m-on-surface-variant)}
+.fld:not(.sbar):has(>input[type=text],>input[type=date]):focus-within>.lbl,.fld.grow.fill:focus-within>.lbl,.fld.grow.form:focus-within>.lbl{color:var(--m-primary)}
 .fld input[type=text],.fld input[type=date]{padding:0 0 calc(8px*var(--u));min-height:calc(24px*var(--t));border:0;border-radius:0;background:transparent;color:var(--m-on-surface);font:inherit;font-size:calc(16px*var(--t));line-height:calc(24px*var(--t));outline:none}
 .fld input[type=range]{width:100%;min-height:calc(32px*var(--u));accent-color:var(--m-primary)}
 /* Move arrows: M3 standard icon buttons, 48 touch target, on-surface-variant; dim (38%) at the ends. */
@@ -386,7 +405,7 @@ span.txt:not(.mdt){white-space:pre-line}
 /* "t -- ml fl": a multi-line form field, filled like the one-line "fl" field (corner 16,
    surface-container-high), label above, at least 56 high (M3 text field container height),
    2 primary outline when focused (M3 focus indicator). ml only sets how far it grows. */
-.fld.grow.fill textarea{padding:0 0 calc(8px*var(--u))}
+.fld.grow.fill textarea,.fld.grow.form textarea{padding:0 0 calc(8px*var(--u))}
 /* Trailing supporting text (a chat's time): M3 ListTokens TrailingSupportingTextFont LabelSmall
    11/16, on-surface-variant, one line. */
 .item .trail{flex:none;white-space:nowrap;font-size:calc(11px*var(--t));line-height:calc(16px*var(--t));letter-spacing:calc(.5px*var(--t));color:var(--m-on-surface-variant);font-weight:500}
@@ -432,3 +451,36 @@ span.txt:not(.mdt){white-space:pre-line}
 .fld.grow.fillh{flex:1 1 auto;min-height:calc(120px*var(--u))}
 .fld.grow.fillh .boxscroll{flex:1 1 0;min-height:0;cursor:text}
 .fld.grow.fillh textarea{min-height:100%}
+
+/* Busy ("# Page -- bd@X" while X is busy): M3 linear progress indicator, indeterminate, across
+   the page's top (LinearProgressIndicatorTokens: track 4, active indicator %primary, track
+   %secondary-container; Compose LinearAnimationDuration 1750 ms). It lies over the content,
+   so nothing moves when it shows. */
+.lprog{position:sticky;top:0;z-index:4;height:calc(4px*var(--u));margin-bottom:calc(-4px*var(--u));overflow:hidden;background:var(--m-secondary-container);flex:none;width:100%}
+.lprog>i{position:absolute;top:0;bottom:0;left:0;width:40%;background:var(--m-primary);animation:lprog 1.75s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes lprog{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+@media (prefers-reduced-motion:reduce){.lprog>i{animation-duration:3.5s}}
+
+/* A plain t: M3 filled multi-line text field (grows to 8 lines, then scrolls); its ⤢ sits
+   at the top end (trailing icon, 48 target), the text keeps clear of it. */
+.fld.grow.form{position:relative;padding-right:calc(48px*var(--u))}
+.fld.grow.form>.fullbtn{position:absolute;top:0;right:0;color:var(--m-on-surface-variant)}
+/* The field full screen: a page over everything (M3 full-screen dialog). */
+.fullp{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;background:var(--m-surface)}
+.fullp>.screen{flex:1;min-height:0;display:flex;flex-direction:column}
+.fullp .fld.grow.fillh{margin:calc(8px*var(--u)) calc(16px*var(--u)) calc(16px*var(--u))}
+
+/* Lists across ("-- ax") and grids ("-- gr", "-- gr2"). Rows are M3 filled cards
+   (CardTokens FilledContainerColor surface-container-highest, shape 12); 8 between them;
+   grid cells at least 160 wide; an across row scrolls sideways and snaps to cards. */
+.screen .grid,.screen .across{margin-inline:calc(16px*var(--u));gap:calc(8px*var(--u))}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(160px*var(--u)),1fr))}
+.grid[style*="--cols"]{grid-template-columns:repeat(var(--cols),minmax(0,1fr))}
+.across{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:calc(4px*var(--u))}
+.across>.row{flex:0 0 auto;width:calc(160px*var(--u));scroll-snap-align:start}
+:is(.grid,.across)>.row,.seg>.screen :is(.grid,.across)>.row{margin:0;width:auto;background:var(--m-surface-container-highest);border-radius:calc(12px*var(--u));align-items:stretch}
+.across>.row,.seg>.screen .across>.row{width:calc(160px*var(--u))}
+:is(.grid,.across)>.row .item{background:transparent;border-radius:inherit;flex-direction:column;align-items:flex-start;gap:calc(8px*var(--u));padding:calc(16px*var(--u))}
+:is(.grid,.across)>.row .item>.ico.pic{width:calc(56px*var(--u));height:calc(56px*var(--u))}
+.seg>.screen :is(.grid,.across)>:is(.row,.item:not(.btn):not(.exh))+:is(.row,.item:not(.btn):not(.exh)){margin-top:0}
+.seg>.screen :is(.grid,.across)>:is(.row,.item:not(.btn):not(.exh)){border-radius:calc(12px*var(--u))}

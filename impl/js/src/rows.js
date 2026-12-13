@@ -147,19 +147,28 @@ function renderField(n, cx, input, model) {
 // default, as in Google's Jetchat), then scrolls. "t + sr": M3 search bar. The title
 // is the placeholder in both.
 // With "fl" a growing box is a form field: the title is its label above a filled container.
+// A plain "t" is an M3 filled multi-line text field: its title the label, it grows with
+// the text up to 8 lines then scrolls, and its ⤢ opens it full screen.
+export const FORM_LINES = 8;
+
 function renderTextBox(n, cx, model, variant) {
   // "ml" with no number: the box fills the screen's free height and scrolls inside past that
   // (M3 full-screen dialog body, an editor page); "ml6" grows to 6 lines.
-  const fill = variant === 'grow' && !modOf(n, 'ml').num;
-  const lines = variant === 'grow' ? modOf(n, 'ml').num || null : 1;
-  const label = variant === 'grow' && hasMod(n, 'fl') ? labelOf(n, cx) : null;
-  return { t: 'field', k: kOf(n, cx), input: 'text', variant, maxLines: lines, ...(fill ? { fill: true } : {}), label, placeholder: label ? null : labelOf(n, cx),
-    value: model.value ?? '', readOnly: model.readOnly, help: helpOf(n, cx), change: model.change };
+  const ml = modOf(n, 'ml');
+  const form = variant === 'form';
+  const fill = variant === 'grow' && !ml.num;
+  const lines = form ? FORM_LINES : variant === 'grow' ? ml.num || null : 1;
+  const label = form || (variant === 'grow' && hasMod(n, 'fl')) ? labelOf(n, cx) : null;
+  const k = kOf(n, cx);
+  return { t: 'field', k, input: 'text', variant: form ? 'grow' : variant, maxLines: lines, ...(fill ? { fill: true } : {}),
+    ...(form ? { form: true, full: { t: 'full', k } } : {}), label, placeholder: label ? null : labelOf(n, cx),
+    value: model.value ?? '', readOnly: model.readOnly, help: helpOf(n, cx), change: model.change,
+    ...(form ? { subs: subLines(n, cx) } : {}) };
 }
 
 export function renderControl(n, cx, input, iS) {
   const model = valueModel(n, cx, labelOf(n, cx));
-  const variant = input !== 't' ? null : hasMod(n, 'sr') ? 'search' : hasMod(n, 'ml') ? 'grow' : null;
+  const variant = input !== 't' ? null : hasMod(n, 'sr') ? 'search' : hasMod(n, 'ml') ? 'grow' : 'form';
   const node = input === 'x' ? renderToggle(n, cx, model)
     : variant ? renderTextBox(n, cx, model, variant) : renderField(n, cx, input, model);
   node.look = lookOf(cx, iS, n.line, input);

@@ -35,6 +35,7 @@
   "screen": {
    "t": "screen",
    "k": "screen:home",
+   "busy": false,
    "kids": [
     {
      "t": "dropdown",
@@ -59,7 +60,8 @@
   "pops": [],
   "toast": null,
   "guide": null,
-  "tip": null
+  "tip": null,
+  "full": null
  },
  "warnings": [],
  "effects": [

@@ -35,6 +35,7 @@ function runEffect(m, e) {
   if (e.type === 'timer') setTimeout(() => m.dispatch(e.action), e.ms);
   else if (e.type === 'scroll') m.later.push(() => scrollTo(m.host, e));
   else if (m.opts.onEffect) m.opts.onEffect(e);
+  else if (e.type === 'copy' && navigator.clipboard) navigator.clipboard.writeText(e.text).catch(() => null);
 }
 
 function onKey(m, e) {

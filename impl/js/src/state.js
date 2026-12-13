@@ -9,7 +9,7 @@ import { view, noteKind, keysUnder } from './screen.js';
 
 export function initState(app) {
   return { page: firstGroup(app), stack: [], pops: [], banners: [], toast: null, vals: {}, open: {},
-    sel: {}, selMode: {}, order: {}, tip: null, tipMode: false, guide: null, follow: {}, seq: 0 };
+    sel: {}, selMode: {}, order: {}, tip: null, tipMode: false, guide: null, follow: {}, seq: 0, full: null };
 }
 
 // After the layout changes: pages and pop-ups that no longer exist are dropped.
@@ -45,6 +45,7 @@ function go(app, { state, data }, a, env = {}) {
 }
 
 function back(app, { state, data }, a = {}, env = {}) {
+  if (state.full) return ok({ ...state, full: null }, data);
   if (env.controlled) return told(state, data, { ...a, nav: { type: '<' } });
   if (state.pops.length) return ok({ ...state, pops: state.pops.slice(0, -1) }, data);
   if (!state.stack.length) return ok(state, data);
@@ -171,6 +172,9 @@ const HANDLERS = {
   set: (app, { state, data }, a) => setVal(state, data, a, a.value),
   pick: (app, { state, data }, a) => setVal(state, data, a, a.value),
   open: (app, { state, data }, a) => ok({ ...state, open: { ...state.open, [a.k]: !a.was } }, data),
+  // A text field opened full screen (its ⤢), and closed again.
+  full: (app, { state, data }, a) => ok({ ...state, full: a.k || null }, data),
+  copy: (app, { state, data }, a) => ok(state, data, [{ type: 'copy', text: String(a.text ?? '') }]),
   tipMode: (app, { state, data }, a) => ok({ ...state, tipMode: !!a.on, tip: null }, data),
   guide: (app, { state, data }, a) => ok({ ...state, pops: [], guide: { g: a.name.toLowerCase(), i: 0 } }, data),
   guideEnd: (app, { state, data }) => ok({ ...state, guide: null }, data),

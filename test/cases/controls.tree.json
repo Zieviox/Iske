@@ -35,18 +35,23 @@
   "screen": {
    "t": "screen",
    "k": "screen:home",
+   "busy": false,
    "kids": [
     {
      "t": "field",
      "k": "home|2",
      "input": "text",
+     "variant": "grow",
+     "maxLines": 8,
+     "form": true,
+     "full": {
+      "t": "full",
+      "k": "home|2"
+     },
      "label": "Name",
+     "placeholder": null,
      "value": "Ann",
      "readOnly": false,
-     "range": null,
-     "step": null,
-     "ticks": 0,
-     "subs": [],
      "help": null,
      "change": {
       "t": "set",
@@ -55,6 +60,7 @@
        "NAME"
       ]
      },
+     "subs": [],
      "look": null
     },
     {
@@ -185,7 +191,8 @@
   "pops": [],
   "toast": null,
   "guide": null,
-  "tip": null
+  "tip": null,
+  "full": null
  },
  "warnings": [],
  "effects": []

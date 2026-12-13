@@ -65,6 +65,15 @@ function liftOf(L, pos, kids) {
   return { kids: [top, ...kids.slice(1)], lift: { pos, hold, from: first.k } };
 }
 
+// Which way a list's rows go (SPEC A4b, spelling proposed 2026-12-13): down (default);
+// "-- ax" across, one row that scrolls sideways; "-- gr" a grid, as many columns of at least
+// 160 as fit, "-- gr2" two columns. Across and grid rows are M3 filled cards.
+function flowOf(n) {
+  const g = modOf(n, 'gr');
+  if (g) return { flow: 'grid', cols: g.num || null };
+  return hasMod(n, 'ax') ? { flow: 'across' } : {};
+}
+
 function listBody(n, cx, k) {
   const { items, path } = listItems(n, cx);
   const order = listOrder(n, k, items, cx);
@@ -80,7 +89,7 @@ function listBody(n, cx, k) {
   const m = n.mods.find(x => x.id === 'm' && x.num);
   const group = m && m.num && path ? String(m.num) : null;
   cx.out.lists[k] = { path, order, n: order.length, group };
-  return { t: 'list', k, look: lookOf(cx, n.kS, n.line, 'L'), drop: group,
+  return { t: 'list', k, look: lookOf(cx, n.kS, n.line, 'L'), drop: group, ...flowOf(n),
     select: selectable ? { selecting: L.selecting, count: sel.length, toggle: { t: 'selMode', k } } : null,
     rows: order.map((ii, pos) => listRow(n, cx, items[ii], L, pos)) };
 }

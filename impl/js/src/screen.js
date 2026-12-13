@@ -47,11 +47,11 @@ function popNode(p, cx) {
     // "-- hd" on a panel leaves its name out (the lines under it say what it is); a data word
     // in the heading ("# Dialog @TITLE") is its title instead, as a toast's is.
     const title = g.refs && g.refs.length ? String(read(cx, g.refs[0]) ?? '') : hasMod(g, 'hd') ? '' : g.title;
-    return { t: 'panel', k: 'pop:' + p, title, kids: kids(g.children, cxp), close: { t: 'back' },
+    return { t: 'panel', k: 'pop:' + p, title, busy: busyOf(g, cx), kids: kids(g.children, cxp), close: { t: 'back' },
       motion: { enter: anim.open || 'panel', exit: anim.close || 'panel' } };
   }
   const side = d.id.replace(/^df?/, '') || 'b';
-  return { t: 'drawer', k: 'pop:' + p, side, full: d.id[1] === 'f', bar: barFor(p, false, cxp),
+  return { t: 'drawer', k: 'pop:' + p, side, full: d.id[1] === 'f', bar: barFor(p, false, cxp), busy: busyOf(g, cx),
     kids: kids(g.children, cxp), close: { t: 'back' },
     motion: { enter: anim.open || 'drawer', exit: anim.close || 'drawer', side } };
 }
@@ -70,13 +70,29 @@ function noteNode(p, cx) {
     acts: nodes.filter(isAct), motion: { enter: anim.open || kind, exit: anim.close || kind } };
 }
 
+// "# Page -- bd@BUSY" on a page's heading: while BUSY is "busy" (or yes), an M3 linear
+// progress indicator (indeterminate) runs across the page's top.
+function busyOf(g, cx) {
+  const m = g && g.mods.find(x => x.id === 'bd' && x.src);
+  const v = m ? read(cx, m.src) : null;
+  return v === 'busy' || v === true;
+}
+
 function screenNode(cx) {
   const { state, app } = cx;
   const g = state.page && app.groups[state.page];
   const top = g && !ownBar(g) ? barFor(state.page, state.stack.length > 0, { ...cx, key: state.page }) : null;
-  return { top, screen: { t: 'screen', k: 'screen:' + (state.page || ''),
+  return { top, screen: { t: 'screen', k: 'screen:' + (state.page || ''), busy: busyOf(g, cx),
     kids: g ? kids(g.children, { ...cx, key: state.page }) : [],
     empty: g ? null : 'Start with "# Home".' } };
+}
+
+// A text field full screen: an editor page with the field's label as its title, the box
+// filling it (as bare "ml"); back closes it. Gone if the field is.
+function fullNode(f) {
+  if (!f || f.t !== 'field') return null;
+  return { t: 'full', k: 'full:' + f.k, title: f.label || f.placeholder || '', close: { t: 'full', k: null },
+    field: { ...f, fill: true, full: null, form: false, label: null, placeholder: f.label || f.placeholder } };
 }
 
 // The whole view. env = { dark }. Returns the tree plus what the reducer needs to know.
@@ -91,6 +107,7 @@ export function view(app, store, env = {}) {
     toast: s.toast && app.groups[s.toast] ? noteNode(s.toast, cx) : null };
   root.guide = s.guide ? guideNode(s.guide, cx, root) : null;
   root.tip = s.tip ? tipNode(s.tip, out) : null;
+  root.full = s.full ? fullNode(out.byKey[s.full]) : null;
   return { root, ...out };
 }
 

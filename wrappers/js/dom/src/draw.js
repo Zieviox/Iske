@@ -111,10 +111,34 @@ const described = node => (node.help ? { 'aria-describedby': helpId(node.k) } : 
 // "**word**" in a text (a search match) is marked.
 export const boldHtml = s => String(s).split(/(\*\*[^*]+\*\*)/).map(p => (p.startsWith('**') ? `<mark>${esc(p.slice(2, -2))}</mark>` : esc(p))).join('');
 
+// Code blocks get a bar (their language, and Copy) and scroll across; tables scroll across
+// in a box. Applied to the cleaned HTML, so nothing from the text gets through unchecked.
+const LANG = /<code class="[^"]*\blanguage-([\w#+.-]+)/;
+function blocksHtml(html) {
+  return html
+    .replace(/<pre>([\s\S]*?)<\/pre>/g, (all, inner) => {
+      const m = LANG.exec(inner);
+      const lang = m ? `<span class="clang">${esc(m[1])}</span>` : '<span class="clang"></span>';
+      return `<div class="code"><div class="cbar">${lang}<button type="button" class="ccopy">Copy</button></div>${all}</div>`;
+    })
+    .replace(/<table>/g, '<div class="tblw"><table>').replace(/<\/table>/g, '</table></div>');
+}
+
+// A tap on a code block's Copy copies that block (a copy effect; the app does the copying).
+function copyOn(on, D, k) {
+  const tap = on.click;
+  return { ...on, click: e => {
+    const btn = e.target.closest && e.target.closest('.ccopy');
+    if (!btn) return tap && tap(e);
+    e.stopPropagation();
+    D.send({ t: 'copy', text: btn.closest('.code').querySelector('pre').textContent }, k);
+  } };
+}
+
 function textHtml(node, D) {
   const md = D.md;
   if (node.format === 'bold' || ((node.format === 'md-inline' || node.format === 'md-block') && !md)) return boldHtml(node.text);
-  if (node.format === 'md-block') return md.purify.sanitize(md.marked.parse(String(node.text), { breaks: true }));
+  if (node.format === 'md-block') return blocksHtml(md.purify.sanitize(md.marked.parse(String(node.text), { breaks: true })));
   return md.purify.sanitize(md.marked.parseInline(String(node.text)));
 }
 
@@ -130,7 +154,8 @@ function drawText(node, D) {
     const plainMark = node.format === 'bold' || !D.md;
     const cls = node.sub ? 'sub2' : plainMark ? 'txt' : 'txt mdt';
     const help = node.help ? `<span class="help" id="${esc(helpId(node.k))}">${esc(node.help)}</span>` : '';
-    vn = { tag: node.format === 'md-block' && !plainMark ? 'div' : 'span', cls, html: textHtml(node, D) + help, attrs, on };
+    const block = node.format === 'md-block' && !plainMark;
+    vn = { tag: block ? 'div' : 'span', cls, html: textHtml(node, D) + help, attrs, on: block ? copyOn(on, D, node.k) : on };
   }
   if (tap) vn.cls += ' tap';
   dress(vn, node.look);

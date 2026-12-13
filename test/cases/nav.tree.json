@@ -62,6 +62,7 @@
   "screen": {
    "t": "screen",
    "k": "screen:settings",
+   "busy": false,
    "kids": [
     {
      "t": "row",
@@ -93,7 +94,8 @@
   "pops": [],
   "toast": null,
   "guide": null,
-  "tip": null
+  "tip": null,
+  "full": null
  },
  "warnings": [],
  "effects": []

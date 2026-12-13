@@ -43,7 +43,10 @@ function textBox(node, D) {
   const input = e => { fitBox(e.target); on.input(e); };
   const area = { tag: 'textarea', attrs: { rows: 1, ...attrs }, props, on: { ...on, input }, after: fitBox };
   const label = node.label ? t('span', 'lbl', node.label) : null;
-  return v('label', node.fill ? 'fld grow fillh' : 'fld grow', [label, v('div', 'boxscroll', [area], { style }), helpSpan(node)]);
+  const cls = 'fld grow' + (node.fill ? ' fillh' : '') + (node.form ? ' form' : '');
+  const big = node.full ? v('button', 'item iconbtn fullbtn', [glyph(D, '⤢')], { attrs: { title: 'Full screen', 'aria-label': 'Full screen' },
+    on: { click: e => { e.preventDefault(); D.send(node.full, node.k); } } }) : null;
+  return v('label', cls, [label, v('div', 'boxscroll', [area], { style }), big, ...(node.subs || []).map(s => draw(s, D)), helpSpan(node)]);
 }
 
 const drawField = (node, D) => dress(node.variant ? textBox(node, D) : plainField(node, D), node.look);
@@ -114,7 +117,9 @@ function listRow(row, list, D) {
 function drawList(node, D) {
   const fk = { 'data-fk': node.k, 'data-n': node.rows.length };
   const mg = node.drop ? { 'data-mg': node.drop, 'data-fk': node.k } : {};
-  const rows = [node.select ? selectBar(node, D) : null, ...node.rows.map(r => listRow(r, node, D))];
+  const drawn = node.rows.map(r => listRow(r, node, D));
+  const flow = node.flow ? [v('div', node.flow, drawn, { key: node.k + '|flow', style: node.cols ? { '--cols': node.cols } : {} })] : drawn;
+  const rows = [node.select ? selectBar(node, D) : null, ...flow];
   if (node.head) {
     const exp = v('div', 'grp exp', [expHead({ ...node.head, k: node.k }, D), ...rows], { key: node.k + '|exp', attrs: mg });
     return dress(v('div', 'grp', [exp], { attrs: fk }), node.look);

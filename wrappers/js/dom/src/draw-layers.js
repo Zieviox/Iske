@@ -2,7 +2,7 @@
 // The "after" hooks only measure and place (centred title, tooltip, spotlight, pill).
 
 import { v, t } from './vdom.js';
-import { draw, register, send } from './draw.js';
+import { draw, register, send, glyph } from './draw.js';
 import { placeTitle, placeTip, placeGuide, placeJump, placeMenu } from './measure.js';
 
 // A chip or icon button pressed in a top bar: a pop-up it opens draws as a menu under it.
@@ -24,6 +24,7 @@ function drawBar(node, D) {
 function drawScreen(node, D, cls = 'screen') {
   const low = node.kids.filter(k => k && k.stick === 'bottom');
   const kids = node.kids.filter(k => !low.includes(k)).map(k => draw(k, D));
+  if (node.busy) kids.unshift(v('div', 'lprog', [t('i', '', '')], { key: node.k + '|busy', attrs: { role: 'progressbar', 'aria-label': 'Working' } }));
   if (node.empty) kids.push(t('div', 'sub2', node.empty));
   if (!low.length) return v('div', cls, kids, { key: node.k });
   const scroll = v('div', 'scroll', kids, { key: node.k + '|scroll' });
@@ -34,7 +35,7 @@ const scrimMotion = (box, D) => ({ enter: box.enter && { ...box.enter, scrim: tr
 
 function drawDrawer(node, D) {
   const m = { enter: D.spec(node.motion.enter, false, node.side), exit: D.spec(node.motion.exit, true, node.side) };
-  const box = v('div', 'drawer' + (node.full ? ' full' : ''), [drawBar(node.bar, D), drawScreen({ k: node.k + '|scr', kids: node.kids }, D)],
+  const box = v('div', 'drawer' + (node.full ? ' full' : ''), [drawBar(node.bar, D), drawScreen({ k: node.k + '|scr', kids: node.kids, busy: node.busy }, D)],
     { on: { click: e => e.stopPropagation() } });
   return v('div', 'scrim side d' + node.side, [box], { key: node.k, on: { click: send(D, node.close, node.k) }, motion: scrimMotion(m, D) });
 }
@@ -52,7 +53,7 @@ function focusIn(el) {
 function drawPanel(node, D) {
   const m = { enter: D.spec(node.motion.enter, false), exit: D.spec(node.motion.exit, true) };
   const at = D.anchors[node.k];
-  const body = drawScreen({ k: node.k + '|scr', kids: node.kids }, D, 'screen fbody');
+  const body = drawScreen({ k: node.k + '|scr', kids: node.kids, busy: node.busy }, D, 'screen fbody');
   const box = at
     ? v('div', 'floatp menu', [body], { attrs: { role: 'menu' }, on: { click: e => e.stopPropagation() }, after: el => placeMenu(el, at) })
     : v('div', 'floatp', [node.title ? t('div', 'fhead', node.title) : null, body],
@@ -111,13 +112,22 @@ function follows(node, acc = []) {
   return acc;
 }
 
+// A text field full screen: a page over everything, ‹ and the field's label on top, the box
+// filling the rest (M3 full-screen dialog).
+function drawFull(node, D) {
+  const bar = v('div', 'topbar', [v('div', 'split', [v('div', 'splitcell', [v('button', 'item iconbtn', [glyph(D, '‹')],
+    { attrs: { title: 'Back', 'aria-label': 'Back' }, on: { click: send(D, node.close, node.k) } })]),
+  v('div', 'splitcell fill', [t('span', 'txt ttl', node.title)])])]);
+  return v('div', 'fullp', [bar, drawScreen({ k: node.k + '|scr', kids: [node.field] }, D)], { key: node.k, attrs: { role: 'dialog', 'aria-modal': 'true' } });
+}
+
 export function drawRoot(root, D) {
   D.follows = follows(root.screen);
   anchorPanels(root.pops, D);
   const pops = root.pops.map(p => (p.t === 'drawer' ? drawDrawer : drawPanel)(p, D));
   const guide = root.guide ? drawGuide(root.guide, D) : [];
   return [drawBar(root.top, D), ...root.banners.map(b => drawNote(b, D)), drawScreen(root.screen, D), ...pops,
-    root.toast ? drawNote(root.toast, D) : null, root.tip ? drawTip(root.tip, D) : null, ...guide, ...jumpPills(D)]
+    root.full ? drawFull(root.full, D) : null, root.toast ? drawNote(root.toast, D) : null, root.tip ? drawTip(root.tip, D) : null, ...guide, ...jumpPills(D)]
     .filter(Boolean).map(vn => withMotion(vn, root, D));
 }
 
