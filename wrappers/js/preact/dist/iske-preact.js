@@ -1505,6 +1505,7 @@
     root.guide = s.guide ? guideNode(s.guide, cx, root) : null;
     root.tip = s.tip ? tipNode(s.tip, out) : null;
     root.full = s.full ? fullNode(out.byKey[s.full]) : null;
+    if (env.busy) (root.pops[root.pops.length - 1] || root.screen).busy = true;
     return { root, ...out };
   }
   function tipNode(tip2, out) {
@@ -2768,6 +2769,9 @@
     const keys = (e) => onKey(m, e);
     document.addEventListener("keydown", keys);
     m.dispatch({ t: "init" });
+    return api(m, keys, clear);
+  }
+  function api(m, keys, clear) {
     return {
       dispatch: m.dispatch,
       get store() {
@@ -2780,6 +2784,11 @@
       redraw: () => m.draw(),
       setOpts(o) {
         Object.assign(m.opts, o);
+        m.draw();
+      },
+      // The app is working (or not): the busy bar on the top-most page; nothing else changes.
+      busy(on) {
+        m.env = { ...m.env, busy: !!on };
         m.draw();
       },
       // A new app, store or env (dark mode): drawn at once, lists settle to their end.

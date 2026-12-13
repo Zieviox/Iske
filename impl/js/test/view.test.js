@@ -245,3 +245,12 @@ test('pictures: i@DATA with a picture address gives img (letter kept), on rows, 
   const bad = createApp({ layout: '# Home\n## X @go -- i@U\n' });
   assert.equal(view(bad, { state: initState(bad), data: { U: 'javascript:alert(1)' } }).root.screen.kids[0].icon.img, undefined);
 });
+
+test('env.busy runs the busy bar on the top-most page: the last pop-up, else the screen', () => {
+  const app = createApp({ layout: '# Home\n## Open >> Ask\n# Ask\n## OK @ok\n' });
+  const st = initState(app);
+  assert.equal(view(app, { state: st, data: {} }, { busy: true }).root.screen.busy, true);
+  const r = view(app, { state: { ...st, pops: ['ask'] }, data: {} }, { busy: true }).root;
+  assert.deepEqual([r.screen.busy, r.pops[0].busy], [false, true]);
+  assert.equal(view(app, { state: st, data: {} }).root.screen.busy, false);
+});

@@ -74,6 +74,10 @@ export function createMount(host, opts, drawInto, clear) {
   const keys = e => onKey(m, e);
   document.addEventListener('keydown', keys);
   m.dispatch({ t: 'init' });
+  return api(m, keys, clear);
+}
+
+function api(m, keys, clear) {
   return {
     dispatch: m.dispatch,
     get store() { return m.store; },
@@ -81,6 +85,8 @@ export function createMount(host, opts, drawInto, clear) {
     get last() { return m.last; },
     redraw: () => m.draw(),
     setOpts(o) { Object.assign(m.opts, o); m.draw(); },
+    // The app is working (or not): the busy bar on the top-most page; nothing else changes.
+    busy(on) { m.env = { ...m.env, busy: !!on }; m.draw(); },
     // A new app, store or env (dark mode): drawn at once, lists settle to their end.
     update(next) { Object.assign(m, next); m.dispatch({ t: 'init' }); },
     unmount() { document.removeEventListener('keydown', keys); clear(); },

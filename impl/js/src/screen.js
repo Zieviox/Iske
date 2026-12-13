@@ -108,6 +108,8 @@ export function view(app, store, env = {}) {
   root.guide = s.guide ? guideNode(s.guide, cx, root) : null;
   root.tip = s.tip ? tipNode(s.tip, out) : null;
   root.full = s.full ? fullNode(out.byKey[s.full]) : null;
+  // env.busy: the app is working; the bar runs on the top-most page (the last pop-up, else the screen).
+  if (env.busy) (root.pops[root.pops.length - 1] || root.screen).busy = true;
   return { root, ...out };
 }
 
