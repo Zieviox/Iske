@@ -532,7 +532,7 @@ span.txt:not(.mdt){white-space:pre-line}
 .fullp>.screen{flex:1;min-height:0;display:flex;flex-direction:column}
 .fullp .fld.grow.fillh{margin:calc(8px*var(--u)) calc(16px*var(--u)) calc(16px*var(--u))}
 
-/* Lists across ("-- ax") and grids ("-- gr", "-- gr2"). Rows are M3 filled cards
+/* Lists across ("-- sh", scroll horizontal) and grids ("-- gr", "-- gr2"). Rows are M3 filled cards
    (CardTokens FilledContainerColor surface-container-highest, shape 12); 8 between them;
    grid cells at least 160 wide; an across row scrolls sideways and snaps to cards. */
 .screen .grid,.screen .across{margin-inline:calc(16px*var(--u));gap:calc(8px*var(--u))}
@@ -1035,8 +1035,8 @@ span.CodeMirror-selectedtext { background: none; }
     "ok": ["#2e7d4f", "#5fcf8c"],
     "warn": ["#9a6400", "#e8b04b"]
   };
-  var LETTER = /^(?:([LTICU]|dt|[btxs])(\d+|_[\w-]+)?|(_[\w-]+))$/;
-  var MODS = ["c", "ct", "cd", "m", "k", "e", "ec", "i", "n", "ac", "as", "ae", "ab", "at", "hd", "ht", "of", "st", "sr", "ts", "bn", "gd", "nm", "pl", "bu", "fl", "ml", "bd", "ad", "ax", "gr"];
+  var LETTER = /^(?:([LTICU]|dt|[btx])(\d+|_[\w-]+)?|(_[\w-]+))$/;
+  var MODS = ["c", "ct", "cd", "m", "k", "e", "ec", "i", "n", "ac", "as", "ae", "ab", "at", "hd", "ht", "of", "st", "sr", "ts", "bn", "gd", "nm", "pl", "bu", "fl", "ml", "bd", "ad", "sh", "sv", "gr"];
   var DRAWER = /^df?[seub]?$/;
   var drawerOf = (g) => g && g.mods.find((m) => DRAWER.test(m.id));
   var SIZES = [0, 12, 14, 16, 22, 24];
@@ -1252,6 +1252,7 @@ span.CodeMirror-selectedtext { background: none; }
     const letters = takeLetters(tk);
     if (!tk.length && letters.length) tk.push({ t: letters.shift().id });
     applyLetters(letters, n, warn2);
+    if (n.range && !n.input && !n.kind) n.input = "s";
     takeTitle(tk, n);
     const solo = n.refs.length === 1 && n.input;
     if (!tk.length && !n.titleRef && n.refs.length && !solo && /^(@[A-Z]|\$[a-z])/.test(n.refs[0])) n.titleRef = n.refs.shift();
@@ -1953,7 +1954,7 @@ span.CodeMirror-selectedtext { background: none; }
       k: kOf(n, cx),
       input: { t: "text", dt: "date", s: "range" }[input],
       label: labelOf(n, cx),
-      value: model.value ?? (input === "s" ? 50 : ""),
+      value: model.value ?? (input === "s" ? range[0] : ""),
       readOnly: model.readOnly,
       range,
       step,
@@ -2109,7 +2110,7 @@ span.CodeMirror-selectedtext { background: none; }
   function flowOf(n) {
     const g = modOf(n, "gr");
     if (g) return { flow: "grid", cols: g.num || null };
-    return hasMod(n, "ax") ? { flow: "across" } : {};
+    return hasMod(n, "sh") ? { flow: "across" } : {};
   }
   function listBody(n, cx, k) {
     const { items, path } = listItems(n, cx);
@@ -3890,7 +3891,7 @@ span.CodeMirror-selectedtext { background: none; }
 ## Theme L x -- c
 ### Light
 ### Dark
-## Volume s :: @VOLUME
+## Volume 0,100 :: @VOLUME
 ## Advanced L -- ec
 ### Show hidden blocks x
 ### Quiet mode x
@@ -3949,8 +3950,8 @@ span.CodeMirror-selectedtext { background: none; }
 ### Rose
 ### Violet
 ## Theme @THEMES L x :: @LOOK.THEME -- c
-## UI scale s 60,200 :: @LOOK.SCALE
-## Text size s 12,24 :: @LOOK.TEXT
+## UI scale 60,200 :: @LOOK.SCALE
+## Text size 12,24 :: @LOOK.TEXT
 ## Quick actions under replies L x :: @LOOK.QUICK_ACTIONS -- c
 ### Newest reply only
 ### Every reply
@@ -3961,9 +3962,9 @@ span.CodeMirror-selectedtext { background: none; }
 ## Back <
 
 # Sites
-## Pages at once s 1,10 :: @SITES.PAGES -- st "How many chats can be answered at the same time. More than 5 uses a lot of memory and can look like a bot to the site."
-## Give up after this long with no activity on the page s 0,60 :: @SITES.IDLE_MIN "In minutes. 0 = no limit."
-## Give up after this long in total s 0,120 :: @SITES.TOTAL_MIN "In minutes. 0 = no limit."
+## Pages at once 1,10 :: @SITES.PAGES -- st "How many chats can be answered at the same time. More than 5 uses a lot of memory and can look like a bot to the site."
+## Give up after this long with no activity on the page 0,60 :: @SITES.IDLE_MIN "In minutes. 0 = no limit."
+## Give up after this long in total 0,120 :: @SITES.TOTAL_MIN "In minutes. 0 = no limit."
 ## Back <
 
 # Chats and Storage
@@ -4602,7 +4603,7 @@ color #ffffff
 
 # Settings
 ## Enter sends x :: @UI.ENTER "Shift+Enter makes a new line"
-## Text size s
+## Text size 12,24
 
 # Quick start -- gd
 ## Welcome "A short tour of the main parts."

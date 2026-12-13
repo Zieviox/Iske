@@ -87,7 +87,8 @@ function takeRefs(tk, n) {
   }
 }
 
-// A range like 60,200 (after s): lowest and highest value.
+// A range like 60,200: lowest and highest value. A range alone makes the line a slider
+// ("UI scale 60,200 :: @SCALE"); there is no slider letter (Gtex 2026-12-13, "just use the range").
 function takeRange(tk, n) {
   const last = tk[tk.length - 1];
   const m = last && last.t && last.t.match(/^(-?[\d.]+),(-?[\d.]+)$/);
@@ -176,6 +177,7 @@ function parseLine(body, line, warn) {
   const letters = takeLetters(tk);
   if (!tk.length && letters.length) tk.push({ t: letters.shift().id });
   applyLetters(letters, n, warn);
+  if (n.range && !n.input && !n.kind) n.input = 's';
   takeTitle(tk, n);
   // "@LABEL @run", "@NAME > Plugin": no words left, so the first data is the title
   // (unless it's the only data on a control, where it's the value).

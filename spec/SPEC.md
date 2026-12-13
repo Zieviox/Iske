@@ -20,7 +20,7 @@ Words: component, variant, props, children, id. No invented terms.
 # Group                        group (one # per level)
 Title letters -- modifiers     line shape, title first
 L T I                          structure: list (direction option), text, image
-b t x s d                      inputs: button, text field, toggle, slider, date
+b t x d  60,200                inputs: button, text field, toggle, date; a range alone = slider
 b12  b_black                   style by ID from the style sheet
 Title >  or  Title > Group     go to a group (arrow = button)
 Title >>  or  Title >> Group    pop up the group
@@ -86,7 +86,7 @@ After `@`: lowercase is a function, CAPS is data. Data supports basic types (tex
 
 ```
 Clear cache @clear_cache     runs a function
-Volume s @VOLUME             slider holds the number VOLUME
+Volume 0,100 @VOLUME         slider (a range alone) holds the number VOLUME
 @BLOCKS L                    list repeats once per item in the array BLOCKS
 ```
 How a repeated child reads fields of its item: see A4d.
@@ -230,7 +230,7 @@ Open: "show only when" for other cases (Update all only with updates), top bar b
 - A colour block: `%primary` on its own line (no `#`, Gtex 2026-11-25) then `light #2457d6`. [CONFIRMED by Gtex 2026-11-25: colours are marked with `%`, not `@`, since `@` is data.] Used as `bg %primary` (or `bg primary`).
 - A style named after a letter (`# b`) styles every line with that letter; an ID (`b12`) adds to it for one line.
 - [CONFIRMED by Gtex 2026-11-25] Style props are full words (style file, not layout): background, color, radius, text-size (1-5), gap (0-4), margin (0-4), width (px or %), grow, align (start/center/end). Short names (bg fg round size w m weight) still read in the playground.
-- Letter styles: b button, t text field, x toggle, s slider, d date, T text, I image, L list.
+- Letter styles: b button, t text field, x toggle, d date, T text, I image, L list (a slider has no letter; style it by its line).
 - Gtex 2026-11-25: one colour is enough. `%primary` alone builds every colour in both modes (Material Color Utilities, fidelity scheme); the main mode keeps it exact. Optional %secondary, %tertiary, %neutral, %neutral-variant, %error steer their own families (like Theme Builder core colours). Manual stays: writing any colour by name overrides it, and new names (`%brand`) can be added. Colour picker on the Style tab, testing only.
 - Open: heading form vs indented lines.
 
@@ -421,7 +421,7 @@ A marker is a single letter, optionally followed by a style reference.
 | `t` | Text field | string |
 | `c` | Choice (dropdown, radio, segmented: renderer decides) | selected option |
 | `x` | Toggle | bool |
-| `s` | Slider | number |
+| `60,200` (a range alone) | Slider | number |
 | `d` | Date | date |
 
 The set is deliberately small. Elements and inputs can be added later by convention (section 11). The reference sheet for a project is the list of known letters.
@@ -597,7 +597,7 @@ Interactive elements have a minimum size of 44 by 44 CSS pixels (WCAG 2.5.5 Enha
 | `t` | `input[type=text]` | `TextField` | `TextField` |
 | `c` | `select` | `ExposedDropdownMenuBox` | `Picker` |
 | `x` | `input[type=checkbox]` | `Switch` | `Toggle` |
-| `s` | `input[type=range]` | `Slider` | `Slider` |
+| `60,200` (range) | `input[type=range]` | `Slider` | `Slider` |
 | `d` | `input[type=date]` | `DatePicker` | `DatePicker` |
 
 5. Back each element with the target's reactive state, so changes re-render only what changed.
@@ -703,7 +703,7 @@ Looks: M3 defaults (sizes from the Compose material3 token files), flat rows, Ma
 ### A5i. Hide, toggle plus tap, number box (Gtex 2026-11-25)
 - Hide `hd` and highlight `ht` (modifiers, CONFIRMED by Gtex 2026-11-25; replaces `-- -` and `@DATA-x`). `hd` alone always hides. `hd@DATA` hides while DATA has something. `hd@DATA-x` hides while DATA is x. `hd@DATA-` and `hd@DATA-0` hide while DATA is 0, no, empty or missing. `ht` takes the same conditions and highlights the row as an M3 selected item (secondary-container, full round). `#### Update all b_prim @update_all -- hd@UPDATE_COUNT-0`, `## Found @FOUND L -- hd@UI.QUERY-`, `### @NAME > Chat -- n@STATUS ht@CURRENT`
 - A toggle line can also be tapped: several things on one line, no either/or. [CONFIRMED] `##### @URL x :: @ON @source_remove` (the toggle flips @ON, a tap on the row runs source_remove).
-- Step is a modifier [CONFIRMED by Gtex; letter `st` PROPOSED]: `-- st` = steps of 1, `-- st5` = steps of 5. The range stays separate on the letter (`s 1,10`). A stepped slider draws as M3's discrete slider with tick marks. Replaces the number box (`nb` dropped). `## Pages at once s 1,10 :: @SITES.PAGES -- st`
+- Step is a modifier [CONFIRMED by Gtex; letter `st` PROPOSED]: `-- st` = steps of 1, `-- st5` = steps of 5. The range alone makes the slider (`1,10`). A stepped slider draws as M3's discrete slider with tick marks. Replaces the number box (`nb` dropped). `## Pages at once 1,10 :: @SITES.PAGES -- st`
 - A quoted help text may also sit after the modifiers.
 - Chips are a TYPE: `C` (M3's official name, chips) [CONFIRMED by Gtex]. Letters after C pass to the chips like after L. `C` = filter chips, several on by default [CONFIRMED]; `C -- c` = pick one; a chip line with `@fn` or `>` is a tap (assist chip). `cc` is gone. `#### Filter C :: @PLUGINS.FILTER -- c`
 - Section headers and row text: stay M3; the wireframe is only a test reference [Gtex].
@@ -789,11 +789,12 @@ Looks: M3 defaults (sizes from the Compose material3 token files), flat rows, Ma
   - `i@DATA` / `i$value` whose value is a picture's address (data:image, http(s), file:, content:, blob:) draws the picture round (M3 avatar): 40 as a list item's leading element (ListTokens LeadingAvatarSize 40), 24 on a group's caption or an `e` header (captions now take `i` too), 24 in an icon button (in place of its symbol; the symbol stays when the value is empty). Any other value keeps the named icon or letter; the letter also shows when the picture fails to load.
   - An `I` line whose text is a picture's address draws it at the style's width (default: the screen's, less 16 a side), square, M3 large shape 28; no text.
   - Reason (anti-CMake): no new name; `i@` and `I` were placeholders for exactly this.
+- Slider = a range alone (2026-12-13, Gtex: "Maybe just use the range?"): `## UI scale 60,200 :: @LOOK.SCALE`. The letter `s` is gone (free for a new use, Gtex to decide); `s 60,200` and a bare `s` no longer make a slider. Reason (anti-CMake): removes a letter; the range already said it. Breaking (allowed before 1.0).
 - Page busy, growing fields, Markdown blocks, grids (2026-12-13, Gtex go via Spec Ops). TO REFINE LATER, NOT TESTED ON A PHONE.
   - Busy: `bd@X` on a page's `#` heading (screen, drawer or panel): while X is `busy` (or yes), an M3 linear progress indicator, indeterminate, runs across the page's top (LinearProgressIndicatorTokens track 4, primary on secondary-container; Compose 1750 ms). It lies over the content, nothing moves. App-wide: `env.busy` (the mount's `busy(on)`) runs the same bar on the top-most open page (the last pop-up, else the screen), wherever the work came from. Reason (anti-CMake): refines `bd` (its `busy` state word), no new name.
   - A plain `t` is an M3 filled multi-line text field: the title is its label, it grows with the text up to 8 lines, then scrolls; a ⤢ at its top end opens it full screen (an editor page: ‹ and the label on top, the box filling the rest, as bare `ml`); back closes it. `t -- sr` and `t -- ml N` are unchanged. Was: one line. Reason: no new name; the default changes (Gtex: "Why are the default text fields not expandable?").
   - Markdown in `T`: code blocks get a bar with their language and a Copy text button (a `copy` effect with the block's text; the app copies, or the DOM wrapper does when the app takes no effects), monospace, scroll across; tables get the M3 data table look (header row on surface-container, outline-variant lines, a box that scrolls across); quotes, rules, task lists and strikethrough are styled. Implementation only.
-  - Grids (A4b, CONFIRMED 2026-11-25; SPELLING PROPOSED, Gtex to confirm): `L -- ax` = across, one row that scrolls sideways (snaps to cards, cards 160 wide); `L -- gr` = grid, as many columns of at least 160 as fit; `L -- gr2` = 2 columns. Rows there are M3 filled cards (surface-container-highest, shape 12), 8 apart; a row's picture is 56. Down stays the default. Drag to move in grids and across lists still measures up/down only (limit).
+  - Grids (A4b, CONFIRMED 2026-11-25; spelling Gtex 2026-12-13: `s` = scroll, `sh` horizontal, `sv` vertical): `L -- sh` = across, one row that scrolls sideways (snaps to cards, cards 160 wide); `L -- gr` = grid, as many columns of at least 160 as fit; `L -- gr2` = 2 columns. Rows there are M3 filled cards (surface-container-highest, shape 12), 8 apart; a row's picture is 56. Down stays the default; `L -- sv` says it outright (Gtex asked whether scroll should be the default; not decided). Drag to move in grids and across lists still measures up/down only (limit).
 - Your persona over your bubble (2026-12-12, Spec Ops for PP D50): in a `pl` list, a bubble group's caption shows when its line has an icon (`### @YOU -- i@YOU_PICTURE` with a picture or a letter), at the end over the bubble, name then avatar (the reply's caption mirrored); with no icon it stays hidden as before. A letter on a caption is the same round 24 avatar as a picture there (pictures on captions and `e` headers are now 24, were the line height). Reason (anti-CMake): no new name. TO REFINE LATER.
 - Section titles and the dropdown menu (2026-12-12, Spec Ops for Gtex's phone notes: "titles need to look cleaner instead of like a button", "changing profile should happen in the quick menu directly (drop down)"). TO REFINE LATER, NOT TESTED ON A PHONE.
   - An `e` / `ec` header is an M3 list subheader in every context: no item container, in grouped lists too; the 48 target and the chevron stay; the rows under it keep their own look.
@@ -906,7 +907,7 @@ Every NEW name (not a reuse of an existing one) is filed here for evaluation and
 - style `# muted` (C_muted: chat tags under a reply, %outline) (v81)
 - data `SITE_LIST` (renamed from SITES, which clashed with Settings' SITES in the app example)
 - `of` / `of@DATA` off (disabled) line or part (2026-12-11)
-- `ax` across and `gr` / `gr<N>` grid on L (2026-12-13, spelling proposed)
+- `sh` scroll horizontal (across), `sv` scroll vertical (down, the default) and `gr` / `gr<N>` grid on L (2026-12-13; s = scroll, Gtex)
 
 ## A5x. Badge `bd@DATA` [CONFIRMED by Gtex 2026-11-28, v76] **[TO REFINE LATER: not properly reviewed, rushed for the release (Gtex 2026-11-29)]**
 One modifier for status dots and notification dots (Gtex: only if it covers notifications too). Reads data like hd/ht:

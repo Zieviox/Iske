@@ -2,7 +2,10 @@
 ## Description t :: @DESC
 ## Cards @CARDS L -- gr
 ### @NAME @open
-## Strip @CARDS L -- ax
+## Strip @CARDS L -- sh
 ### @NAME @open
 ## Pair @CARDS L -- gr2
 ### @NAME @open
+## Down @CARDS L -- sv
+### @NAME @open
+## Size 1,10 :: @SIZE

@@ -75,8 +75,8 @@
     "ok": ["#2e7d4f", "#5fcf8c"],
     "warn": ["#9a6400", "#e8b04b"]
   };
-  var LETTER = /^(?:([LTICU]|dt|[btxs])(\d+|_[\w-]+)?|(_[\w-]+))$/;
-  var MODS = ["c", "ct", "cd", "m", "k", "e", "ec", "i", "n", "ac", "as", "ae", "ab", "at", "hd", "ht", "of", "st", "sr", "ts", "bn", "gd", "nm", "pl", "bu", "fl", "ml", "bd", "ad", "ax", "gr"];
+  var LETTER = /^(?:([LTICU]|dt|[btx])(\d+|_[\w-]+)?|(_[\w-]+))$/;
+  var MODS = ["c", "ct", "cd", "m", "k", "e", "ec", "i", "n", "ac", "as", "ae", "ab", "at", "hd", "ht", "of", "st", "sr", "ts", "bn", "gd", "nm", "pl", "bu", "fl", "ml", "bd", "ad", "sh", "sv", "gr"];
   var DRAWER = /^df?[seub]?$/;
   var drawerOf = (g) => g && g.mods.find((m) => DRAWER.test(m.id));
   var SIZES = [0, 12, 14, 16, 22, 24];
@@ -292,6 +292,7 @@
     const letters = takeLetters(tk);
     if (!tk.length && letters.length) tk.push({ t: letters.shift().id });
     applyLetters(letters, n, warn2);
+    if (n.range && !n.input && !n.kind) n.input = "s";
     takeTitle(tk, n);
     const solo = n.refs.length === 1 && n.input;
     if (!tk.length && !n.titleRef && n.refs.length && !solo && /^(@[A-Z]|\$[a-z])/.test(n.refs[0])) n.titleRef = n.refs.shift();
@@ -993,7 +994,7 @@
       k: kOf(n, cx),
       input: { t: "text", dt: "date", s: "range" }[input],
       label: labelOf(n, cx),
-      value: model.value ?? (input === "s" ? 50 : ""),
+      value: model.value ?? (input === "s" ? range[0] : ""),
       readOnly: model.readOnly,
       range,
       step,
@@ -1149,7 +1150,7 @@
   function flowOf(n) {
     const g = modOf(n, "gr");
     if (g) return { flow: "grid", cols: g.num || null };
-    return hasMod(n, "ax") ? { flow: "across" } : {};
+    return hasMod(n, "sh") ? { flow: "across" } : {};
   }
   function listBody(n, cx, k) {
     const { items, path } = listItems(n, cx);
@@ -3358,7 +3359,7 @@ span.txt:not(.mdt){white-space:pre-line}
 .fullp>.screen{flex:1;min-height:0;display:flex;flex-direction:column}
 .fullp .fld.grow.fillh{margin:calc(8px*var(--u)) calc(16px*var(--u)) calc(16px*var(--u))}
 
-/* Lists across ("-- ax") and grids ("-- gr", "-- gr2"). Rows are M3 filled cards
+/* Lists across ("-- sh", scroll horizontal) and grids ("-- gr", "-- gr2"). Rows are M3 filled cards
    (CardTokens FilledContainerColor surface-container-highest, shape 12); 8 between them;
    grid cells at least 160 wide; an across row scrolls sideways and snaps to cards. */
 .screen .grid,.screen .across{margin-inline:calc(16px*var(--u));gap:calc(8px*var(--u))}

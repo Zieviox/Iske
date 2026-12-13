@@ -24,7 +24,7 @@ const DEF_LAY = `// A reusable piece. Its values come in as $name $on $help.
 ## Theme L x -- c
 ### Light
 ### Dark
-## Volume s :: @VOLUME
+## Volume 0,100 :: @VOLUME
 ## Advanced L -- ec
 ### Show hidden blocks x
 ### Quiet mode x
@@ -85,8 +85,8 @@ const SET_LAY = `// TRY 1: PP Settings in Iske, from the rewrite code (runtime-s
 ### Rose
 ### Violet
 ## Theme @THEMES L x :: @LOOK.THEME -- c
-## UI scale s 60,200 :: @LOOK.SCALE
-## Text size s 12,24 :: @LOOK.TEXT
+## UI scale 60,200 :: @LOOK.SCALE
+## Text size 12,24 :: @LOOK.TEXT
 ## Quick actions under replies L x :: @LOOK.QUICK_ACTIONS -- c
 ### Newest reply only
 ### Every reply
@@ -97,9 +97,9 @@ const SET_LAY = `// TRY 1: PP Settings in Iske, from the rewrite code (runtime-s
 ## Back <
 
 # Sites
-## Pages at once s 1,10 :: @SITES.PAGES -- st "How many chats can be answered at the same time. More than 5 uses a lot of memory and can look like a bot to the site."
-## Give up after this long with no activity on the page s 0,60 :: @SITES.IDLE_MIN "In minutes. 0 = no limit."
-## Give up after this long in total s 0,120 :: @SITES.TOTAL_MIN "In minutes. 0 = no limit."
+## Pages at once 1,10 :: @SITES.PAGES -- st "How many chats can be answered at the same time. More than 5 uses a lot of memory and can look like a bot to the site."
+## Give up after this long with no activity on the page 0,60 :: @SITES.IDLE_MIN "In minutes. 0 = no limit."
+## Give up after this long in total 0,120 :: @SITES.TOTAL_MIN "In minutes. 0 = no limit."
 ## Back <
 
 # Chats and Storage
@@ -755,7 +755,7 @@ const GUIDE_LAY = `# Home
 
 # Settings
 ## Enter sends x :: @UI.ENTER "Shift+Enter makes a new line"
-## Text size s
+## Text size 12,24
 
 # Quick start -- gd
 ## Welcome "A short tour of the main parts."

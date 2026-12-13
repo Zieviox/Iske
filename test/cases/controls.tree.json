@@ -64,13 +64,27 @@
      "look": null
     },
     {
-     "t": "text",
+     "t": "field",
      "k": "home|3",
-     "text": "Size s 1-10",
-     "format": "md-inline",
-     "look": null,
+     "input": "range",
+     "label": "Size",
+     "value": 1,
+     "readOnly": false,
+     "range": [
+      1,
+      10
+     ],
+     "step": 2,
+     "ticks": 5,
+     "subs": [],
      "help": null,
-     "on": {}
+     "change": {
+      "t": "set",
+      "k": "home|3",
+      "path": null,
+      "number": true
+     },
+     "look": null
     },
     {
      "t": "field",

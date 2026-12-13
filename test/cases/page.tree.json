@@ -295,6 +295,107 @@
       }
      ],
      "cap": "Pair"
+    },
+    {
+     "t": "list",
+     "k": "home|9",
+     "look": null,
+     "drop": null,
+     "select": null,
+     "rows": [
+      {
+       "k": "home|9|0",
+       "card": false,
+       "id": "{\"NAME\":\"Ilse\"}",
+       "check": null,
+       "move": null,
+       "kids": [
+        {
+         "t": "row",
+         "k": "home|9|0|10",
+         "role": "button",
+         "label": "Ilse",
+         "icon": null,
+         "subs": [],
+         "help": null,
+         "mark": null,
+         "on": {
+          "tap": {
+           "t": "run",
+           "fn": "open",
+           "label": "Ilse",
+           "at": [
+            "CARDS",
+            0
+           ]
+          }
+         },
+         "variant": null,
+         "chev": false,
+         "look": null
+        }
+       ]
+      },
+      {
+       "k": "home|9|1",
+       "card": false,
+       "id": "{\"NAME\":\"Mara\"}",
+       "check": null,
+       "move": null,
+       "kids": [
+        {
+         "t": "row",
+         "k": "home|9|1|10",
+         "role": "button",
+         "label": "Mara",
+         "icon": null,
+         "subs": [],
+         "help": null,
+         "mark": null,
+         "on": {
+          "tap": {
+           "t": "run",
+           "fn": "open",
+           "label": "Mara",
+           "at": [
+            "CARDS",
+            1
+           ]
+          }
+         },
+         "variant": null,
+         "chev": false,
+         "look": null
+        }
+       ]
+      }
+     ],
+     "cap": "Down"
+    },
+    {
+     "t": "field",
+     "k": "home|11",
+     "input": "range",
+     "label": "Size",
+     "value": 1,
+     "readOnly": false,
+     "range": [
+      1,
+      10
+     ],
+     "step": null,
+     "ticks": 0,
+     "subs": [],
+     "help": null,
+     "change": {
+      "t": "set",
+      "k": "home|11",
+      "path": [
+       "SIZE"
+      ],
+      "number": true
+     },
+     "look": null
     }
    ],
    "empty": null
@@ -338,6 +439,8 @@
    }
   }
  },
- "warnings": [],
+ "warnings": [
+  "data @SIZE is not in the data"
+ ],
  "effects": []
 }

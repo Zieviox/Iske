@@ -136,7 +136,7 @@ function renderField(n, cx, input, model) {
   const step = st ? st.num || 1 : null;
   const range = n.range || (input === 's' ? [0, 100] : null);
   const f = { t: 'field', k: kOf(n, cx), input: { t: 'text', dt: 'date', s: 'range' }[input],
-    label: labelOf(n, cx), value: model.value ?? (input === 's' ? 50 : ''), readOnly: model.readOnly,
+    label: labelOf(n, cx), value: model.value ?? (input === 's' ? range[0] : ''), readOnly: model.readOnly,
     range, step, ticks: input === 's' && step ? tickCount(range, step) : 0,
     subs: subLines(n, cx), help: helpOf(n, cx), change: model.change };
   if (input === 's') f.change = { ...f.change, number: true };

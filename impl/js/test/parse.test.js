@@ -38,3 +38,12 @@ test('indents convert to # and back', () => {
   const src = '# Home\n## Rows L\n### One\n## Back <';
   assert.equal(toHashes(toIndents(src)), src);
 });
+
+test('a range alone makes a slider; the letter s is gone', () => {
+
+  const [g] = parseLayout('# Home\n## UI scale 60,200 :: @LOOK.SCALE\n## Pages 1,10 -- st\n## Size s\n', () => {});
+  const [a, b, c] = g.children;
+  assert.deepEqual([a.input, a.range, a.title], ['s', [60, 200], 'UI scale']);
+  assert.deepEqual([b.input, b.range], ['s', [1, 10]]);
+  assert.deepEqual([c.input, c.title], [null, 'Size s']);
+});

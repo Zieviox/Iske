@@ -470,7 +470,7 @@ span.txt:not(.mdt){white-space:pre-line}
 .fullp>.screen{flex:1;min-height:0;display:flex;flex-direction:column}
 .fullp .fld.grow.fillh{margin:calc(8px*var(--u)) calc(16px*var(--u)) calc(16px*var(--u))}
 
-/* Lists across ("-- ax") and grids ("-- gr", "-- gr2"). Rows are M3 filled cards
+/* Lists across ("-- sh", scroll horizontal) and grids ("-- gr", "-- gr2"). Rows are M3 filled cards
    (CardTokens FilledContainerColor surface-container-highest, shape 12); 8 between them;
    grid cells at least 160 wide; an across row scrolls sideways and snaps to cards. */
 .screen .grid,.screen .across{margin-inline:calc(16px*var(--u));gap:calc(8px*var(--u))}

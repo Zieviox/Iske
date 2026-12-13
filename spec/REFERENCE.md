@@ -23,7 +23,7 @@ Only what Gtex confirmed, plus items marked *to try*. Full rules: `SPEC.md`.
 | `b` | button |
 | `t` | text field |
 | `x` | toggle |
-| `s` | slider |
+| `60,200` | slider (a range alone, no letter) |
 | `d` | date |
 
 - Letters after `L` pass down to the children: `Menu L b`.
