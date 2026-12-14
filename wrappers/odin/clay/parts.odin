@@ -7,14 +7,14 @@ import iske "../../../impl/odin"
 // Groups, folds, splits, lists, tabs, chips, dropdowns, fields, custom
 // elements and dividers.
 
-// cap_layout: a caption: LabelLarge in primary, 16 above and 4 below (M3
-// list subheader).
+// cap_layout: a caption: TitleSmall (14/20, 500) in on-surface-variant, 16
+// above and 4 below (M3 list subheader; NavigationDrawerTokens HeadlineColor).
 cap_layout :: proc(u: ^Ui, cap: string, inset: bool) {
 	if cap == "" {
 		return
 	}
 	if clay.UI()({layout = {sizing = {grow(), fit()}, padding = pad(u, side(u, inset), side(u, inset), 16, 4)}}) {
-		text_put(u, cap, LABEL, colour_get(u, "primary"))
+		text_put(u, cap, LABEL, colour_get(u, "on-surface-variant"))
 	}
 }
 

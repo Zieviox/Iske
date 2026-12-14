@@ -1,5 +1,6 @@
 package iske_clay
 
+import "core:strings"
 import clay "clay"
 import iske "../../../impl/odin"
 
@@ -42,8 +43,8 @@ text_put :: proc(u: ^Ui, s: string, st: Text_Style, color: clay.Color) {
 	clay.TextDynamic(s, text_config(sp(u, st), color))
 }
 
-grow :: proc() -> clay.SizingAxis {
-	return clay.SizingGrow({})
+grow :: proc(min: f32 = 0) -> clay.SizingAxis {
+	return clay.SizingGrow({min = min})
 }
 
 fit :: proc(min: f32 = 0) -> clay.SizingAxis {
@@ -92,6 +93,9 @@ app_layout :: proc(u: ^Ui, root: iske.Value) {
 		for p, i in list(root, "pops") {
 			pop_layout(u, p, i)
 		}
+		if f := field(root, "full"); f != nil {
+			full_layout(u, f)
+		}
 		if t := field(root, "toast"); t != nil {
 			note_layout(u, t, true)
 		}
@@ -104,16 +108,66 @@ bar_layout :: proc(u: ^Ui, bar: iske.Value) {
 		layout = {sizing = {grow(), fit(dp(u, 64))}, padding = pad(u, 4, 4, 0, 0), childAlignment = {y = .Center}},
 	}
 	if clay.UI()(decl) {
-		node_layout(u, field(bar, "row"), {})
+		row := field(bar, "row")
+		if str(row, "t") != "split" {
+			node_layout(u, row, {})
+			return
+		}
+		for cell, i in list(row, "cells") {
+			bar_cell_layout(u, cell, i == 0)
+		}
 	}
 }
 
-// screen_layout: the page: scrolls down, 8 above and 16 below its lines.
+// bar_cell_layout: a part of the bar; its text is the title (weight 600, 12
+// in from the bar's start when it comes first).
+bar_cell_layout :: proc(u: ^Ui, cell: iske.Value, first: bool) {
+	fill := iske.truthy(field(cell, "fill"))
+	node := field(cell, "node")
+	if clay.UI()({layout = {sizing = {grow() if fill else fit(), fit()}, childAlignment = {y = .Center}}}) {
+		if str(node, "t") != "text" {
+			node_layout(u, node, {})
+			return
+		}
+		st := look_text(field(node, "look"), BODY)
+		st.weight = 600
+		if clay.UI()({layout = {sizing = {grow(), fit()}, padding = pad(u, 12 if first else 2, 2, 2, 2)}}) {
+			text_put(u, str(node, "text"), st, colour_get(u, "on-surface"))
+		}
+	}
+}
+
+// screen_layout: the page: scrolls down, 8 above (none over tabs) and 16
+// below its lines.
 screen_layout :: proc(u: ^Ui, screen: iske.Value) {
+	kids := list(screen, "kids")
+	top: f32 = 8
+	if len(kids) > 0 && str(kids[0], "t") == "tabs" && str(kids[0], "variant") != "chips" {
+		top = 0
+	}
 	// The scroll offset belongs to the open element: open it first.
-	layout := clay.LayoutConfig{sizing = {grow(), grow()}, padding = pad(u, 0, 0, 8, 16), layoutDirection = .TopToBottom}
+	layout := clay.LayoutConfig{sizing = {grow(), grow()}, padding = pad(u, 0, 0, top, 16), layoutDirection = .TopToBottom}
 	if clay.UI(clay.ID(str(screen, "k")))({layout = layout, clip = {vertical = true, childOffset = clay.GetScrollOffset()}}) {
-		column_layout(u, list(screen, "kids"), true)
+		column_layout(u, kids, true)
+	}
+}
+
+// full_layout: a text field full screen (M3 full-screen dialog): a page
+// over everything, ‹ and the field's label on top, the box filling the rest
+// (the screen's 8 and 16, and the box's own 8 and 16 around it).
+full_layout :: proc(u: ^Ui, f: iske.Value) {
+	float := clay.FloatingElementConfig{attachTo = .Root, zIndex = 30}
+	layout := clay.LayoutConfig{sizing = {clay.SizingFixed(u.size.x), clay.SizingFixed(u.size.y)}, layoutDirection = .TopToBottom}
+	if clay.UI()({layout = layout, floating = float, backgroundColor = colour_get(u, "surface")}) {
+		if clay.UI()({layout = {sizing = {grow(), fit(dp(u, 64))}, padding = pad(u, 4, 4, 0, 0), childAlignment = {y = .Center}}}) {
+			back := iske.obj("t", "row", "k", strings.concatenate({str(f, "k"), "|back"}), "label", "‹", "on", iske.obj("tap", field(f, "close")))
+			icon_button_layout(u, back)
+			cell := iske.obj("fill", true, "node", iske.obj("t", "text", "text", str(f, "title")))
+			bar_cell_layout(u, cell, false)
+		}
+		if clay.UI()({layout = {sizing = {grow(), grow()}, padding = pad(u, 16, 16, 16, 32), layoutDirection = .TopToBottom}}) {
+			field_layout(u, field(f, "field"), false)
+		}
 	}
 }
 

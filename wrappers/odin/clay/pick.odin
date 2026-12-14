@@ -17,33 +17,64 @@ tabs_layout :: proc(u: ^Ui, v: iske.Value, inset: bool) {
 	column_layout(u, list(v, "body"), inset)
 }
 
+// tab_bar_layout: the tabs share the width; the bar's own buttons sit at
+// its end; 8 under the line.
 tab_bar_layout :: proc(u: ^Ui, v: iske.Value) {
 	line := clay.BorderElementConfig{color = colour_get(u, "outline-variant"), width = {bottom = dp16(u, 1)}}
-	if clay.UI()({layout = {sizing = {grow(), fit()}}, border = line}) {
-		for item in list(v, "items") {
-			tab_layout(u, item)
-		}
-		for e in list(v, "end") {
-			node_layout(u, e, {})
+	if clay.UI()({layout = {sizing = {grow(), fit()}, padding = pad(u, 0, 0, 0, 8)}}) {
+		if clay.UI()({layout = {sizing = {grow(), fit()}, padding = pad(u, 0, 0, 0, 1), childAlignment = {y = .Center}}, border = line}) {
+			for item in list(v, "items") {
+				tab_layout(u, item)
+			}
+			for e in list(v, "end") {
+				node_layout(u, e, {})
+			}
 		}
 	}
 }
 
+// tab_layout: one tab: 48 high, 16 inside; a status dot (8, 6 after it),
+// the label, its own buttons 4 after; the indicator under the label only
+// (3 high, 14 under the label, top corners 3).
 tab_layout :: proc(u: ^Ui, item: iske.Value) {
 	on := iske.truthy(field(item, "on"))
 	fg := colour_get(u, "primary" if on else "on-surface-variant")
 	id := hit_add(u, str(item, "k"), field(item, "act"))
-	layout := clay.LayoutConfig{sizing = {grow(), clay.SizingFixed(dp(u, 48))}, layoutDirection = .TopToBottom, childAlignment = {.Center, .Bottom}}
+	layout := clay.LayoutConfig{sizing = {grow(), clay.SizingFixed(dp(u, 48))}, padding = pad(u, 16, 16, 0, 0), childGap = dp16(u, 4), childAlignment = {.Center, .Center}}
 	if clay.UI(id)({layout = layout}) {
-		if clay.UI()({layout = {sizing = {fit(), grow()}, childGap = dp16(u, 4), childAlignment = {.Center, .Center}}}) {
-			text_put(u, str(item, "label"), LABEL, fg)
-			for p in list(item, "parts") {
-				node_layout(u, p, {})
+		for b in list(item, "badges") {
+			if str(b, "kind") == "status" {
+				if clay.UI()({layout = {padding = pad(u, 0, 2, 0, 0)}}) {
+					dot_layout(u, 8, status_colour(u, str(b, "state")))
+				}
 			}
 		}
-		bar := clay.Color{} if !on else fg
-		r := dp(u, 3)
-		if clay.UI()({layout = {sizing = {grow(), clay.SizingFixed(dp(u, 3))}}, backgroundColor = bar, cornerRadius = {r, r, 0, 0}}) {}
+		tab_label_layout(u, str(item, "label"), fg, on)
+		for p in list(item, "parts") {
+			tab_part_layout(u, p)
+		}
+	}
+}
+
+// tab_label_layout: the label, with the indicator under it when on.
+tab_label_layout :: proc(u: ^Ui, label: string, fg: clay.Color, on: bool) {
+	if clay.UI()({layout = {sizing = {fit(), fit()}, layoutDirection = .TopToBottom}}) {
+		text_put(u, label, LABEL, fg)
+		if on {
+			r := dp(u, 3)
+			float := clay.FloatingElementConfig{attachTo = .Parent, attachment = {.LeftTop, .LeftBottom}, offset = {0, dp(u, 11)}}
+			if clay.UI()({layout = {sizing = {clay.SizingPercent(1), clay.SizingFixed(r)}}, floating = float, backgroundColor = fg, cornerRadius = {r, r, 0, 0}}) {}
+		}
+	}
+}
+
+// tab_part_layout: a tab's own button (✕): 24, its icon 18, on-surface-variant.
+tab_part_layout :: proc(u: ^Ui, p: iske.Value) {
+	id := hit_add(u, str(p, "k"), on_get(p, "tap"), on_get(p, "hold"))
+	s := clay.SizingFixed(dp(u, 24))
+	if clay.UI(id)({layout = {sizing = {s, s}, childAlignment = {.Center, .Center}}}) {
+		name, ok := symbol_name(str(p, "label"))
+		text_put(u, name if ok else str(p, "label"), {18, 18, 400, true}, colour_get(u, "on-surface-variant"))
 	}
 }
 
@@ -52,9 +83,11 @@ chips_layout :: proc(u: ^Ui, v: iske.Value, inset: bool) {
 	chips_row_layout(u, v, list(v, "items"), false, inset)
 }
 
-// chips_row_layout: M3 filter chips in a row that scrolls across, 8 apart.
+// chips_row_layout: M3 filter chips in a row that scrolls across, 8 apart,
+// 16 above and below (the 48 targets of 32 high chips; DOM wrapper: 8
+// margin and 8 padding).
 chips_row_layout :: proc(u: ^Ui, v: iske.Value, items: iske.List, pick: bool, inset: bool) {
-	layout := clay.LayoutConfig{sizing = {grow(), fit()}, childGap = dp16(u, 8), padding = pad(u, side(u, inset), side(u, inset), 8, 8)}
+	layout := clay.LayoutConfig{sizing = {grow(), fit()}, childGap = dp16(u, 8), padding = pad(u, side(u, inset), side(u, inset), 16, 16)}
 	k := str(v, "k")
 	if clay.UI(clay.ID(k, 1))({layout = layout, clip = {horizontal = true, childOffset = clay.GetScrollOffset()}}) {
 		for item in items {
@@ -90,7 +123,7 @@ dropdown_layout :: proc(u: ^Ui, v: iske.Value, inset: bool) {
 		r := dp(u, 4)
 		line := clay.BorderElementConfig{color = colour_get(u, "on-surface-variant"), width = {bottom = dp16(u, 1)}}
 		if clay.UI(id)({layout = layout, backgroundColor = colour_get(u, "surface-container-highest"), cornerRadius = {r, r, 0, 0}, border = line}) {
-			field_text_layout(u, str(v, "cap"), str(v, "value"), false)
+			field_text_layout(u, str(v, "cap"), str(v, "value"), "", false)
 			text_put(u, "arrow_drop_up" if open else "arrow_drop_down", ICON, colour_get(u, "on-surface-variant"))
 		}
 		if open {
