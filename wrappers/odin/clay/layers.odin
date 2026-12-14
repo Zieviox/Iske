@@ -30,27 +30,34 @@ scrim_layout :: proc(u: ^Ui, p: iske.Value, z: i16) {
 }
 
 // sheet_layout: M3 bottom sheet (SheetBottomTokens): surface container low,
-// 28 top corners, a 32 x 4 drag handle 22 from the top, at most 80% high.
+// 28 top corners, a 32 x 4 drag handle with 22 above and below, at most 640
+// wide, and at most the window less 56 high.
 sheet_layout :: proc(u: ^Ui, p: iske.Value, z: i16) {
 	float := clay.FloatingElementConfig{attachTo = .Root, zIndex = z, attachment = {.CenterBottom, .CenterBottom}}
 	r := dp(u, 28)
-	layout := clay.LayoutConfig{sizing = {clay.SizingFixed(min(u.size.x, dp(u, 640))), fit(0)}, padding = pad(u, 0, 0, 22, 16), layoutDirection = .TopToBottom, childAlignment = {x = .Center}}
-	layout.sizing.height.constraints.sizeMinMax.max = u.size.y * 0.8
+	layout := clay.LayoutConfig{sizing = {clay.SizingFixed(min(u.size.x, dp(u, 640))), fit(0)}, padding = pad(u, 0, 0, 22, 0), childGap = dp16(u, 22), layoutDirection = .TopToBottom, childAlignment = {x = .Center}}
+	layout.sizing.height.constraints.sizeMinMax.max = u.size.y - dp(u, 56)
 	if clay.UI(clay.ID(str(p, "k")))({layout = layout, floating = float, backgroundColor = colour_get(u, "surface-container-low"), cornerRadius = {r, r, 0, 0}}) {
 		if clay.UI()({layout = {sizing = {clay.SizingFixed(dp(u, 32)), clay.SizingFixed(dp(u, 4))}}, backgroundColor = colour_get(u, "on-surface-variant"), cornerRadius = clay.CornerRadiusAll(dp(u, 2))}) {}
-		pop_body_layout(u, p)
+		pop_body_layout(u, p, .Drawer)
 	}
 }
 
-// pop_body_layout: the pop-up's bar (title and ✕) and its lines, scrolling.
-pop_body_layout :: proc(u: ^Ui, p: iske.Value) {
-	if bar := field(p, "bar"); bar != nil {
-		bar_layout(u, bar)
-	}
-	layout := clay.LayoutConfig{sizing = {grow(), fit()}, layoutDirection = .TopToBottom}
-	k := strings.concatenate({str(p, "k"), "|body"})
-	if clay.UI(clay.ID(k))({layout = layout, clip = {vertical = true, childOffset = clay.GetScrollOffset()}}) {
-		column_layout(u, list(p, "kids"), true)
+// pop_body_layout: the pop-up's bar (title and ✕) and its lines, scrolling,
+// 8 above and 16 below them.
+pop_body_layout :: proc(u: ^Ui, p: iske.Value, kind: Pop_Kind) {
+	was := u.pop
+	u.pop = kind
+	defer u.pop = was
+	if clay.UI()({layout = {sizing = {grow(), fit()}, layoutDirection = .TopToBottom}}) {
+		if bar := field(p, "bar"); bar != nil {
+			bar_layout(u, bar)
+		}
+		layout := clay.LayoutConfig{sizing = {grow(), fit()}, padding = pad(u, 0, 0, 8, 16), layoutDirection = .TopToBottom}
+		k := strings.concatenate({str(p, "k"), "|body"})
+		if clay.UI(clay.ID(k))({layout = layout, clip = {vertical = true, childOffset = clay.GetScrollOffset()}}) {
+			column_layout(u, list(p, "kids"), true)
+		}
 	}
 }
 
@@ -65,21 +72,28 @@ side_drawer_layout :: proc(u: ^Ui, p: iske.Value, z: i16) {
 	radius := clay.CornerRadius{0, r, 0, r} if start else {r, 0, r, 0}
 	layout := clay.LayoutConfig{sizing = {clay.SizingFixed(w), clay.SizingFixed(u.size.y)}, layoutDirection = .TopToBottom}
 	if clay.UI(clay.ID(str(p, "k")))({layout = layout, floating = float, backgroundColor = colour_get(u, "surface-container-low"), cornerRadius = radius}) {
-		pop_body_layout(u, p)
+		pop_body_layout(u, p, .Drawer)
 	}
 }
 
 // dialog_layout: M3 dialog (DialogTokens): surface container high, 28
-// corners, 280 to 560 wide, 24 padding, the title HeadlineSmall.
+// corners, 95% of the window wide (280 to 560), 24 above and below; the
+// title HeadlineSmall with 24 at the sides and 16 under it; lines 24 in.
 dialog_layout :: proc(u: ^Ui, p: iske.Value, z: i16) {
 	float := clay.FloatingElementConfig{attachTo = .Root, zIndex = z, attachment = {.CenterCenter, .CenterCenter}}
-	w := clamp(u.size.x - dp(u, 48), dp(u, 280), dp(u, 560))
-	layout := clay.LayoutConfig{sizing = {clay.SizingFixed(w), fit()}, padding = pad(u, 24, 24, 24, 24), childGap = dp16(u, 16), layoutDirection = .TopToBottom}
+	w := clamp(u.size.x * 0.95, dp(u, 280), dp(u, 560))
+	layout := clay.LayoutConfig{sizing = {clay.SizingFixed(w), fit()}, padding = pad(u, 0, 0, 24, 24), layoutDirection = .TopToBottom}
+	layout.sizing.height.constraints.sizeMinMax.max = u.size.y - dp(u, 96)
 	if clay.UI(clay.ID(str(p, "k")))({layout = layout, floating = float, backgroundColor = colour_get(u, "surface-container-high"), cornerRadius = clay.CornerRadiusAll(dp(u, 28))}) {
 		if title := str(p, "title"); title != "" {
-			text_put(u, title, {24, 32, 400, false}, colour_get(u, "on-surface"))
+			if clay.UI()({layout = {sizing = {grow(), fit()}, padding = pad(u, 24, 24, 0, 16)}}) {
+				text_put(u, title, {24, 32, 400, false}, colour_get(u, "on-surface"))
+			}
 		}
-		column_layout(u, list(p, "kids"), false)
+		was := u.pop
+		u.pop = .Dialog
+		column_layout(u, list(p, "kids"), true)
+		u.pop = was
 	}
 }
 

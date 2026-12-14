@@ -59,8 +59,13 @@ head_layout :: proc(u: ^Ui, v: iske.Value, label: string, open: bool, toggle: is
 }
 
 // split_layout: "A | B" side by side, 8 apart, 4 above and below on a
-// screen; filling parts share the rest.
+// screen; filling parts share the rest. In a dialog, a split of buttons
+// only is the dialog's actions.
 split_layout :: proc(u: ^Ui, v: iske.Value, inset: bool) {
+	if u.pop == .Dialog && buttons_only(list(v, "cells")) {
+		actions_layout(u, list(v, "cells"))
+		return
+	}
 	b: f32 = 4 if inset else 0
 	layout := clay.LayoutConfig {
 		sizing = {grow(), fit()},
@@ -73,6 +78,32 @@ split_layout :: proc(u: ^Ui, v: iske.Value, inset: bool) {
 			fill := iske.truthy(field(cell, "fill"))
 			if clay.UI()({layout = {sizing = {grow() if fill else fit(), fit()}, layoutDirection = .TopToBottom, childAlignment = {y = .Center}}}) {
 				node_layout(u, field(cell, "node"), {})
+			}
+		}
+	}
+}
+
+buttons_only :: proc(cells: iske.List) -> bool {
+	for cell in cells {
+		node := field(cell, "node")
+		if str(node, "t") != "row" || field(node, "toggle") != nil {
+			return false
+		}
+	}
+	return len(cells) > 0
+}
+
+// actions_layout: M3 dialog actions (DialogTokens): text buttons at the
+// end, 8 apart, 24 under the lines, 16 from the sides; primary, 48 high,
+// 12 inside (BodyLarge 500, as the DOM wrapper).
+actions_layout :: proc(u: ^Ui, cells: iske.List) {
+	layout := clay.LayoutConfig{sizing = {grow(), fit()}, padding = pad(u, 16, 16, 28, 4), childGap = dp16(u, 8), childAlignment = {x = .Right, y = .Center}}
+	if clay.UI()({layout = layout}) {
+		for cell in cells {
+			node := field(cell, "node")
+			id := hit_add(u, str(node, "k"), on_get(node, "tap"), on_get(node, "hold"))
+			if clay.UI(id)({layout = {sizing = {fit(), fit(dp(u, 48))}, padding = pad(u, 12, 12, 10, 10), childAlignment = {y = .Center}}}) {
+				text_put(u, str(node, "label"), {16, 24, 500, false}, colour_get(u, "primary"))
 			}
 		}
 	}
@@ -154,7 +185,7 @@ card_layout :: proc(u: ^Ui, r: iske.Value, w: clay.SizingAxis) {
 	id := hit_add(u, str(v, "k"), on_get(v, "tap"), on_get(v, "hold"))
 	layout := clay.LayoutConfig{sizing = {w, fit()}, padding = pad(u, 16, 16, 16, 16), childGap = dp16(u, 8), layoutDirection = .TopToBottom}
 	if clay.UI(id)({layout = layout, backgroundColor = colour_get(u, "surface-container-highest"), cornerRadius = clay.CornerRadiusAll(dp(u, 12))}) {
-		item_parts_layout(u, v)
+		item_parts_layout(u, v, BODY)
 	}
 }
 

@@ -220,7 +220,7 @@ full_layout :: proc(u: ^Ui, f: iske.Value) {
 // column_layout: lines one under the other. In grouped lists, rows next to
 // each other form one M3 segmented list.
 column_layout :: proc(u: ^Ui, kids: iske.List, inset: bool) {
-	grouped := u.app.sizing.grouped && inset && !u.in_row
+	grouped := u.app.sizing.grouped && inset && !u.in_row && u.pop == .None
 	for kid, i in kids {
 		seg := Seg{grouped && seg_is(kid), false, false}
 		if seg.on {
@@ -265,7 +265,11 @@ node_layout :: proc(u: ^Ui, v: iske.Value, seg: Seg, inset := false) {
 	}
 }
 
-// side: the 16 dp side space of lines on a screen (none inside a part).
+// side: the side space of lines on a screen: 16, 24 in a dialog (none
+// inside a part).
 side :: proc(u: ^Ui, inset: bool) -> f32 {
-	return 16 if inset else 0
+	if !inset {
+		return 0
+	}
+	return 24 if u.pop == .Dialog else 16
 }

@@ -49,6 +49,12 @@ Draw :: struct {
 	key:    string, // a custom element's node key
 }
 
+Pop_Kind :: enum u8 {
+	None,
+	Drawer, // sheets and side drawers: M3 navigation drawer items
+	Dialog,
+}
+
 // Hit: what a tappable element sends.
 Hit :: struct {
 	k:    string,
@@ -66,6 +72,7 @@ Ui :: struct {
 	size:     [2]f32, // the window, px
 	clock:    f64, // seconds drawn (motion)
 	in_row:   bool, // laying out the lines inside a list row
+	pop:      Pop_Kind, // laying out a pop-up's lines
 	hits:     map[u32]Hit,
 	customs:  [dynamic]Draw,
 	pointer:  Pointer,

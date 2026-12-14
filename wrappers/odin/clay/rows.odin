@@ -38,35 +38,56 @@ item_shape :: proc(u: ^Ui, v: iske.Value, seg: Seg) -> (bg: clay.Color, r: clay.
 }
 
 // item_layout: M3 list item: 56 high (72 with a second line), 16 side
-// space, 16 between its parts.
+// space, 16 between its parts. In a drawer: a drawer item; in a dialog: 24
+// side space, no container.
 item_layout :: proc(u: ^Ui, v: iske.Value, seg: Seg, inset: bool) {
+	if u.pop == .Drawer {
+		drawer_item_layout(u, v)
+		return
+	}
 	k := str(v, "k")
 	id := hit_add(u, k, on_get(v, "tap"), on_get(v, "hold"))
 	bg, r := item_shape(u, v, seg)
 	h := 72 if len(list(v, "subs")) > 0 else 56
 	gap := 2 if seg.on && !seg.first else 0
-	s := side(u, inset && !u.in_row)
+	s := side(u, inset && !u.in_row && u.pop == .None)
+	inside: f32 = 24 if u.pop == .Dialog else 16
 	if clay.UI()({layout = {sizing = {grow(), fit()}, padding = pad(u, s, s, f32(gap), 0)}}) {
 		layout := clay.LayoutConfig {
 			sizing = {grow(), fit(dp(u, f32(h)))},
-			padding = pad(u, 16, 16, 10, 10),
+			padding = pad(u, inside, inside, 10, 10),
 			childGap = dp16(u, 16),
 			childAlignment = {y = .Center},
 		}
 		if clay.UI(id)({layout = layout, backgroundColor = bg, cornerRadius = r}) {
-			item_parts_layout(u, v)
+			item_parts_layout(u, v, BODY)
 		}
 	}
 }
 
-item_parts_layout :: proc(u: ^Ui, v: iske.Value) {
+// drawer_item_layout: M3 navigation drawer item (NavigationDrawerTokens):
+// 56 high, full round, 12 from the sides, 16 inside at the start and 24 at
+// the end, 12 between its parts, LabelLarge; lit: secondary container.
+drawer_item_layout :: proc(u: ^Ui, v: iske.Value) {
+	id := hit_add(u, str(v, "k"), on_get(v, "tap"), on_get(v, "hold"))
+	lit := iske.truthy(field(v, "lit"))
+	bg := colour_get(u, "secondary-container") if lit else clay.Color{}
+	if clay.UI()({layout = {sizing = {grow(), fit()}, padding = pad(u, 12, 12, 0, 0)}}) {
+		layout := clay.LayoutConfig{sizing = {grow(), fit(dp(u, 56))}, padding = pad(u, 16, 24, 8, 8), childGap = dp16(u, 12), childAlignment = {y = .Center}}
+		if clay.UI(id)({layout = layout, backgroundColor = bg, cornerRadius = clay.CornerRadiusAll(dp(u, 28))}) {
+			item_parts_layout(u, v, LABEL)
+		}
+	}
+}
+
+item_parts_layout :: proc(u: ^Ui, v: iske.Value, st: Text_Style) {
 	a := content_alpha(v)
 	if icon := field(v, "icon"); icon != nil {
 		icon_tile_layout(u, icon, a)
 	}
 	main := clay.LayoutConfig{sizing = {grow(), fit()}, layoutDirection = .TopToBottom}
 	if clay.UI()({layout = main}) {
-		label_layout(u, v, a)
+		label_layout(u, v, a, st)
 		for s in list(v, "subs") {
 			sub_layout(u, s, a)
 		}
@@ -78,14 +99,14 @@ item_parts_layout :: proc(u: ^Ui, v: iske.Value) {
 }
 
 // label_layout: the row's label, after a status dot when it has one.
-label_layout :: proc(u: ^Ui, v: iske.Value, a: f32) {
+label_layout :: proc(u: ^Ui, v: iske.Value, a: f32, st: Text_Style) {
 	if clay.UI()({layout = {sizing = {grow(), fit()}, childGap = dp16(u, 6), childAlignment = {y = .Center}}}) {
 		for b in list(v, "badges") {
 			if str(b, "kind") == "status" {
 				dot_layout(u, 8, status_colour(u, str(b, "state")))
 			}
 		}
-		text_put(u, str(v, "label"), BODY, colour_get(u, "on-surface", a))
+		text_put(u, str(v, "label"), st, colour_get(u, "on-surface", a))
 	}
 }
 
