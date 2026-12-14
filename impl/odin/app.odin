@@ -12,12 +12,18 @@ Sizing :: struct {
 	density: f64, // dp taken off rows, bars, fields and buttons
 }
 
+// Gestures: press and hold time, ms.
+Gestures :: struct {
+	hold: f64,
+}
+
 App :: struct {
 	groups:   map[string]^Node,
 	order:    [dynamic]string, // group names in the order they came
 	defs:     map[string]^Node,
 	sheet:    Sheet,
 	sizing:   Sizing,
+	gestures: Gestures,
 	warnings: [dynamic]string,
 }
 
@@ -39,6 +45,7 @@ app_create :: proc(layout: string, style := "") -> ^App {
 	st := app.sheet
 	u := st.scale / 100
 	app.sizing = {u, u * st.text_scale / 100, st.lists == "grouped", -st.density * 4}
+	app.gestures = {hold = 500}
 	return app
 }
 
