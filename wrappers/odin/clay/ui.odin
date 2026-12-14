@@ -86,6 +86,7 @@ ui_create :: proc(app: ^iske.App, host: Host) -> ^Ui {
 }
 
 ui_destroy :: proc(u: ^Ui) {
+	context.allocator = u.alloc
 	delete(u.memory)
 	delete(u.hits)
 	delete(u.customs)
