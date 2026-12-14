@@ -29,7 +29,7 @@ draws_build :: proc(u: ^Ui, cmds: clay.ClayArray(clay.RenderCommand)) -> []Draw 
 			append(&out, Draw{kind = .Rect, box = box, color = rgba_from(r.backgroundColor), radius = radius_from(r.cornerRadius)})
 		case .Border:
 			b := c.renderData.border
-			append(&out, Draw{kind = .Border, box = box, color = rgba_from(b.color), radius = radius_from(b.cornerRadius), width = f32(b.width.left)})
+			append(&out, Draw{kind = .Border, box = box, color = rgba_from(b.color), radius = radius_from(b.cornerRadius), widths = widths_from(b.width)})
 		case .Text:
 			t := c.renderData.text
 			s := strings.string_from_ptr(t.stringContents.chars, int(t.stringContents.length))
@@ -50,6 +50,10 @@ draws_build :: proc(u: ^Ui, cmds: clay.ClayArray(clay.RenderCommand)) -> []Draw 
 
 rgba_from :: proc(c: clay.Color) -> [4]u8 {
 	return {u8(c[0]), u8(c[1]), u8(c[2]), u8(c[3])}
+}
+
+widths_from :: proc(w: clay.BorderWidth) -> [4]f32 {
+	return {f32(w.left), f32(w.right), f32(w.top), f32(w.bottom)}
 }
 
 radius_from :: proc(r: clay.CornerRadius) -> [4]f32 {

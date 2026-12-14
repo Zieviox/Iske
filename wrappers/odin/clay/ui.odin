@@ -42,7 +42,7 @@ Draw :: struct {
 	box:    [4]f32, // x, y, w, h
 	color:  [4]u8,
 	radius: [4]f32, // top left, top right, bottom left, bottom right
-	width:  f32, // border width
+	widths: [4]f32, // border widths: left, right, top, bottom
 	text:   string, // the text, or a custom element's name
 	style:  Text_Style,
 	key:    string, // a custom element's node key
