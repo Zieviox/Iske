@@ -84,14 +84,14 @@ on_get :: proc(v: iske.Value, key: string) -> iske.Value {
 app_layout :: proc(u: ^Ui, root: iske.Value) {
 	bg := colour_get(u, "surface")
 	if clay.UI(clay.ID("app"))({layout = {sizing = {grow(), grow()}, layoutDirection = .TopToBottom}, backgroundColor = bg}) {
-		if top := field(root, "top"); top != nil {
+		full := field(root, "full") // a full-screen field covers the page
+		if top := field(root, "top"); top != nil && full == nil {
 			bar_layout(u, top)
 		}
 		for b in list(root, "banners") {
 			note_layout(u, b, false)
 		}
-		full := field(root, "full")
-		if full == nil { // a full-screen field covers the page
+		if full == nil {
 			screen_layout(u, field(root, "screen"))
 		}
 		for p, i in list(root, "pops") {
