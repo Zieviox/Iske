@@ -70,14 +70,20 @@ style_parse :: proc(src: string, w: Warn) -> Sheet {
 			style_line_read(&out, &cur, t, i, w)
 		}
 	}
+	roles_build(&out)
+	return out
+}
+
+// roles_build: the roles the sheet did not give: fill modes, the colours
+// from the seeds (tint), and toggle-on from primary.
+roles_build :: proc(out: ^Sheet) {
 	for name in out.given {
-		fill_modes(&out, name)
+		fill_modes(out, name)
 	}
-	tint_roles(&out)
+	tint_roles(out)
 	if _, ok := out.given["toggle-on"]; !ok {
 		out.roles["toggle-on"] = out.roles["primary"]
 	}
-	return out
 }
 
 style_line_read :: proc(out: ^Sheet, cur: ^Block, t: string, i: int, w: Warn) {

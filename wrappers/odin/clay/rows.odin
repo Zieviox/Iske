@@ -242,9 +242,10 @@ button_layout :: proc(u: ^Ui, v: iske.Value, inset: bool) {
 }
 
 // toggle_layout: M3 switch: track 52 x 32, handle 16 (off, outline) or 24
-// (on, on-primary).
-toggle_layout :: proc(u: ^Ui, row, t: iske.Value, a: f32) {
+// (on, on-primary). A read-only switch draws at 55%, as the DOM wrapper.
+toggle_layout :: proc(u: ^Ui, row, t: iske.Value, alpha: f32) {
 	on := iske.truthy(field(t, "on"))
+	a := alpha * (0.55 if iske.truthy(field(t, "readOnly")) else 1)
 	track := colour_get(u, "toggle-on" if on else "surface-container-highest", a)
 	knob := colour_get(u, "on-primary" if on else "outline", a)
 	k := strings.concatenate({str(row, "k"), "|sw"})
