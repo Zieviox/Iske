@@ -53,6 +53,21 @@ NAMED_ICONS := [][2]string {
 	{"key", "key"},
 	{"palette", "palette"},
 	{"plugin", "extension"},
+	{"image", "image"},
+	{"layers", "layers"},
+	{"subtitles", "subtitles"},
+	{"music", "music_note"},
+	{"camera", "videocam"},
+	{"movie", "movie"},
+	{"↶", "undo"},
+	{"↷", "redo"},
+	{"⏸", "pause"},
+	{"⏮", "skip_previous"},
+	{"⏭", "skip_next"},
+	{"◆", "diamond"},
+	{"▦", "grid_view"},
+	{"▤", "view_timeline"},
+	{"🗑", "delete"},
 }
 
 // ICONS: symbols a layout writes, and the Material Symbol each stands for.

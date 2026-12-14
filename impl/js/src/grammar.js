@@ -42,6 +42,7 @@ export const GAPS = [0, 4, 8, 16, 24];
 export const NAMED_ICONS = {
   folder: 'folder', settings: 'settings', file: 'description', files: 'file_copy', attach: 'attach_file',
   help: 'help', search: 'search', chat: 'chat', key: 'key', palette: 'palette', plugin: 'extension',
+  image: 'image', layers: 'layers', subtitles: 'subtitles', music: 'music_note', camera: 'videocam', movie: 'movie',
 };
 
 export const ICONS = {
@@ -51,4 +52,6 @@ export const ICONS = {
   '⋮⋮': 'drag_indicator', '✎': 'edit', '◂': 'chevron_left', '⊕': 'add_circle', '⤢': 'open_in_full', '■': 'stop',
   '▸': 'chevron_right', '↻': 'refresh', '⋯': 'more_horiz', '↑': 'arrow_upward', '↓': 'arrow_downward',
   '⧉': 'content_copy', '❝': 'format_quote', '↗': 'open_in_new',
+  '↶': 'undo', '↷': 'redo', '⏸': 'pause', '⏮': 'skip_previous', '⏭': 'skip_next', '◆': 'diamond',
+  '▦': 'grid_view', '▤': 'view_timeline', '🗑': 'delete',
 };
