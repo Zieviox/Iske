@@ -59,15 +59,6 @@ NAMED_ICONS := [][2]string {
 	{"music", "music_note"},
 	{"camera", "videocam"},
 	{"movie", "movie"},
-	{"↶", "undo"},
-	{"↷", "redo"},
-	{"⏸", "pause"},
-	{"⏮", "skip_previous"},
-	{"⏭", "skip_next"},
-	{"◆", "diamond"},
-	{"▦", "grid_view"},
-	{"▤", "view_timeline"},
-	{"🗑", "delete"},
 }
 
 // ICONS: symbols a layout writes, and the Material Symbol each stands for.
@@ -104,6 +95,15 @@ ICONS := [][2]string {
 	{"⧉", "content_copy"},
 	{"❝", "format_quote"},
 	{"↗", "open_in_new"},
+	{"↶", "undo"},
+	{"↷", "redo"},
+	{"⏸", "pause"},
+	{"⏮", "skip_previous"},
+	{"⏭", "skip_next"},
+	{"◆", "diamond"},
+	{"▦", "grid_view"},
+	{"▤", "view_timeline"},
+	{"🗑", "delete"},
 }
 
 mod_known :: proc(id: string) -> bool {
