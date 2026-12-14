@@ -124,7 +124,7 @@ item_ends_layout :: proc(u: ^Ui, v: iske.Value, a: f32) {
 		mark_layout(u, mark)
 	}
 	if tool := field(v, "tool"); tool != nil {
-		icon_button_layout(u, tool)
+		icon_button_layout(u, tool, "on-surface-variant")
 	}
 	if iske.truthy(field(v, "chev")) {
 		text_put(u, "chevron_right", ICON, colour_get(u, "on-surface-variant", a))
@@ -167,18 +167,19 @@ symbol_name :: proc(label: string) -> (string, bool) {
 	return iske.pair_find(iske.ICONS, label)
 }
 
-// icon_button_layout: M3 standard icon button: 48 target, 24 icon,
-// on-surface-variant.
-icon_button_layout :: proc(u: ^Ui, v: iske.Value) {
+// icon_button_layout: M3 standard icon button: 48 target, 24 icon. Its
+// colour is on-surface, on-surface-variant at a row's end and in the top
+// bar after its first part (as the DOM wrapper).
+icon_button_layout :: proc(u: ^Ui, v: iske.Value, role := "on-surface") {
 	id := hit_add(u, str(v, "k"), on_get(v, "tap"), on_get(v, "hold"))
 	s := clay.SizingFixed(dp(u, 48))
 	a := content_alpha(v)
 	if clay.UI(id)({layout = {sizing = {s, s}, childAlignment = {.Center, .Center}}}) {
 		label := str(v, "label")
 		if name, ok := symbol_name(label); ok {
-			text_put(u, name, ICON, colour_get(u, "on-surface-variant", a))
+			text_put(u, name, ICON, colour_get(u, role, a))
 		} else {
-			text_put(u, label, BODY, colour_get(u, "on-surface-variant", a))
+			text_put(u, label, BODY, colour_get(u, role, a))
 		}
 	}
 }

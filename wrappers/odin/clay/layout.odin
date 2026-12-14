@@ -1,5 +1,6 @@
 package iske_clay
 
+import "core:math"
 import "core:strings"
 import clay "clay"
 import iske "../../../impl/odin"
@@ -89,12 +90,15 @@ app_layout :: proc(u: ^Ui, root: iske.Value) {
 		for b in list(root, "banners") {
 			note_layout(u, b, false)
 		}
-		screen_layout(u, field(root, "screen"))
+		full := field(root, "full")
+		if full == nil { // a full-screen field covers the page
+			screen_layout(u, field(root, "screen"))
+		}
 		for p, i in list(root, "pops") {
 			pop_layout(u, p, i)
 		}
-		if f := field(root, "full"); f != nil {
-			full_layout(u, f)
+		if full != nil {
+			full_layout(u, full)
 		}
 		if t := field(root, "toast"); t != nil {
 			note_layout(u, t, true)
@@ -125,6 +129,10 @@ bar_cell_layout :: proc(u: ^Ui, cell: iske.Value, first: bool) {
 	fill := iske.truthy(field(cell, "fill"))
 	node := field(cell, "node")
 	if clay.UI()({layout = {sizing = {grow() if fill else fit(), fit()}, childAlignment = {y = .Center}}}) {
+		if str(node, "variant") == "icon" {
+			icon_button_layout(u, node, "on-surface" if first else "on-surface-variant")
+			return
+		}
 		if str(node, "t") != "text" {
 			node_layout(u, node, {})
 			return
@@ -148,8 +156,45 @@ screen_layout :: proc(u: ^Ui, screen: iske.Value) {
 	// The scroll offset belongs to the open element: open it first.
 	layout := clay.LayoutConfig{sizing = {grow(), grow()}, padding = pad(u, 0, 0, top, 16), layoutDirection = .TopToBottom}
 	if clay.UI(clay.ID(str(screen, "k")))({layout = layout, clip = {vertical = true, childOffset = clay.GetScrollOffset()}}) {
+		if iske.truthy(field(screen, "busy")) {
+			busy_layout(u)
+		}
 		column_layout(u, kids, true)
 	}
+}
+
+// busy_layout: M3 linear progress indicator, indeterminate, over the
+// page's top (LinearProgressIndicatorTokens: track 4, secondary container;
+// a primary part 40% wide crossing it every 1.75 s).
+busy_layout :: proc(u: ^Ui) {
+	float := clay.FloatingElementConfig{attachTo = .Parent, attachment = {.LeftTop, .LeftTop}, zIndex = 4}
+	h := clay.SizingFixed(dp(u, 4))
+	w := u.size.x
+	if clay.UI()({layout = {sizing = {clay.SizingFixed(w), h}}, floating = float, backgroundColor = colour_get(u, "secondary-container"), clip = {horizontal = true}}) {
+		t := f32(math.mod(u.clock, 1.75) / 1.75)
+		x := (-1 + 3.5 * ease_standard(t)) * 0.4 * w
+		bar := clay.FloatingElementConfig{attachTo = .Parent, offset = {x, 0}}
+		if clay.UI()({layout = {sizing = {clay.SizingFixed(0.4 * w), h}}, floating = bar, backgroundColor = colour_get(u, "primary")}) {}
+	}
+}
+
+// ease_standard: cubic-bezier(.4, 0, .2, 1), solved for x by bisection.
+ease_standard :: proc(x: f32) -> f32 {
+	lo, hi: f32 = 0, 1
+	for _ in 0 ..< 20 {
+		m := (lo + hi) / 2
+		if bezier(m, 0.4, 0.2) < x {
+			lo = m
+		} else {
+			hi = m
+		}
+	}
+	return bezier((lo + hi) / 2, 0, 1)
+}
+
+bezier :: proc(t, p1, p2: f32) -> f32 {
+	s := 1 - t
+	return 3 * s * s * t * p1 + 3 * s * t * t * p2 + t * t * t
 }
 
 // full_layout: a text field full screen (M3 full-screen dialog): a page

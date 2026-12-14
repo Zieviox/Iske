@@ -63,6 +63,7 @@ Ui :: struct {
 	scale:    f32, // px per dp, with the app's size factor
 	text:     f32, // px per sp, with the app's text factor
 	size:     [2]f32, // the window, px
+	clock:    f64, // seconds drawn (motion)
 	hits:     map[u32]Hit,
 	customs:  [dynamic]Draw,
 	pointer:  Pointer,
@@ -120,6 +121,7 @@ frame_build :: proc(u: ^Ui, root: iske.Value, w, h: f32, dt: f32, scratch := con
 	u.text = u.host.dp * f32(u.app.sizing.t)
 	clay.SetCurrentContext(u.ctx)
 	u.size = {w, h}
+	u.clock += f64(dt)
 	clay.SetLayoutDimensions({w, h})
 	clay.SetPointerState(u.pointer.pos, u.pointer.down)
 	clay.UpdateScrollContainers(!u.pointer.capture, u.pointer.wheel, dt)

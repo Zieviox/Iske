@@ -72,7 +72,8 @@ split_layout :: proc(u: ^Ui, v: iske.Value, inset: bool) {
 	}
 }
 
-// list_layout: a caption and the rows; "-- sh" scrolls across.
+// list_layout: a caption and the rows: down (a segmented list), or cards
+// across ("-- sh") or in a grid ("-- shv", "-- svh").
 list_layout :: proc(u: ^Ui, v: iske.Value, inset: bool) {
 	if head := field(v, "head"); head != nil {
 		head_layout(u, v, str(head, "label"), iske.truthy(field(head, "open")), field(head, "toggle"), list(head, "tools"), inset)
@@ -80,16 +81,74 @@ list_layout :: proc(u: ^Ui, v: iske.Value, inset: bool) {
 		cap_layout(u, str(v, "cap"), inset)
 	}
 	rows := list(v, "rows")
-	across := str(v, "flow") != ""
-	layout := clay.LayoutConfig{sizing = {grow(), fit()}, layoutDirection = .LeftToRight if across else .TopToBottom}
-	if across {
-		layout.childGap = dp16(u, 8)
-		layout.padding = pad(u, side(u, inset), side(u, inset), 0, 0)
-	}
-	if clay.UI(clay.ID(str(v, "k")))({layout = layout, clip = {horizontal = across, childOffset = clay.GetScrollOffset()}}) {
-		for r, i in rows {
-			list_row_layout(u, r, list_seg(u, len(rows), i, inset && !across), inset && !across)
+	switch str(v, "flow") {
+	case "across":
+		across_layout(u, v, rows, inset)
+	case "grid", "grid down":
+		grid_layout(u, rows, str(v, "flow") == "grid down", inset)
+	case:
+		if clay.UI(clay.ID(str(v, "k")))({layout = {sizing = {grow(), fit()}, layoutDirection = .TopToBottom}}) {
+			for r, i in rows {
+				list_row_layout(u, r, list_seg(u, len(rows), i, inset), inset)
+			}
 		}
+	}
+}
+
+// across_layout: cards 160 wide, 8 apart, scrolling across; 4 under them.
+across_layout :: proc(u: ^Ui, v: iske.Value, rows: iske.List, inset: bool) {
+	s := side(u, inset)
+	layout := clay.LayoutConfig{sizing = {grow(), fit()}, childGap = dp16(u, 8), padding = pad(u, s, s, 0, 4)}
+	if clay.UI(clay.ID(str(v, "k")))({layout = layout, clip = {horizontal = true, childOffset = clay.GetScrollOffset()}}) {
+		for r in rows {
+			card_layout(u, r, clay.SizingFixed(dp(u, 160)))
+		}
+	}
+}
+
+// grid_layout: cards in columns of at least 160, 8 apart (CSS grid
+// auto-fill, or columns when filled down first).
+grid_layout :: proc(u: ^Ui, rows: iske.List, down: bool, inset: bool) {
+	s := side(u, inset)
+	width := u.size.x - 2 * dp(u, s)
+	n := max(1, int((width + dp(u, 8)) / dp(u, 168)))
+	per := (len(rows) + n - 1) / n if down else 1
+	if clay.UI()({layout = {sizing = {grow(), fit()}, padding = pad(u, s, s, 0, 0), childGap = dp16(u, 8), layoutDirection = .LeftToRight if down else .TopToBottom}}) {
+		for start := 0; start < len(rows); start += per if down else n {
+			stop := min(start + (per if down else n), len(rows))
+			grid_line_layout(u, rows[start:stop], down, n)
+		}
+	}
+}
+
+// grid_line_layout: one line of a grid (a row across, or a column down).
+grid_line_layout :: proc(u: ^Ui, rows: []iske.Value, down: bool, n: int) {
+	layout := clay.LayoutConfig{sizing = {grow(), fit()}, childGap = dp16(u, 8), layoutDirection = .TopToBottom if down else .LeftToRight}
+	if down {
+		layout.padding = pad(u, 0, 0, 0, 8)
+	}
+	if clay.UI()({layout = layout}) {
+		for r in rows {
+			card_layout(u, r, grow())
+		}
+		for _ in len(rows) ..< (0 if down else n) {
+			if clay.UI()({layout = {sizing = {grow(), fit()}}}) {}
+		}
+	}
+}
+
+// card_layout: a row as an M3 filled card (CardTokens): surface container
+// highest, corners 12, 16 inside, its parts down, 8 apart.
+card_layout :: proc(u: ^Ui, r: iske.Value, w: clay.SizingAxis) {
+	kids := list(r, "kids")
+	if len(kids) == 0 {
+		return
+	}
+	v := kids[0]
+	id := hit_add(u, str(v, "k"), on_get(v, "tap"), on_get(v, "hold"))
+	layout := clay.LayoutConfig{sizing = {w, fit()}, padding = pad(u, 16, 16, 16, 16), childGap = dp16(u, 8), layoutDirection = .TopToBottom}
+	if clay.UI(id)({layout = layout, backgroundColor = colour_get(u, "surface-container-highest"), cornerRadius = clay.CornerRadiusAll(dp(u, 12))}) {
+		item_parts_layout(u, v)
 	}
 }
 
