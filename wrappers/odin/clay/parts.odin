@@ -58,11 +58,13 @@ head_layout :: proc(u: ^Ui, v: iske.Value, label: string, open: bool, toggle: is
 	}
 }
 
-// split_layout: "A | B" side by side, 8 apart; filling parts share the rest.
+// split_layout: "A | B" side by side, 8 apart, 4 above and below on a
+// screen; filling parts share the rest.
 split_layout :: proc(u: ^Ui, v: iske.Value, inset: bool) {
+	b: f32 = 4 if inset else 0
 	layout := clay.LayoutConfig {
 		sizing = {grow(), fit()},
-		padding = pad(u, side(u, inset), side(u, inset), 0, 0),
+		padding = pad(u, side(u, inset), side(u, inset), b, b),
 		childGap = dp16(u, 8),
 		childAlignment = {y = .Center},
 	}
