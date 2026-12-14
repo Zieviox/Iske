@@ -65,6 +65,7 @@ Ui :: struct {
 	text:     f32, // px per sp, with the app's text factor
 	size:     [2]f32, // the window, px
 	clock:    f64, // seconds drawn (motion)
+	in_row:   bool, // laying out the lines inside a list row
 	hits:     map[u32]Hit,
 	customs:  [dynamic]Draw,
 	pointer:  Pointer,

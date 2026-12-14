@@ -220,7 +220,7 @@ full_layout :: proc(u: ^Ui, f: iske.Value) {
 // column_layout: lines one under the other. In grouped lists, rows next to
 // each other form one M3 segmented list.
 column_layout :: proc(u: ^Ui, kids: iske.List, inset: bool) {
-	grouped := u.app.sizing.grouped && inset
+	grouped := u.app.sizing.grouped && inset && !u.in_row
 	for kid, i in kids {
 		seg := Seg{grouped && seg_is(kid), false, false}
 		if seg.on {

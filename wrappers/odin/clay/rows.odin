@@ -45,7 +45,8 @@ item_layout :: proc(u: ^Ui, v: iske.Value, seg: Seg, inset: bool) {
 	bg, r := item_shape(u, v, seg)
 	h := 72 if len(list(v, "subs")) > 0 else 56
 	gap := 2 if seg.on && !seg.first else 0
-	if clay.UI()({layout = {sizing = {grow(), fit()}, padding = pad(u, side(u, inset), side(u, inset), f32(gap), 0)}}) {
+	s := side(u, inset && !u.in_row)
+	if clay.UI()({layout = {sizing = {grow(), fit()}, padding = pad(u, s, s, f32(gap), 0)}}) {
 		layout := clay.LayoutConfig {
 			sizing = {grow(), fit(dp(u, f32(h)))},
 			padding = pad(u, 16, 16, 10, 10),
@@ -127,7 +128,7 @@ item_ends_layout :: proc(u: ^Ui, v: iske.Value, a: f32) {
 		icon_button_layout(u, tool, "on-surface-variant")
 	}
 	if iske.truthy(field(v, "chev")) {
-		text_put(u, "chevron_right", ICON, colour_get(u, "on-surface-variant", a))
+		text_put(u, "chevron_right", CHEV, colour_get(u, "on-surface-variant", a))
 	}
 	if t := field(v, "toggle"); t != nil {
 		toggle_layout(u, v, t, a)

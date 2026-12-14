@@ -172,7 +172,12 @@ list_row_layout :: proc(u: ^Ui, r: iske.Value, seg: Seg, inset: bool) {
 	gap := 2 if seg.on && !seg.first else 0
 	if clay.UI()({layout = {sizing = {grow(), fit()}, padding = pad(u, side(u, inset), side(u, inset), f32(gap), 0)}}) {
 		if clay.UI(clay.ID(str(r, "k")))({layout = {sizing = {grow(), fit()}, layoutDirection = .TopToBottom}, backgroundColor = bg, cornerRadius = radius}) {
-			column_layout(u, kids, false)
+			// Inside a row, texts and fields keep their 16 at the sides;
+			// rows are flat (no container, no side space).
+			was := u.in_row
+			u.in_row = true
+			column_layout(u, kids, true)
+			u.in_row = was
 		}
 	}
 }
@@ -188,9 +193,7 @@ divider_layout :: proc(u: ^Ui, inset: bool) {
 custom_layout :: proc(u: ^Ui, v: iske.Value, inset: bool) {
 	name := str(v, "name")
 	if !custom_known(u, name) {
-		if clay.UI()({layout = {sizing = {grow(), fit()}, layoutDirection = .TopToBottom}}) {
-			column_layout(u, list(v, "kids"), inset)
-		}
+		custom_fallback_layout(u, v, inset)
 		return
 	}
 	k := str(v, "k")
@@ -198,6 +201,19 @@ custom_layout :: proc(u: ^Ui, v: iske.Value, inset: bool) {
 	id := hit_add(u, k, on_get(v, "tap"), on_get(v, "hold"))
 	data := rawptr(uintptr(len(u.customs)))
 	if clay.UI(id)({layout = {sizing = {grow(), grow()}}, custom = {customData = data}}) {}
+}
+
+// custom_fallback_layout: a custom element the host does not draw: its
+// lines, else its label.
+custom_fallback_layout :: proc(u: ^Ui, v: iske.Value, inset: bool) {
+	kids := list(v, "kids")
+	if clay.UI()({layout = {sizing = {grow(), fit()}, layoutDirection = .TopToBottom}}) {
+		if len(kids) > 0 {
+			column_layout(u, kids, inset)
+		} else {
+			text_put(u, str(v, "label"), BODY, colour_get(u, "on-surface"))
+		}
+	}
 }
 
 custom_known :: proc(u: ^Ui, name: string) -> bool {
