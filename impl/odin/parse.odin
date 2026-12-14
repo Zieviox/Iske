@@ -51,6 +51,7 @@ Node :: struct {
 	anim_open:  string,
 	anim_close: string,
 	triggers:   []string,
+	custom:     string, // "~name": a custom element the app draws (SPEC 11.2)
 	parts:      []^Node, // "A | B"
 	bar_parts:  []^Node, // "# Group | A | B"
 }
@@ -348,6 +349,33 @@ anim_split :: proc(x: Token) -> (name: string, dir: byte, ok: bool) {
 }
 
 // triggers_take: "Find U ctrl+k f3": the words after U are its triggers.
+// custom_take: "## Route Map ~map": a custom element (SPEC 11.2); the app
+// draws "map" itself (^~[a-z][\w-]*$).
+custom_take :: proc(tk: []Token, n: ^Node) -> []Token {
+	for x, i in tk {
+		if !x.quoted && custom_word_is(x.text) {
+			n.custom = x.text[1:]
+			out := make([]Token, len(tk) - 1)
+			copy(out, tk[:i])
+			copy(out[i:], tk[i + 1:])
+			return out
+		}
+	}
+	return tk
+}
+
+custom_word_is :: proc(s: string) -> bool {
+	if len(s) < 2 || s[0] != '~' || s[1] < 'a' || s[1] > 'z' {
+		return false
+	}
+	for c in transmute([]u8)s[2:] {
+		if !word_char(c) && c != '-' {
+			return false
+		}
+	}
+	return true
+}
+
 triggers_take :: proc(tk: []Token, n: ^Node) -> []Token {
 	for x, i in tk {
 		if !x.quoted && x.text == "U" && i < len(tk) - 1 {
@@ -486,6 +514,7 @@ line_parse :: proc(body: string, line: int, w: Warn) -> ^Node {
 	tk = nav_take(tk, n)
 	tk = refs_take(tk, n)
 	tk = range_take(tk, n)
+	tk = custom_take(tk, n)
 	tk = triggers_take(tk, n)
 	rest, letters := letters_take(tk)
 	tk = rest

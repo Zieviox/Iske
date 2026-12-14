@@ -195,6 +195,17 @@ export function renderText(n, cx) {
   return node;
 }
 
+// "## Route Map ~map": a custom element (SPEC 11.2). The app draws "map" from its own
+// list; the lines under it are the fallback for a wrapper that doesn't know it.
+export function renderCustom(n, cx) {
+  const k = kOf(n, cx);
+  const label = labelOf(n, cx);
+  const node = { t: 'custom', k, name: n.custom, label, help: helpOf(n, cx), look: lookOf(cx, n.kS, n.line),
+    kids: n.children.map(c => render(c, under(n, cx))).filter(Boolean), on: {} };
+  if (n.nav || fnName(n)) node.on.tap = tapAct(n, label, fnName(n), atOf(cx));
+  return node;
+}
+
 export function renderGroup(n, cx) {
   const cx2 = under(n, cx);
   const label = labelOf(n, cx);

@@ -1,0 +1,151 @@
+{
+ "root": {
+  "t": "app",
+  "k": "app",
+  "tipMode": false,
+  "top": {
+   "t": "bar",
+   "k": "bar:home",
+   "center": false,
+   "row": {
+    "t": "split",
+    "k": "bar:home|0|split",
+    "cells": [
+     {
+      "fill": true,
+      "node": {
+       "t": "text",
+       "k": "bar:home|0.0",
+       "text": "Home",
+       "format": "md-inline",
+       "look": {
+        "font": {
+         "size": 16,
+         "line": 24
+        },
+        "weight": 600
+       },
+       "help": null,
+       "on": {}
+      }
+     }
+    ]
+   }
+  },
+  "screen": {
+   "t": "screen",
+   "k": "screen:home",
+   "busy": false,
+   "kids": [
+    {
+     "t": "custom",
+     "k": "home|2",
+     "name": "stage",
+     "label": "Stage",
+     "help": null,
+     "look": null,
+     "kids": [],
+     "on": {},
+     "lit": true
+    },
+    {
+     "t": "custom",
+     "k": "home|3",
+     "name": "timeline",
+     "label": "Timeline",
+     "help": null,
+     "look": null,
+     "kids": [
+      {
+       "t": "text",
+       "k": "home|3|4",
+       "text": "No timeline here",
+       "format": "md-inline",
+       "look": null,
+       "help": null,
+       "on": {}
+      }
+     ],
+     "on": {
+      "tap": {
+       "t": "run",
+       "fn": "seek",
+       "label": "Timeline"
+      }
+     }
+    },
+    {
+     "t": "custom",
+     "k": "home|5",
+     "name": "board",
+     "label": "Board",
+     "help": "Cards of the cuts",
+     "look": null,
+     "kids": [],
+     "on": {
+      "hover": {
+       "t": "tip",
+       "k": "home|5"
+      },
+      "leave": {
+       "t": "hideTip"
+      },
+      "hold": {
+       "t": "tip",
+       "k": "home|5",
+       "ms": 1500
+      }
+     }
+    },
+    {
+     "t": "split",
+     "k": "home|6|split",
+     "cells": [
+      {
+       "fill": false,
+       "grow": null,
+       "node": {
+        "t": "text",
+        "k": "home|6.0",
+        "text": "Tools",
+        "format": "md-inline",
+        "look": null,
+        "help": null,
+        "on": {}
+       }
+      },
+      {
+       "fill": true,
+       "grow": null,
+       "node": {
+        "t": "custom",
+        "k": "home|6.1",
+        "name": "play-button",
+        "label": "Play",
+        "help": null,
+        "look": null,
+        "kids": [],
+        "on": {
+         "tap": {
+          "t": "run",
+          "fn": "play",
+          "label": "Play"
+         }
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "empty": null
+  },
+  "banners": [],
+  "pops": [],
+  "toast": null,
+  "guide": null,
+  "tip": null,
+  "full": null
+ },
+ "warnings": [],
+ "effects": []
+}

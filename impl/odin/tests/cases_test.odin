@@ -16,7 +16,7 @@ STYLE :: #directory + "/../../../spec/default.style"
 // The cases this implementation covers so far (Reel's subset).
 NAMES := []string {
 	"toggles", "nav", "controls", "icons", "conditions", "off",
-	"pieces", "expand", "chips", "tabs", "dropdown", "page", "follow", "notes", "persona", "tuck",
+	"pieces", "expand", "chips", "tabs", "dropdown", "page", "follow", "notes", "persona", "tuck", "custom",
 }
 
 case_file_read :: proc(name, ext: string) -> string {

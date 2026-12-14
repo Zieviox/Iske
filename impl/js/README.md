@@ -42,6 +42,7 @@ end), `motion` (`enter` / `exit` animation names), `help` (its tooltip) and
 | `dropdown` | pick one from a menu | `value`, `open`, `choices`, `body` |
 | `chips` | filter or assist chips | `items` |
 | `tip`, `guide` | tooltip; guide card | `anchor` / `lit`, `text`, `buttons` |
+| `custom` | a custom element (`## Map ~map`, SPEC 11.2): the app draws it | `name`, `label`, `kids` (the fallback when the wrapper doesn't know `name`) |
 | `u`, `divider`, `gone` | input binding; line; hidden line | |
 
 Lengths in looks are dp, text sizes sp; colours are already resolved for the mode.

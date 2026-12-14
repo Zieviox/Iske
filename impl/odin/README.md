@@ -6,7 +6,7 @@ actions in it. It uses no library (only Odin's `core`).
 
 **Status:** work in progress on a branch. Reel uses it first, as a stress test.
 After that, it goes forward for `main`. It gives the same JSON as `impl/js`,
-text for text, for 16 of the 17 shared cases (`test/cases`). The guide case is
+text for text, for 17 of the 18 shared cases (`test/cases`). The guide case is
 not done.
 
 Not in it yet: guides (`-- gd`), colours built from seed colours (the default

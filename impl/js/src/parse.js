@@ -111,6 +111,12 @@ function takeAnims(tk, n) {
 }
 
 // "Find U ctrl+k f3 >> Find": the words after U are its triggers (keys, hover, hold, rclick).
+// "## Route Map ~map": a custom element (SPEC 11.2); the app draws "map" itself.
+function takeCustom(tk, n) {
+  const at = tk.findIndex(x => x.t !== undefined && /^~[a-z][\w-]*$/.test(x.t));
+  if (at >= 0) n.custom = tk.splice(at, 1)[0].t.slice(1);
+}
+
 function takeTriggers(tk, n) {
   const at = tk.findIndex(x => x.t === 'U');
   if (at < 0 || at === tk.length - 1) return;
@@ -173,6 +179,7 @@ function parseLine(body, line, warn) {
   tk = takeNav(tk, n);
   takeRefs(tk, n);
   takeRange(tk, n);
+  takeCustom(tk, n);
   takeTriggers(tk, n);
   const letters = takeLetters(tk);
   if (!tk.length && letters.length) tk.push({ t: letters.shift().id });

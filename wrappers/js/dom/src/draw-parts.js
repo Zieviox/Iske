@@ -184,5 +184,14 @@ function drawU(node, D) {
   return v('button', 'iconbtn onhover', [glyph(D, node.label)], { attrs: { title: node.label }, on: { click: send(D, node.act, node.k) } });
 }
 
+// A custom element (~name, SPEC 11.2): the app's own draw function from opts.custom
+// (name -> (node, D) -> vnode); else its lines as the fallback; with none, its label.
+function drawCustom(node, D) {
+  const own = D.custom[node.name];
+  if (own) return own(node, D);
+  if (node.kids.length) return v('div', 'grp custom', node.kids.map(k => draw(k, D)));
+  return t('div', 'custom', node.label);
+}
+
 register({ gone: () => t('span', 'gone', ''), field: drawField, group: drawGroup, expand: drawExpand, split: drawSplit, list: drawList,
-  tabs: drawTabs, dropdown: drawDropdown, chips: drawChips, u: drawU });
+  tabs: drawTabs, dropdown: drawDropdown, chips: drawChips, u: drawU, custom: drawCustom });

@@ -250,6 +250,22 @@ text_render :: proc(n: ^Node, cx: Cx) -> Value {
 	return node
 }
 
+// custom_render: "## Route Map ~map": a custom element (SPEC 11.2). The app
+// draws "map" from its own list; the lines under it are the fallback for a
+// wrapper that doesn't know it.
+custom_render :: proc(n: ^Node, cx: Cx) -> Value {
+	label := label_get(n, cx)
+	node := obj("t", "custom", "k", key_build(n, cx), "name", n.custom, "label", label, "help", help_get(n, cx)).(Obj)
+	obj_set(&node, "look", look_build(cx, n.k_s, n.line))
+	obj_set(&node, "kids", kids_render(n.children[:], cx_under(n, cx)))
+	on := obj_make()
+	if fn := fn_name(n); n.nav != nil || fn != "" {
+		obj_set(&on, "tap", tap_build(n, label, fn, at_get(cx)))
+	}
+	obj_set(&node, "on", on)
+	return node
+}
+
 group_render :: proc(n: ^Node, cx: Cx) -> Value {
 	cx2 := cx_under(n, cx)
 	label := label_get(n, cx)

@@ -3,7 +3,7 @@
 
 import { hasMod, allHold, badges } from './data.js';
 import { R, ctxOf, fnName, kOf } from './ctx.js';
-import { renderButton, renderControl, renderText, renderGroup } from './rows.js';
+import { renderButton, renderControl, renderText, renderGroup, renderCustom } from './rows.js';
 import { renderList, renderChips, useDef, renderInput, renderSplit } from './lists.js';
 
 const ALIGN = { ac: 'center', as: 'start', ae: 'end' };
@@ -14,6 +14,7 @@ export const FOLLOW = { seenUnder: 80, showOver: 60 };
 
 function renderNode(n, cx) {
   if (n.kind === 'U') return renderInput(n, cx);
+  if (n.custom) return renderCustom(n, cx);
   const def = !n.nav && !n.kind && !n.input && n.title && cx.app.defs[n.title.toLowerCase()];
   if (def) return useDef(def, n, cx);
   if (n.parts) return renderSplit(n, cx);

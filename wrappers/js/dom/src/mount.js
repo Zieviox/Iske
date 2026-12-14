@@ -23,6 +23,7 @@ function makeD(m) {
     ICONS,
     get msym() { return !!m.opts.msym; },
     get md() { return m.opts.md || null; },
+    get custom() { return m.opts.custom || {}; },
     send: (a, from) => m.dispatch({ ...a, from: a.from || from }),
     spec: (name, closing, side) => (name ? playSpec(m.app.motion, name, closing, side) : null),
     hold: (e, a, from) => { if (!m.last.root.tipMode) holdGesture(e, m.app.gestures.hold, () => m.dispatch({ ...a, from })); },

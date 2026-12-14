@@ -54,10 +54,11 @@ input_render :: proc(n: ^Node, cx: Cx) -> Value {
 }
 
 // fills: parts of "A | B" size from their content: buttons and toggles take
-// what they need; text, fields, sliders and lists fill the rest.
+// what they need; text, fields, sliders, lists and custom elements (~name)
+// fill the rest.
 fills :: proc(p: ^Node) -> bool {
 	row := p.nav != nil && p.input == "" && p.kind == "" && !icon_button_is(p, p.title if p.title != "" else "xx")
-	return row || p.kind == "T" || p.kind == "L" || p.input == "t" || p.input == "s" || p.input == "dt"
+	return row || p.custom != "" || p.kind == "T" || p.kind == "L" || p.input == "t" || p.input == "s" || p.input == "dt"
 }
 
 // split_render: "A | B": the parts side by side. On tabs, a captioned list or

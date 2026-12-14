@@ -36,6 +36,9 @@ node_render :: proc(n: ^Node, cx: Cx) -> Value {
 	if n.kind == "U" {
 		return input_render(n, cx)
 	}
+	if n.custom != "" {
+		return custom_render(n, cx)
+	}
 	if def, ok := cx.app.defs[strings.to_lower(n.title)]; ok && plain && n.title != "" {
 		return def_use(def, n, cx)
 	}

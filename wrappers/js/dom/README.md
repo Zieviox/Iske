@@ -11,6 +11,7 @@ const ui = mount(document.getElementById('phone'), {
   app, store, env: { dark },
   md: { marked, purify: DOMPurify },   // optional: Markdown in T lines
   msym: true,                          // Material Symbols font is loaded
+  custom: { map: (node, D) => vnode }, // optional: draws custom elements (~map)
   onEffect: e => {},                   // run / log effects for the app
   onStore: store => {},                // after each action (save data here)
 });

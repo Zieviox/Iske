@@ -224,10 +224,10 @@ export function renderInput(n, cx) {
 }
 
 // Parts of "A | B" size from their content: buttons and toggles take what they
-// need; text, fields, sliders and lists fill the rest.
+// need; text, fields, sliders, lists and custom elements (~name) fill the rest.
 function fills(p) {
   const row = p.nav && !p.input && !p.kind && !isIconButton(p, p.title || 'xx');
-  return row || p.kind === 'T' || p.kind === 'L' || ['t', 's', 'dt'].includes(p.input);
+  return row || !!p.custom || p.kind === 'T' || p.kind === 'L' || ['t', 's', 'dt'].includes(p.input);
 }
 
 // "A | B": the parts side by side. On an expandable header the other parts go into its header row.

@@ -36,6 +36,7 @@ Title @function                run a function (lowercase, one word)
   i  icon or image, source after @: i@./file
 $name                          value passed into a reusable composite (declared on its heading line)
 #### text T                    a second line is just a text child
+Title ~name                    custom element: the app draws "name"; lines under it = fallback (A4o)
 ```
 
 ## A1. Principles [CONFIRMED]
@@ -193,6 +194,12 @@ One `--` per line part, before all its modifiers: `## Plugins > -- i@./plugins n
 
 ## A4n. What `~` was meant for (Gtex 2026-11-25)
 The baseline text (C 11.2) reads `~name` as a hand-coded "custom element". Gtex's intent was different: `~` uses a group as a type or preset (a new copy built from it), instead of placing that group itself. Close to our reusable pieces (A4h). Gtex: maybe not needed; parked. Name match stays; bring `~Block` back if a name clash shows up in testing.
+
+## A4o. Custom elements `~name` [CONFIRMED by Gtex 2026-12-14, decision card in Reel: "Yes, ~name (spec 11.2)"]
+This replaces the parked meaning in A4n (newest decision wins). `## Stage ~stage` is a custom element (section 11.2): the app draws `stage` with its own code. The line keeps everything a line has: its title (the label and the state key), help, `>` or `@function` (a tap), and modifiers (`hd`, `ht`, `of`, `bd` ...). The lines under it are the fallback (11.3): a wrapper that does not know the name draws them; with none, it shows the label. In "A | B" a custom element fills the free room, as text and lists do.
+- Tree node: `{ t: 'custom', k, name, label, help, look, kids, on }`.
+- A wrapper takes the app's draw functions by name (DOM wrapper: `mount(host, { custom: { stage: (node, D) => vnode } })`). Layout files cannot carry code (11.7): only names the app gave are drawn.
+- First user: Reel (`~stage`, `~timeline`, `~board`). Shared case: `test/cases/custom`.
 
 ## A5e. From Settings TRY 1 (Gtex 2026-11-25)
 - Data list with a caption: word title first, then the data: `## Theme @THEMES L x :: @LOOK.THEME -- c`.
@@ -908,6 +915,7 @@ Every NEW name (not a reuse of an existing one) is filed here for evaluation and
 - data `SITE_LIST` (renamed from SITES, which clashed with Settings' SITES in the app example)
 - `of` / `of@DATA` off (disabled) line or part (2026-12-11)
 - `sh` scroll horizontal, `sv` scroll vertical, `shv` / `svh` grid filling across / down first, on L (2026-12-13; s = scroll, Gtex)
+- `~name` custom element and tree type `custom`, wrapper option `custom` (A4o, 2026-12-14, for Reel)
 
 ## A5x. Badge `bd@DATA` [CONFIRMED by Gtex 2026-11-28, v76] **[TO REFINE LATER: not properly reviewed, rushed for the release (Gtex 2026-11-29)]**
 One modifier for status dots and notification dots (Gtex: only if it covers notifications too). Reads data like hd/ht:
