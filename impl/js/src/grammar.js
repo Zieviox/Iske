@@ -53,5 +53,5 @@ export const ICONS = {
   '▸': 'chevron_right', '↻': 'refresh', '⋯': 'more_horiz', '↑': 'arrow_upward', '↓': 'arrow_downward',
   '⧉': 'content_copy', '❝': 'format_quote', '↗': 'open_in_new',
   '↶': 'undo', '↷': 'redo', '⏸': 'pause', '⏮': 'skip_previous', '⏭': 'skip_next', '◆': 'diamond',
-  '▦': 'grid_view', '▤': 'view_timeline', '🗑': 'delete',
+  '▦': 'grid_view', '▤': 'view_timeline', '🗑': 'delete', '🖼': 'image', '💬': 'subtitles', '♪': 'music_note',
 };

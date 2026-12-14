@@ -104,6 +104,9 @@ ICONS := [][2]string {
 	{"▦", "grid_view"},
 	{"▤", "view_timeline"},
 	{"🗑", "delete"},
+	{"🖼", "image"},
+	{"💬", "subtitles"},
+	{"♪", "music_note"},
 }
 
 mod_known :: proc(id: string) -> bool {
