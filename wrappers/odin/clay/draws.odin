@@ -71,6 +71,26 @@ colour_get :: proc(u: ^Ui, role: string, alpha: f32 = 1) -> clay.Color {
 	return c
 }
 
+// colour_mix: c over under at t (0..1), as one solid colour.
+colour_mix :: proc(c, under: clay.Color, t: f32) -> clay.Color {
+	out := c * t + under * (1 - t)
+	out[3] = c[3]
+	return out
+}
+
+// surface_get: the surface under the lines being laid out: the screen, a
+// sheet or side drawer, or a dialog.
+surface_get :: proc(u: ^Ui) -> clay.Color {
+	switch u.pop {
+	case .Drawer:
+		return colour_get(u, "surface-container-low")
+	case .Dialog:
+		return colour_get(u, "surface-container-high")
+	case .None:
+	}
+	return colour_get(u, "surface")
+}
+
 hex_parse :: proc(hex: string) -> clay.Color {
 	if len(hex) != 7 && len(hex) != 9 || hex[0] != '#' {
 		return {255, 0, 255, 255}

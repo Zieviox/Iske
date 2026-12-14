@@ -59,6 +59,7 @@ item_layout :: proc(u: ^Ui, v: iske.Value, seg: Seg, inset: bool) {
 			childGap = dp16(u, 16),
 			childAlignment = {y = .Center},
 		}
+		u.under = bg if bg[3] > 0 else surface_get(u)
 		if clay.UI(id)({layout = layout, backgroundColor = bg, cornerRadius = r}) {
 			item_parts_layout(u, v, BODY)
 		}
@@ -74,6 +75,7 @@ drawer_item_layout :: proc(u: ^Ui, v: iske.Value) {
 	bg := colour_get(u, "secondary-container") if lit else clay.Color{}
 	if clay.UI()({layout = {sizing = {grow(), fit()}, padding = pad(u, 12, 12, 0, 0)}}) {
 		layout := clay.LayoutConfig{sizing = {grow(), fit(dp(u, 56))}, padding = pad(u, 16, 24, 8, 8), childGap = dp16(u, 12), childAlignment = {y = .Center}}
+		u.under = bg if lit else surface_get(u)
 		if clay.UI(id)({layout = layout, backgroundColor = bg, cornerRadius = clay.CornerRadiusAll(dp(u, 28))}) {
 			item_parts_layout(u, v, LABEL)
 		}
@@ -242,12 +244,14 @@ button_layout :: proc(u: ^Ui, v: iske.Value, inset: bool) {
 }
 
 // toggle_layout: M3 switch: track 52 x 32, handle 16 (off, outline) or 24
-// (on, on-primary). A read-only switch draws at 55%, as the DOM wrapper.
+// (on, on-primary). A read-only switch draws at 55% as one part (the DOM
+// wrapper's opacity), so its handle is solid: mixed with the row under it.
 toggle_layout :: proc(u: ^Ui, row, t: iske.Value, alpha: f32) {
 	on := iske.truthy(field(t, "on"))
-	a := alpha * (0.55 if iske.truthy(field(t, "readOnly")) else 1)
+	see := f32(0.55) if iske.truthy(field(t, "readOnly")) else 1
+	a := alpha * see
 	track := colour_get(u, "toggle-on" if on else "surface-container-highest", a)
-	knob := colour_get(u, "on-primary" if on else "outline", a)
+	knob := colour_mix(colour_get(u, "on-primary" if on else "outline", alpha), u.under, see)
 	k := strings.concatenate({str(row, "k"), "|sw"})
 	id := hit_add(u, k, toggle_act(t, on))
 	layout := clay.LayoutConfig{sizing = {clay.SizingFixed(dp(u, 52)), clay.SizingFixed(dp(u, 32))}, childAlignment = {.Left if !on else .Right, .Center}, padding = pad(u, 6 if !on else 2, 6 if !on else 2, 0, 0)}

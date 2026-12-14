@@ -73,6 +73,7 @@ Ui :: struct {
 	clock:    f64, // seconds drawn (motion)
 	in_row:   bool, // laying out the lines inside a list row
 	pop:      Pop_Kind, // laying out a pop-up's lines
+	under:    clay.Color, // the colour under the row being laid out
 	z:        i16, // the layer being laid out (floating parts go over it)
 	dialog:   string, // the open dialog's key (its field takes the focus once)
 	hits:     map[u32]Hit,
