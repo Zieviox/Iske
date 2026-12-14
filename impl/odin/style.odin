@@ -70,6 +70,10 @@ style_parse :: proc(src: string, w: Warn) -> Sheet {
 			style_line_read(&out, &cur, t, i, w)
 		}
 	}
+	for name in out.given {
+		fill_modes(&out, name)
+	}
+	tint_roles(&out)
 	if _, ok := out.given["toggle-on"]; !ok {
 		out.roles["toggle-on"] = out.roles["primary"]
 	}
