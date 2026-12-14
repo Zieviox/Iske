@@ -32,6 +32,7 @@ Draw_Kind :: enum u8 {
 	Border,
 	Text,
 	Custom,
+	Picture, // a picture to draw in the box (text: its address)
 	Clip_Start,
 	Clip_End,
 }

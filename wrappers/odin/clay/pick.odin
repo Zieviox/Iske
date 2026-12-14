@@ -113,29 +113,37 @@ chip_layout :: proc(u: ^Ui, item: iske.Value) {
 	}
 }
 
-// dropdown_layout: M3 exposed dropdown menu: a filled field with the value
-// and ▾; open, a menu under it (surface container, 4 corners, 48 high items).
+// dropdown_layout: a list item (as the DOM wrapper): the value, the
+// caption under it (BodyMedium, on-surface-variant), ▾ (18) at the end; on
+// a surface container, corners 16. Open, the menu hangs under it.
 dropdown_layout :: proc(u: ^Ui, v: iske.Value, inset: bool) {
 	open := iske.truthy(field(v, "open"))
 	id := hit_add(u, str(v, "k"), field(v, "toggle"))
-	if clay.UI()({layout = {sizing = {grow(), fit()}, padding = pad(u, side(u, inset), side(u, inset), 4, 4), layoutDirection = .TopToBottom}}) {
-		layout := clay.LayoutConfig{sizing = {grow(), fit(dp(u, 56))}, padding = pad(u, 16, 12, 8, 8), childAlignment = {y = .Center}}
-		r := dp(u, 4)
-		line := clay.BorderElementConfig{color = colour_get(u, "on-surface-variant"), width = {bottom = dp16(u, 1)}}
-		if clay.UI(id)({layout = layout, backgroundColor = colour_get(u, "surface-container-highest"), cornerRadius = {r, r, 0, 0}, border = line}) {
-			field_text_layout(u, str(v, "cap"), str(v, "value"), "", false)
-			text_put(u, "arrow_drop_up" if open else "arrow_drop_down", ICON, colour_get(u, "on-surface-variant"))
-		}
-		if open {
-			menu_layout(u, v)
+	s := side(u, inset)
+	if clay.UI()({layout = {sizing = {grow(), fit()}, padding = pad(u, s, s, 0, 0)}}) {
+		h: f32 = 72 if str(v, "cap") != "" else 56
+		layout := clay.LayoutConfig{sizing = {grow(), fit(dp(u, h))}, padding = pad(u, 16, 16, 10, 10), childGap = dp16(u, 16), childAlignment = {y = .Center}}
+		if clay.UI(id)({layout = layout, backgroundColor = colour_get(u, "surface-container"), cornerRadius = clay.CornerRadiusAll(dp(u, 16))}) {
+			if clay.UI()({layout = {sizing = {grow(), fit()}, layoutDirection = .TopToBottom}}) {
+				text_put(u, str(v, "value"), BODY, colour_get(u, "on-surface"))
+				if cap := str(v, "cap"); cap != "" {
+					text_put(u, cap, SUPPORT, colour_get(u, "on-surface-variant"))
+				}
+			}
+			text_put(u, "arrow_drop_up" if open else "arrow_drop_down", CHEV, colour_get(u, "on-surface-variant"))
+			if open {
+				menu_layout(u, v)
+			}
 		}
 	}
 	column_layout(u, list(v, "body"), inset)
 }
 
+// menu_layout: M3 menu (MenuTokens): as wide as its field, 2 under it,
+// surface container, corners 4, 8 above and below the items.
 menu_layout :: proc(u: ^Ui, v: iske.Value) {
-	float := clay.FloatingElementConfig{attachTo = .Parent, attachment = {.LeftTop, .LeftBottom}, zIndex = 20, offset = {0, -dp(u, 2)}}
-	layout := clay.LayoutConfig{sizing = {grow(), fit()}, padding = pad(u, 0, 0, 8, 8), layoutDirection = .TopToBottom}
+	float := clay.FloatingElementConfig{attachTo = .Parent, attachment = {.LeftTop, .LeftBottom}, zIndex = 20, offset = {0, dp(u, 2)}}
+	layout := clay.LayoutConfig{sizing = {clay.SizingPercent(1), fit()}, padding = pad(u, 0, 0, 8, 8), layoutDirection = .TopToBottom}
 	if clay.UI()({layout = layout, floating = float, backgroundColor = colour_get(u, "surface-container"), cornerRadius = clay.CornerRadiusAll(dp(u, 4))}) {
 		for c in list(v, "choices") {
 			menu_item_layout(u, c)

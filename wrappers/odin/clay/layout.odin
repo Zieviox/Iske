@@ -13,6 +13,7 @@ LABEL :: Text_Style{14, 20, 500, false} // LabelLarge
 SUPPORT :: Text_Style{14, 20, 400, false} // BodyMedium
 SMALL :: Text_Style{12, 16, 400, false} // BodySmall
 ICON :: Text_Style{24, 24, 400, true}
+CHEV :: Text_Style{18, 18, 400, true} // chevrons and small icons
 
 // Seg: where a row sits in an M3 segmented list (grouped lists).
 Seg :: struct {

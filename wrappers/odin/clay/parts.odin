@@ -33,24 +33,28 @@ expand_layout :: proc(u: ^Ui, v: iske.Value, inset: bool) {
 	}
 }
 
-// head_layout: a fold's header: its label, its tools, and ⌃ or ⌄.
+// head_layout: a fold's header: an M3 list subheader across the whole
+// width (no container): 8 above, at least 48 high, 10 16 inside, 16 apart;
+// the label TitleSmall in on-surface-variant, its tools, then ⌃ or ⌄ (18).
 head_layout :: proc(u: ^Ui, v: iske.Value, label: string, open: bool, toggle: iske.Value, tools: iske.List, inset: bool) {
 	k := fmt.aprintf("%s|head", str(v, "k"))
 	id := hit_add(u, k, toggle)
 	layout := clay.LayoutConfig {
-		sizing = {grow(), fit(dp(u, 56))},
-		padding = pad(u, side(u, inset) + 16, side(u, inset) + 16, 10, 10),
+		sizing = {grow(), fit(dp(u, 48))},
+		padding = pad(u, 16, 16, 10, 10),
 		childGap = dp16(u, 16),
 		childAlignment = {y = .Center},
 	}
-	if clay.UI(id)({layout = layout}) {
-		if clay.UI()({layout = {sizing = {grow(), fit()}}}) {
-			text_put(u, label, BODY, colour_get(u, "on-surface"))
+	if clay.UI()({layout = {sizing = {grow(), fit()}, padding = pad(u, 0, 0, 8, 0)}}) {
+		if clay.UI(id)({layout = layout}) {
+			if clay.UI()({layout = {sizing = {grow(), fit()}}}) {
+				text_put(u, label, LABEL, colour_get(u, "on-surface-variant"))
+			}
+			for t in tools {
+				node_layout(u, t, {})
+			}
+			text_put(u, "expand_less" if open else "expand_more", CHEV, colour_get(u, "on-surface-variant"))
 		}
-		for t in tools {
-			node_layout(u, t, {})
-		}
-		text_put(u, "expand_less" if open else "expand_more", ICON, colour_get(u, "on-surface-variant"))
 	}
 }
 

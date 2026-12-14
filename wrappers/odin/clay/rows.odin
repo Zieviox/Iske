@@ -149,17 +149,35 @@ mark_layout :: proc(u: ^Ui, mark: iske.Value) {
 	}
 }
 
-// icon_tile_layout: a named icon, else the first letter in a 24 dp tile.
+// icon_tile_layout: a picture (an M3 avatar, 40 round; its letter until the
+// host draws it), a named icon (24, on-surface-variant), or the first
+// letter in a 24 tile (corners 6, secondary container).
 icon_tile_layout :: proc(u: ^Ui, icon: iske.Value, a: f32) {
-	if sym := str(icon, "sym"); sym != "" {
+	if sym := str(icon, "sym"); sym != "" && field(icon, "img") == nil {
 		text_put(u, sym, ICON, colour_get(u, "on-surface-variant", a))
 		return
 	}
-	s := clay.SizingFixed(dp(u, 24))
+	img := str(icon, "img")
+	size: f32 = 40 if img != "" else 24
+	s := clay.SizingFixed(dp(u, size))
 	bg := colour_get(u, "secondary-container", a)
-	if clay.UI()({layout = {sizing = {s, s}, childAlignment = {.Center, .Center}}, backgroundColor = bg, cornerRadius = clay.CornerRadiusAll(dp(u, 6))}) {
-		text_put(u, str(icon, "letter"), {11, 16, 700, false}, colour_get(u, "on-secondary-container", a))
+	r := clay.CornerRadiusAll(dp(u, size / 2 if img != "" else 6))
+	if clay.UI()({layout = {sizing = {s, s}, childAlignment = {.Center, .Center}}, backgroundColor = bg, cornerRadius = r}) {
+		st := Text_Style{14 if img != "" else 11, 16, 700, false}
+		text_put(u, str(icon, "letter"), st, colour_get(u, "on-secondary-container", a))
+		if img != "" {
+			picture_add(u, img)
+		}
 	}
+}
+
+// picture_add: a box over its parent where the host draws a picture (its
+// address in the draw's text).
+picture_add :: proc(u: ^Ui, src: string) {
+	append(&u.customs, Draw{kind = .Picture, text = src})
+	data := rawptr(uintptr(len(u.customs)))
+	float := clay.FloatingElementConfig{attachTo = .Parent}
+	if clay.UI()({layout = {sizing = {clay.SizingPercent(1), clay.SizingPercent(1)}}, floating = float, custom = {customData = data}}) {}
 }
 
 // symbol_name: a symbol a layout writes (✕ ‹ ⋮ ...) as its Material Symbol.
