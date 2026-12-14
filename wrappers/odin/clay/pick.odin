@@ -62,7 +62,7 @@ tab_label_layout :: proc(u: ^Ui, label: string, fg: clay.Color, on: bool) {
 		text_put(u, label, LABEL, fg)
 		if on {
 			r := dp(u, 3)
-			float := clay.FloatingElementConfig{attachTo = .Parent, attachment = {.LeftTop, .LeftBottom}, offset = {0, dp(u, 11)}}
+			float := clay.FloatingElementConfig{attachTo = .Parent, attachment = {.LeftTop, .LeftBottom}, offset = {0, dp(u, 11)}, zIndex = u.z + 1}
 			if clay.UI()({layout = {sizing = {clay.SizingPercent(1), clay.SizingFixed(r)}}, floating = float, backgroundColor = fg, cornerRadius = {r, r, 0, 0}}) {}
 		}
 	}
@@ -142,7 +142,7 @@ dropdown_layout :: proc(u: ^Ui, v: iske.Value, inset: bool) {
 // menu_layout: M3 menu (MenuTokens): as wide as its field, 2 under it,
 // surface container, corners 4, 8 above and below the items.
 menu_layout :: proc(u: ^Ui, v: iske.Value) {
-	float := clay.FloatingElementConfig{attachTo = .Parent, attachment = {.LeftTop, .LeftBottom}, zIndex = 20, offset = {0, dp(u, 2)}}
+	float := clay.FloatingElementConfig{attachTo = .Parent, attachment = {.LeftTop, .LeftBottom}, zIndex = u.z + 5, offset = {0, dp(u, 2)}}
 	layout := clay.LayoutConfig{sizing = {clay.SizingPercent(1), fit()}, padding = pad(u, 0, 0, 8, 8), layoutDirection = .TopToBottom}
 	if clay.UI()({layout = layout, floating = float, backgroundColor = colour_get(u, "surface-container"), cornerRadius = clay.CornerRadiusAll(dp(u, 4))}) {
 		for c in list(v, "choices") {

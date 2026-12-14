@@ -198,7 +198,7 @@ icon_tile_layout :: proc(u: ^Ui, icon: iske.Value, a: f32) {
 picture_add :: proc(u: ^Ui, src: string) {
 	append(&u.customs, Draw{kind = .Picture, text = src})
 	data := rawptr(uintptr(len(u.customs)))
-	float := clay.FloatingElementConfig{attachTo = .Parent}
+	float := clay.FloatingElementConfig{attachTo = .Parent, zIndex = u.z + 1}
 	if clay.UI()({layout = {sizing = {clay.SizingPercent(1), clay.SizingPercent(1)}}, floating = float, custom = {customData = data}}) {}
 }
 

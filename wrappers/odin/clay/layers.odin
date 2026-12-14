@@ -12,6 +12,9 @@ SCRIM :: clay.Color{0, 0, 0, 82} // M3 scrim, 32%
 pop_layout :: proc(u: ^Ui, p: iske.Value, i: int) {
 	z := i16(10 + i * 2)
 	scrim_layout(u, p, z)
+	was := u.z
+	u.z = z + 1
+	defer u.z = was
 	switch {
 	case str(p, "t") == "panel":
 		dialog_layout(u, p, z + 1)
@@ -92,9 +95,37 @@ dialog_layout :: proc(u: ^Ui, p: iske.Value, z: i16) {
 		}
 		was := u.pop
 		u.pop = .Dialog
+		dialog_focus(u, p)
 		column_layout(u, list(p, "kids"), true)
 		u.pop = was
 	}
+}
+
+// dialog_focus: a dialog takes the focus when it opens (WAI-ARIA dialog
+// pattern, as the DOM wrapper): its first text field.
+dialog_focus :: proc(u: ^Ui, p: iske.Value) {
+	k := str(p, "k")
+	if u.dialog == k {
+		return
+	}
+	delete(u.dialog, u.alloc)
+	u.dialog = strings.clone(k, u.alloc)
+	if f := field_first(list(p, "kids")); f != nil {
+		focus_start(u, focus_act(f))
+	}
+}
+
+// field_first: the first text field in the lines (depth first).
+field_first :: proc(kids: iske.List) -> iske.Value {
+	for kid in kids {
+		if str(kid, "t") == "field" && str(kid, "input") != "range" && !iske.truthy(field(kid, "readOnly")) {
+			return kid
+		}
+		if f := field_first(list(kid, "kids")); f != nil {
+			return f
+		}
+	}
+	return nil
 }
 
 // note_layout: M3 snackbar (toast): inverse surface, 4 corners, 48 high, 12

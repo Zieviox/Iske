@@ -73,6 +73,8 @@ Ui :: struct {
 	clock:    f64, // seconds drawn (motion)
 	in_row:   bool, // laying out the lines inside a list row
 	pop:      Pop_Kind, // laying out a pop-up's lines
+	z:        i16, // the layer being laid out (floating parts go over it)
+	dialog:   string, // the open dialog's key (its field takes the focus once)
 	hits:     map[u32]Hit,
 	customs:  [dynamic]Draw,
 	pointer:  Pointer,
@@ -102,6 +104,7 @@ ui_destroy :: proc(u: ^Ui) {
 	delete(u.customs)
 	focus_end(u)
 	delete(u.fields.text)
+	delete(u.dialog)
 	free(u)
 }
 

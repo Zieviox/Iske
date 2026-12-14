@@ -86,7 +86,7 @@ text_field_layout :: proc(u: ^Ui, v: iske.Value, end: f32) {
 full_button_layout :: proc(u: ^Ui, v: iske.Value, full: iske.Value) {
 	id := hit_add(u, strings.concatenate({str(v, "k"), "|full"}), full)
 	s := clay.SizingFixed(dp(u, 48))
-	float := clay.FloatingElementConfig{attachTo = .Parent, attachment = {.RightTop, .RightTop}, zIndex = 1}
+	float := clay.FloatingElementConfig{attachTo = .Parent, attachment = {.RightTop, .RightTop}, zIndex = u.z + 1}
 	if clay.UI(id)({layout = {sizing = {s, s}, childAlignment = {.Center, .Center}}, floating = float}) {
 		text_put(u, "open_in_full", ICON, colour_get(u, "on-surface-variant"))
 	}

@@ -95,7 +95,12 @@ app_layout :: proc(u: ^Ui, root: iske.Value) {
 		if full == nil {
 			screen_layout(u, field(root, "screen"))
 		}
-		for p, i in list(root, "pops") {
+		pops := list(root, "pops")
+		if !panel_in(pops) { // a dialog that opens again takes the focus again
+			delete(u.dialog, u.alloc)
+			u.dialog = ""
+		}
+		for p, i in pops {
 			pop_layout(u, p, i)
 		}
 		if full != nil {
@@ -105,6 +110,15 @@ app_layout :: proc(u: ^Ui, root: iske.Value) {
 			note_layout(u, t, true)
 		}
 	}
+}
+
+panel_in :: proc(pops: iske.List) -> bool {
+	for p in pops {
+		if str(p, "t") == "panel" {
+			return true
+		}
+	}
+	return false
 }
 
 // bar_layout: M3 top app bar, 64 high, 4 side space.
@@ -168,13 +182,13 @@ screen_layout :: proc(u: ^Ui, screen: iske.Value) {
 // page's top (LinearProgressIndicatorTokens: track 4, secondary container;
 // a primary part 40% wide crossing it every 1.75 s).
 busy_layout :: proc(u: ^Ui) {
-	float := clay.FloatingElementConfig{attachTo = .Parent, attachment = {.LeftTop, .LeftTop}, zIndex = 4}
+	float := clay.FloatingElementConfig{attachTo = .Parent, attachment = {.LeftTop, .LeftTop}, zIndex = u.z + 4}
 	h := clay.SizingFixed(dp(u, 4))
 	w := u.size.x
 	if clay.UI()({layout = {sizing = {clay.SizingFixed(w), h}}, floating = float, backgroundColor = colour_get(u, "secondary-container"), clip = {horizontal = true}}) {
 		t := f32(math.mod(u.clock, 1.75) / 1.75)
 		x := (-1 + 3.5 * ease_standard(t)) * 0.4 * w
-		bar := clay.FloatingElementConfig{attachTo = .Parent, offset = {x, 0}}
+		bar := clay.FloatingElementConfig{attachTo = .Parent, offset = {x, 0}, zIndex = u.z + 4}
 		if clay.UI()({layout = {sizing = {clay.SizingFixed(0.4 * w), h}}, floating = bar, backgroundColor = colour_get(u, "primary")}) {}
 	}
 }
@@ -203,6 +217,9 @@ bezier :: proc(t, p1, p2: f32) -> f32 {
 // (the screen's 8 and 16, and the box's own 8 and 16 around it).
 full_layout :: proc(u: ^Ui, f: iske.Value) {
 	float := clay.FloatingElementConfig{attachTo = .Root, zIndex = 30}
+	was := u.z
+	u.z = 30
+	defer u.z = was
 	layout := clay.LayoutConfig{sizing = {clay.SizingFixed(u.size.x), clay.SizingFixed(u.size.y)}, layoutDirection = .TopToBottom}
 	if clay.UI()({layout = layout, floating = float, backgroundColor = colour_get(u, "surface")}) {
 		if clay.UI()({layout = {sizing = {grow(), fit(dp(u, 64))}, padding = pad(u, 4, 4, 0, 0), childAlignment = {y = .Center}}}) {
