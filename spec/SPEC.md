@@ -917,6 +917,7 @@ Every NEW name (not a reuse of an existing one) is filed here for evaluation and
 - `sh` scroll horizontal, `sv` scroll vertical, `shv` / `svh` grid filling across / down first, on L (2026-12-13; s = scroll, Gtex)
 - `~name` custom element and tree type `custom`, wrapper option `custom` (A4o, 2026-12-14, for Reel)
 - icon symbols `↶` undo, `↷` redo, `⏸` pause, `⏮` `⏭` skip, `◆` key (diamond), `▦` grid, `▤` timeline, `🗑` delete, `🖼` image, `💬` subtitles, `♪` music; named icons `i@./image`, `layers`, `subtitles`, `music`, `camera`, `movie` (2026-12-14, for Reel; table entries, no new syntax)
+- icon symbols `✥` move (open_with), `−` remove, `⇄` swap, `⛶` fit, `←` `→` arrows, `⇪` share (2026-12-18, for Reel: place sheet, timeline zoom, replace file, board order, export; table entries, no new syntax)
 
 ## A5x. Badge `bd@DATA` [CONFIRMED by Gtex 2026-11-28, v76] **[TO REFINE LATER: not properly reviewed, rushed for the release (Gtex 2026-11-29)]**
 One modifier for status dots and notification dots (Gtex: only if it covers notifications too). Reads data like hd/ht:
