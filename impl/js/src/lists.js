@@ -241,7 +241,8 @@ export function renderSplit(n, cx) {
     const fill = fills(p) && !(p.kind === 'T' && n.parts.slice(0, i).some(fills));
     const node = render(p, { ...cx, part: i });
     return { fill, grow: node && node.look && node.look.grow, node };
-  });
+  }).filter(c => !c.node || c.node.t !== 'gone'); // a hidden part takes no room (no gap either)
+  if (!cells.length) return { t: 'gone', k: kOf(n, cx) + '|gone' };
   return { t: 'split', k: kOf(n, cx) + '|split', cells };
 }
 
